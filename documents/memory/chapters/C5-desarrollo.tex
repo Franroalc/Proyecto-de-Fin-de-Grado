@@ -1,0 +1,60 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Desarrollo}
+\label{C:desarrollo}
+
+\section{Implementación del núcleo}
+
+El núcleo se implementó en Python con la biblioteca estándar. El modelo usa clases de datos, tipos enumerados y fechas civiles. La adaptación del prototipo inicial sustituyó los días numéricos y el modelo de personal médico por entidades de enfermería con contratos y fechas reales. Esta transición permitió representar intervalos que cruzan medianoche y conservar asignaciones históricas como entrada. El módulo de dominio valida invariantes como la unicidad de identificadores y la duración de las guardias. El adaptador JSON valida formas y campos y convierte los valores al modelo.
+
+La evaluación agrupa las asignaciones por profesional y ordena sus intervalos. Para detectar solapamientos, también revisa pares no adyacentes cuyo intervalo todavía puede entrar en conflicto. Esta decisión cubre el caso de una guardia larga que contiene varios turnos. El evaluador conserva incidencias estructuradas y desglosa el coste blando. El mismo código sirve para valorar un individuo, decidir durante la reparación y generar el diagnóstico que se entrega al usuario.
+
+\section{Algoritmo genético}
+
+La población inicial se obtiene reparando cromosomas vacíos. Cada construcción recorre las plazas en un orden aleatorio, lo que diversifica las propuestas aunque todas partan de la misma demanda. El algoritmo puntúa la población inicial como generación cero. En cada iteración conserva una élite y selecciona progenitores por torneo. El torneo extrae candidatos sin reemplazo y escoge el de menor clave de evaluación. El cruce de un punto combina el prefijo de un progenitor con el sufijo del otro. Cuando hay cero o un gen, el cruce devuelve el primer progenitor. La mutación visita cada gen con una probabilidad configurada y puede sustituirlo por un identificador o una vacante.
+
+\subsection{Reparación de descendientes}
+
+La reparación reconstruye cada descendiente desde un cromosoma vacío. Para una plaza filtra las personas por competencias y ausencia, y ordena las candidaturas dando prioridad al gen heredado y, a continuación, a la menor carga relativa acumulada en esa construcción. Los empates se deshacen con el orden aleatorio de los candidatos.
+
+La incorporación de una persona elimina una incidencia de cobertura. El algoritmo conserva el cambio si disminuye el total de incidencias duras frente al estado anterior a la asignación. Si añadir la persona crea otra incidencia, el recuento deja de mejorar y el candidato se descarta. Si agota los candidatos, la plaza conserva la vacante. La construcción avanza de forma voraz. Una decisión temprana puede bloquear una plaza posterior, y cada nuevo descendiente explora otras decisiones mediante la herencia, la mutación y el orden de reconstrucción.
+
+\begin{lstlisting}[caption={Esquema de inicialización, evolución y parada},label={lst:genetico}]
+poblacion = construir_poblacion_desde_cromosomas_vacios()
+para generacion de 0 a limite:
+    evaluar y ordenar poblacion por (incidencias, coste)
+    registrar la clave del mejor y actualizar estancamiento
+    si se agota el limite, se alcanza (0, 0)
+       o se agota la paciencia:
+        devolver el mejor con su evaluacion y evolucion
+    siguiente = copiar los individuos de elite
+    mientras siguiente tenga plazas:
+        seleccionar dos progenitores por torneo
+        aplicar cruce segun su probabilidad
+        mutar y reparar el descendiente
+        incorporar el descendiente a siguiente
+    poblacion = siguiente
+\end{lstlisting}
+
+El listado~\ref{lst:genetico} muestra las condiciones de parada. La paciencia cuenta generaciones consecutivas sin una mejora estricta. El elitismo mantiene la mejor clave cuando se pasa a la siguiente generación. La ejecución emplea un generador seudoaleatorio local inicializado con la semilla configurada. Con datos en el mismo orden, parámetros, código y entorno se reproducen las decisiones y la evolución. La duración se mide con un reloj de rendimiento y depende del equipo y de su carga.
+
+\subsection{Coste de la búsqueda}
+
+Una reconstrucción compara el estado base y hasta \(n\) candidatos por plaza. Si \(C_{\mathrm{eval}}\) es el coste de evaluar un individuo completo, \(P\) el tamaño de población, \(G\) el máximo de generaciones y \(q\) el número de individuos de élite, una cota orientativa para el término de reparación es
+\[
+  O\bigl((P+G(P-q))\,L(n+1)\,C_{\mathrm{eval}}\bigr).
+\]
+La expresión describe las llamadas repetidas al evaluador. A ellas se añaden los costes de selección, filtrado, ordenación y evaluación de la población. El evaluador depende del volumen de historial y puede recorrer pares de intervalos por profesional. La medición semanal aporta una referencia empírica para una única instancia. El rendimiento con horizontes mayores queda por caracterizar.
+
+\section{Integración con HTTP y línea de comandos}
+
+La línea de comandos carga la instancia desde disco, construye la configuración a partir de argumentos y escribe el resultado en un archivo. La API sirve el ejemplo y ofrece operaciones separadas de validación y planificación. Esta separación permite que la interfaz compruebe una edición antes de aplicarla. La API usa un servidor con hilos y permite una búsqueda simultánea mediante un bloqueo. Si una petición de planificación llega mientras se ejecuta otra, recibe un conflicto HTTP. El cálculo es síncrono y la respuesta contiene el resultado completo al terminar.
+
+Una propuesta incompleta se serializa con su estado y sus incidencias, tanto en la API como en la consola. Los errores de entrada reciben un tratamiento propio, porque la aplicación solo puede interpretar un resultado parcial después de construir una instancia válida. El anexo~\ref{A:contratos} recoge rutas, códigos y campos.
+
+\section{Interfaz web}
+
+La interfaz se desarrolla con React y se empaqueta con Vite. Los formularios permiten editar la plantilla, las coberturas y la configuración. El editor JSON amplía el acceso a los datos avanzados. Al validar el borrador, la aplicación envía el problema al backend y lo sustituye en el estado de trabajo si la respuesta es satisfactoria. Mientras haya un borrador pendiente, el botón de generación queda deshabilitado. Si se modifica la entrada aplicada o la configuración, la interfaz retira el cuadrante previo para evitar asociarlo a un escenario distinto.
+
+La vista del cuadrante utiliza filas por profesional y columnas por fecha. Las celdas conservan el código textual del turno junto al color. El diagnóstico, el coste y la evolución se consultan debajo del calendario. La lista visible muestra el código y el detalle de cada incumplimiento. El identificador del turno asociado se puede consultar en el JSON exportado. La descarga se crea en el navegador y permite guardar el escenario y el resultado en archivos independientes.
+\end{document}

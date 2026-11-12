@@ -1,0 +1,42 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Manual de instalación y uso}
+\label{A:manual}
+
+\section{Instalación local}
+
+El backend requiere Python 3.11 o superior y utiliza la biblioteca estándar. Para instalar las dependencias y construir la interfaz se necesita Node.js con npm. Desde la raíz del repositorio, ejecutar en PowerShell los comandos siguientes. \texttt{npm ci} utiliza las versiones del archivo de bloqueo del frontend.
+
+\begin{lstlisting}[numbers=none,xleftmargin=0pt]
+Set-Location app/frontend
+npm ci
+npm run build
+Set-Location ../..
+python -m app.backend.server
+\end{lstlisting}
+
+Abrir \url{http://127.0.0.1:8000}. La aplicación carga el ejemplo ficticio al arrancar. Si el puerto está ocupado, puede elegirse otro con \texttt{--port}, por ejemplo \texttt{python -m app.backend.server --port 8001}. Para detener el servidor, pulsar \texttt{Ctrl+C} en la terminal. Si el servidor devuelve un error al abrir la página inicial, comprobar que existe \path{app/frontend/dist/index.html} y que se está utilizando la dirección que muestra la terminal.
+
+\section{Preparar, generar y guardar}
+
+\begin{enumerate}
+  \item En \textbf{Plantilla}, revisar nombres, fracciones de jornada y límites efectivos. Las competencias, ausencias y preferencias se editan en \textbf{Datos JSON}.
+  \item En \textbf{Coberturas}, revisar el horizonte, las plazas de cada turno y las marcas de festivo. El cambio de fechas del horizonte no desplaza las fechas de los turnos. Para añadir turnos o cambiar horas y competencias, editar el JSON.
+  \item En \textbf{Configuración}, revisar descansos, rachas, pesos y parámetros de búsqueda. Para repetir el ejemplo de esta memoria, usar la semilla 42 y los parámetros del capítulo~\ref{C:pruebas}.
+  \item Si se importa un archivo o se modifica el borrador, usar \textbf{Validar y aplicar}. El archivo de entrada contiene el objeto del problema directamente. Si se elimina una persona con asignaciones históricas, revisar también las referencias a su identificador.
+  \item Pulsar \textbf{Generar cuadrante} y esperar a la respuesta. Revisar el estado, los incumplimientos y el calendario. En la leyenda, M, T y N corresponden a mañana, tarde y noche, G12 y G24 a guardias, S a saliente y D a descanso en la vista.
+  \item Exportar la entrada aplicada y el resultado. Los archivos predeterminados de descarga son \path{planificacion.json} y \path{cuadrante.json}. El segundo conserva la configuración usada. La sesión en el navegador se pierde al recargar la página.
+\end{enumerate}
+
+Si el estado indica que no se encontró una solución factible, consultar las incidencias. El JSON del resultado incluye \path{turno_id} para localizar una vacante. Si la entrada es correcta, es posible repetir con otra semilla o ajustar el presupuesto de búsqueda. Si aparece un error de planificación en curso, esperar a que termine la ejecución anterior.
+
+\section{Ejecución sin navegador}
+
+Desde la raíz del repositorio, la ejecución siguiente carga el ejemplo y guarda la salida.
+
+\begin{lstlisting}[numbers=none,xleftmargin=0pt]
+python -m app.backend --semilla 42 --salida output/cuadrante.json
+\end{lstlisting}
+
+Para planificar otra instancia, usar \texttt{--entrada} con la ruta de su JSON. \texttt{python -m app.backend --help} muestra los argumentos disponibles. El código de salida es 0 para un resultado factible, 1 para un resultado sin solución factible encontrada y 2 ante un error de entrada, configuración o archivo. El código 1 conserva la salida y su diagnóstico.
+\end{document}

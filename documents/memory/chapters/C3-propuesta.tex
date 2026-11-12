@@ -1,0 +1,39 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Propuesta}
+\label{C:propuesta}
+
+\section{Flujo de planificación}
+
+Turnia proporciona a la persona que planifica un espacio de trabajo local para preparar un escenario, generar una propuesta y revisar sus resultados. El escenario describe las fechas de inicio y fin, la plantilla, las plazas por turno y las restricciones. La configuración de búsqueda se puede modificar de forma independiente, de modo que sea posible repetir la planificación sobre los mismos datos con otra semilla o con más generaciones.
+
+El flujo comienza al cargar el ejemplo incluido o importar un problema. Los formularios permiten ajustar los datos de uso frecuente. El editor JSON da acceso a las listas de ausencias, competencias, preferencias e historial. Después de aplicar los cambios, la persona usuaria solicita un cuadrante y recibe el calendario por profesional, el detalle de incumplimientos, el desglose de penalizaciones y la evolución del mejor individuo. La entrada y la salida pueden guardarse para reproducir la ejecución.
+
+\section{Requisitos funcionales}
+
+La tabla~\ref{tab:requisitos} agrupa los requisitos por el resultado que debe poder observarse al utilizar el sistema. Los identificadores se utilizan para relacionar la propuesta con las pruebas del capítulo~\ref{C:pruebas}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Requisitos funcionales y criterios de aceptación}
+  \label{tab:requisitos}
+  \begin{tabularx}{\textwidth}{@{}lYY@{}}
+    \hline
+    ID & Requisito & Criterio de aceptación \\
+    \hline
+    R1 & Representar profesionales, jornada, competencias, ausencias e historial & El evaluador utiliza estos datos al comprobar asignaciones dentro del horizonte. \\
+    R2 & Expresar demanda por turno y comprobar compatibilidad temporal & El resultado conserva cada plaza y distingue vacantes, solapamientos, descanso insuficiente y excesos de jornada o rachas. \\
+    R3 & Evaluar preferencias y reparto de carga & La salida separa preferencias, horas, noches y festivos y prioriza la factibilidad. \\
+    R4 & Generar una propuesta con una búsqueda configurable & Una semilla fija reproduce el cromosoma y la evolución con la misma entrada, configuración y entorno. \\
+    R5 & Preparar datos y consultar resultados desde una interfaz local & La persona usuaria puede aplicar datos válidos, solicitar el cálculo y revisar el calendario con su diagnóstico. \\
+    R6 & Intercambiar instancias y resultados en JSON & Es posible guardar la entrada y una salida con las asignaciones, la configuración y la traza, también para una propuesta parcial. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\section{Requisitos de calidad y delimitación}
+
+La trazabilidad del diagnóstico exige que cada incumplimiento incluya un código y un detalle, con la identificación de la persona o turno cuando corresponda. La reproducibilidad requiere conservar la entrada, la configuración y la versión del código. La mantenibilidad se apoya en un núcleo que se puede ejecutar desde los distintos canales de uso y probar de manera independiente. La validación de entrada comprueba datos e invariantes antes de iniciar la búsqueda. Determinar si se encuentra un cuadrante factible corresponde a la planificación.
+
+El almacenamiento consiste en archivos JSON y estado temporal del navegador. La revisión y aprobación institucional del cuadrante, la publicación y la integración con sistemas de personal quedan fuera del flujo implementado. El prototipo contempla la disponibilidad derivada de ausencias autorizadas. La gestión del saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas requieren reglas adicionales. La memoria conserva las referencias de la propuesta como antecedentes del alcance, y el experimento utiliza un perfil ficticio para comprobar el comportamiento de las reglas implementadas.
+\end{document}

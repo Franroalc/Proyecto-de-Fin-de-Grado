@@ -1,0 +1,557 @@
+{
+  "version_esquema": 1,
+  "estado": "factible",
+  "factible": true,
+  "horizonte": {
+    "inicio": "2026-09-14",
+    "fin": "2026-09-20"
+  },
+  "configuracion": {
+    "tam_poblacion": 30,
+    "generaciones": 50,
+    "prob_cruce": 0.85,
+    "prob_mutacion": 0.08,
+    "elitismo": 2,
+    "tam_torneo": 3,
+    "paciencia": 15,
+    "semilla": 42
+  },
+  "restricciones": {
+    "descanso_minimo_horas": 12,
+    "descanso_tras_noche_horas": 24,
+    "descanso_tras_guardia_24_horas": 24,
+    "max_noches_consecutivas": 2,
+    "max_dias_consecutivos": 6,
+    "peso_preferencias": 3,
+    "peso_equidad_horas": 1,
+    "peso_equidad_noches": 2,
+    "peso_equidad_festivos": 2
+  },
+  "evaluacion": {
+    "incumplimientos": [],
+    "penalizacion_blanda": 2.6875,
+    "desglose_blandas": {
+      "preferencias": 0.0,
+      "equidad_horas": 2.1875,
+      "equidad_noches": 0.5,
+      "equidad_festivos": 0.0
+    }
+  },
+  "duracion_segundos": 5.743035099992994,
+  "generaciones_ejecutadas": 24,
+  "evolucion": [
+    {
+      "generacion": 0,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.4375
+    },
+    {
+      "generacion": 1,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.4375
+    },
+    {
+      "generacion": 2,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.4375
+    },
+    {
+      "generacion": 3,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.4375
+    },
+    {
+      "generacion": 4,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.3125
+    },
+    {
+      "generacion": 5,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.3125
+    },
+    {
+      "generacion": 6,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.3125
+    },
+    {
+      "generacion": 7,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.3125
+    },
+    {
+      "generacion": 8,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 3.3125
+    },
+    {
+      "generacion": 9,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 10,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 11,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 12,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 13,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 14,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 15,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 16,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 17,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 18,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 19,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 20,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 21,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 22,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 23,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    },
+    {
+      "generacion": 24,
+      "incumplimientos_duros": 0,
+      "penalizacion_blanda": 2.6875
+    }
+  ],
+  "asignaciones": [
+    {
+      "puesto": 0,
+      "turno_id": "2026-09-14-M",
+      "enfermero_id": "ENF-50",
+      "inicio": "2026-09-14T08:00:00",
+      "fin": "2026-09-14T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 1,
+      "turno_id": "2026-09-14-T",
+      "enfermero_id": "ENF-40",
+      "inicio": "2026-09-14T15:00:00",
+      "fin": "2026-09-14T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 2,
+      "turno_id": "2026-09-14-N",
+      "enfermero_id": "ENF-20",
+      "inicio": "2026-09-14T22:00:00",
+      "fin": "2026-09-15T08:00:00",
+      "tipo": "N"
+    },
+    {
+      "puesto": 3,
+      "turno_id": "2026-09-15-M",
+      "enfermero_id": "ENF-30",
+      "inicio": "2026-09-15T08:00:00",
+      "fin": "2026-09-15T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 4,
+      "turno_id": "2026-09-15-T",
+      "enfermero_id": "ENF-60",
+      "inicio": "2026-09-15T15:00:00",
+      "fin": "2026-09-15T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 5,
+      "turno_id": "2026-09-15-N",
+      "enfermero_id": "ENF-80",
+      "inicio": "2026-09-15T22:00:00",
+      "fin": "2026-09-16T08:00:00",
+      "tipo": "N"
+    },
+    {
+      "puesto": 6,
+      "turno_id": "2026-09-16-M",
+      "enfermero_id": "ENF-10",
+      "inicio": "2026-09-16T08:00:00",
+      "fin": "2026-09-16T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 7,
+      "turno_id": "2026-09-16-T",
+      "enfermero_id": "ENF-40",
+      "inicio": "2026-09-16T15:00:00",
+      "fin": "2026-09-16T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 8,
+      "turno_id": "2026-09-16-N",
+      "enfermero_id": "ENF-70",
+      "inicio": "2026-09-16T22:00:00",
+      "fin": "2026-09-17T08:00:00",
+      "tipo": "N"
+    },
+    {
+      "puesto": 9,
+      "turno_id": "2026-09-17-M",
+      "enfermero_id": "ENF-30",
+      "inicio": "2026-09-17T08:00:00",
+      "fin": "2026-09-17T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 10,
+      "turno_id": "2026-09-17-T",
+      "enfermero_id": "ENF-20",
+      "inicio": "2026-09-17T15:00:00",
+      "fin": "2026-09-17T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 11,
+      "turno_id": "2026-09-17-N",
+      "enfermero_id": "ENF-40",
+      "inicio": "2026-09-17T22:00:00",
+      "fin": "2026-09-18T08:00:00",
+      "tipo": "N"
+    },
+    {
+      "puesto": 12,
+      "turno_id": "2026-09-18-M",
+      "enfermero_id": "ENF-50",
+      "inicio": "2026-09-18T08:00:00",
+      "fin": "2026-09-18T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 13,
+      "turno_id": "2026-09-18-T",
+      "enfermero_id": "ENF-70",
+      "inicio": "2026-09-18T15:00:00",
+      "fin": "2026-09-18T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 14,
+      "turno_id": "2026-09-18-N",
+      "enfermero_id": "ENF-60",
+      "inicio": "2026-09-18T22:00:00",
+      "fin": "2026-09-19T08:00:00",
+      "tipo": "N"
+    },
+    {
+      "puesto": 15,
+      "turno_id": "2026-09-19-M",
+      "enfermero_id": "ENF-20",
+      "inicio": "2026-09-19T08:00:00",
+      "fin": "2026-09-19T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 16,
+      "turno_id": "2026-09-19-T",
+      "enfermero_id": "ENF-70",
+      "inicio": "2026-09-19T15:00:00",
+      "fin": "2026-09-19T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 17,
+      "turno_id": "2026-09-19-N",
+      "enfermero_id": "ENF-30",
+      "inicio": "2026-09-19T22:00:00",
+      "fin": "2026-09-20T08:00:00",
+      "tipo": "N"
+    },
+    {
+      "puesto": 18,
+      "turno_id": "2026-09-20-M",
+      "enfermero_id": "ENF-60",
+      "inicio": "2026-09-20T08:00:00",
+      "fin": "2026-09-20T15:00:00",
+      "tipo": "M"
+    },
+    {
+      "puesto": 19,
+      "turno_id": "2026-09-20-T",
+      "enfermero_id": "ENF-50",
+      "inicio": "2026-09-20T15:00:00",
+      "fin": "2026-09-20T22:00:00",
+      "tipo": "T"
+    },
+    {
+      "puesto": 20,
+      "turno_id": "2026-09-20-N",
+      "enfermero_id": "ENF-10",
+      "inicio": "2026-09-20T22:00:00",
+      "fin": "2026-09-21T08:00:00",
+      "tipo": "N"
+    }
+  ],
+  "calendario": [
+    {
+      "enfermero_id": "ENF-10",
+      "nombre": "Ana",
+      "dias": {
+        "2026-09-14": [
+          "D"
+        ],
+        "2026-09-15": [
+          "D"
+        ],
+        "2026-09-16": [
+          "M"
+        ],
+        "2026-09-17": [
+          "D"
+        ],
+        "2026-09-18": [
+          "D"
+        ],
+        "2026-09-19": [
+          "D"
+        ],
+        "2026-09-20": [
+          "N"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-20",
+      "nombre": "Beatriz",
+      "dias": {
+        "2026-09-14": [
+          "N"
+        ],
+        "2026-09-15": [
+          "S"
+        ],
+        "2026-09-16": [
+          "D"
+        ],
+        "2026-09-17": [
+          "T"
+        ],
+        "2026-09-18": [
+          "D"
+        ],
+        "2026-09-19": [
+          "M"
+        ],
+        "2026-09-20": [
+          "D"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-30",
+      "nombre": "Carmen",
+      "dias": {
+        "2026-09-14": [
+          "D"
+        ],
+        "2026-09-15": [
+          "M"
+        ],
+        "2026-09-16": [
+          "D"
+        ],
+        "2026-09-17": [
+          "M"
+        ],
+        "2026-09-18": [
+          "D"
+        ],
+        "2026-09-19": [
+          "N"
+        ],
+        "2026-09-20": [
+          "S"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-40",
+      "nombre": "Diego",
+      "dias": {
+        "2026-09-14": [
+          "T"
+        ],
+        "2026-09-15": [
+          "D"
+        ],
+        "2026-09-16": [
+          "T"
+        ],
+        "2026-09-17": [
+          "N"
+        ],
+        "2026-09-18": [
+          "S"
+        ],
+        "2026-09-19": [
+          "D"
+        ],
+        "2026-09-20": [
+          "D"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-50",
+      "nombre": "Elena",
+      "dias": {
+        "2026-09-14": [
+          "M"
+        ],
+        "2026-09-15": [
+          "D"
+        ],
+        "2026-09-16": [
+          "D"
+        ],
+        "2026-09-17": [
+          "D"
+        ],
+        "2026-09-18": [
+          "M"
+        ],
+        "2026-09-19": [
+          "D"
+        ],
+        "2026-09-20": [
+          "T"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-60",
+      "nombre": "Fatima",
+      "dias": {
+        "2026-09-14": [
+          "D"
+        ],
+        "2026-09-15": [
+          "T"
+        ],
+        "2026-09-16": [
+          "D"
+        ],
+        "2026-09-17": [
+          "D"
+        ],
+        "2026-09-18": [
+          "N"
+        ],
+        "2026-09-19": [
+          "S"
+        ],
+        "2026-09-20": [
+          "M"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-70",
+      "nombre": "Gabriel",
+      "dias": {
+        "2026-09-14": [
+          "D"
+        ],
+        "2026-09-15": [
+          "D"
+        ],
+        "2026-09-16": [
+          "N"
+        ],
+        "2026-09-17": [
+          "S"
+        ],
+        "2026-09-18": [
+          "T"
+        ],
+        "2026-09-19": [
+          "T"
+        ],
+        "2026-09-20": [
+          "D"
+        ]
+      }
+    },
+    {
+      "enfermero_id": "ENF-80",
+      "nombre": "Hugo",
+      "dias": {
+        "2026-09-14": [
+          "D"
+        ],
+        "2026-09-15": [
+          "N"
+        ],
+        "2026-09-16": [
+          "S"
+        ],
+        "2026-09-17": [
+          "D"
+        ],
+        "2026-09-18": [
+          "D"
+        ],
+        "2026-09-19": [
+          "D"
+        ],
+        "2026-09-20": [
+          "D"
+        ]
+      }
+    }
+  ]
+}
