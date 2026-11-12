@@ -1,0 +1,96 @@
+{
+  "fecha_revision": "2026-09-20",
+  "origen": "Lectura de archivos y ejecuciones locales durante la documentacion de la implementacion",
+  "entorno": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "node": "v24.21.0",
+    "npm": "11.19.0",
+    "paquetes_frontend_instalados": {
+      "react": "19.3.0",
+      "react-dom": "19.3.0",
+      "vite": "6.4.3",
+      "esbuild": "0.25.12"
+    }
+  },
+  "git": {
+    "ultimo_commit": "dd02bba6557451b7fb7dcce7bda9ebd8024fc205",
+    "advertencia": "El estado revisado incluye cambios previos sin confirmar. El commit no identifica por si solo los archivos analizados; consultar las huellas SHA-256."
+  },
+  "pruebas": {
+    "comando": "python -m unittest discover -s tests -v",
+    "directorio": ".",
+    "resultado": "OK",
+    "metodos": 33,
+    "duracion_reportada_segundos": 1.115,
+    "incidencia_entorno": "El intento aislado fallo por permisos sobre un archivo temporal de la prueba CLI. Repetido fuera del aislamiento sin cambios de codigo: OK."
+  },
+  "compilacion_frontend": {
+    "comando": "npm run build",
+    "directorio": "app/frontend",
+    "resultado": "OK",
+    "modulos_transformados": 24,
+    "duracion_reportada_ms": 834,
+    "incidencia_entorno": "El intento aislado fallo con spawn EPERM de esbuild. Repetido fuera del aislamiento sin cambios de codigo: OK."
+  },
+  "demostracion": {
+    "comando": "python -m app.backend --semilla 42 --salida output/documentacion/cuadrante_semilla42.json",
+    "entrada": "examples/urgencias_semana.json",
+    "copia_resultado": "documents/development/evidencias/cuadrante_semilla42.json",
+    "sha256_resultado": "47a4feed338041f29e73b32e0f587303987e5494b38a1529b34da8b8af351182",
+    "configuracion": {
+      "tam_poblacion": 30,
+      "generaciones": 50,
+      "prob_cruce": 0.85,
+      "prob_mutacion": 0.08,
+      "elitismo": 2,
+      "tam_torneo": 3,
+      "paciencia": 15,
+      "semilla": 42
+    },
+    "estado": "factible",
+    "coste_blando_inicial": 3.4375,
+    "evaluacion_final": {
+      "incumplimientos": [],
+      "penalizacion_blanda": 2.6875,
+      "desglose_blandas": {
+        "preferencias": 0.0,
+        "equidad_horas": 2.1875,
+        "equidad_noches": 0.5,
+        "equidad_festivos": 0.0
+      }
+    },
+    "ultima_generacion": 24,
+    "duracion_segundos": 5.743035099992994
+  },
+  "no_verificado": [
+    "Interaccion de navegador y revision visual",
+    "Usabilidad y accesibilidad con usuarios",
+    "Cobertura de lineas o ramas",
+    "Benchmark de multiples instancias y semillas",
+    "Validacion de politicas por un centro",
+    "Compilacion de la memoria LaTeX"
+  ],
+  "sha256_archivos_revisados": {
+    "app/__init__.py": "cee1a1a75a6bee4a2d3126e2666b798590fe3eca4070a8ce9c6bd486f9830475",
+    "app/backend/__init__.py": "17d7f05653016325019b9e8ab186d09068f727b78ab9c206740e6452748c221d",
+    "app/backend/__main__.py": "130acafaef8483625c857235eb995dace14121a5ba10eec2c7464c9f045153a7",
+    "app/backend/fitness.py": "2882b0ba62f5a68464b7179cc71c5f721d94fefebea598c38d3277289b98b7b0",
+    "app/backend/genetic_algorithm.py": "bc97831259e9f11ab40a31828da9b3459c62c08adb7c4d07769877fed564dc89",
+    "app/backend/main.py": "17da1eb2b3e6202493ca94cef059d7c5a620db9bfc7c0abe75a5aaf2d701fd18",
+    "app/backend/models.py": "bb9d2c60e0e139322b03b7ee4f88cfd4a7d78bb46330f88044d595af7fb2f4e6",
+    "app/backend/serialization.py": "8d7f8e49673a979e18792f5129b8d9c8cf158b566010a859aee5b7446392ae29",
+    "app/backend/server.py": "e8ba362feb6372dbbfe2f4ab2608e753d06db5fb268ddffb6ab436c0394e1d7d",
+    "app/backend/utils.py": "148cb97282a3c76eec70167318725224d6f0093ffa4b7c03666739e347005297",
+    "app/frontend/index.html": "4a0f1839956dcb34fb9e65923f066a72be026ec4bc0fb61b80593577ccb461e3",
+    "app/frontend/package.json": "6cc891060c5a448a80cc554c4c1e2f3439072aef88867d1c2058f909b276e16f",
+    "app/frontend/src/api.js": "97120a4babee44d6aac2b2f1de773e202c902cb15b82db1cdb0793b88bc73498",
+    "app/frontend/src/main.jsx": "7e7f563cc2ab956cd1ec2e74c83ce8d128ac1424521bc939b1c051f250e2778d",
+    "app/frontend/src/styles.css": "eab18fb3f40477ecd5e5e0def15f23604b425570bd9f502c486d54e3469ad67e",
+    "app/frontend/vite.config.js": "5803dc8e9c7316cc63ded3fa3014b887f1b47dc58ec898118054026e867ed563",
+    "examples/urgencias_semana.json": "de61891fabc689bf377acbc2918cbaa4d23e216aaf6f29726c6a74bcf25d2318",
+    "pyproject.toml": "7149b9c6c06cb05a7631f978d200a520d45a3eff5f6d20c290b71f9f71925f9f",
+    "tests/test_api.py": "f9ac95f484a628213e7f3396ce02dc8716132bcf45f0c560cd2b0443fb54ed5c",
+    "tests/test_planificador.py": "c6bd55e9506b4eab4695a1b4c032d2a51564a1afd922a5d8e75d0878deec14b1"
+  }
+}

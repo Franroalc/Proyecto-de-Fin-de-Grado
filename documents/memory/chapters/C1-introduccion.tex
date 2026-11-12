@@ -1,0 +1,37 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Introducción}
+\label{C:introduccion}
+
+Un cuadrante de enfermería determina quién cubre cada turno y cuándo puede volver a trabajar cada profesional. En un servicio de urgencias, la planificación debe coordinar mañanas, tardes, noches y guardias con la disponibilidad y la jornada de una misma plantilla. Las decisiones están relacionadas entre sí. Por ejemplo, una persona disponible el lunes por la noche puede resultar incompatible con el turno de la mañana del martes. La noche ocupa parte de ambos días y el descanso entre turnos se mide a partir de la hora real de finalización.
+
+El problema se aborda en el contexto de la enfermería de urgencias del Servicio Andaluz de Salud (SAS). El enunciado del proyecto plantea diseñar una herramienta de planificación de calendarios basada en algoritmos genéticos~\cite{unedPfg}. La propuesta preliminar concreta ese encargo para los turnos de enfermería e identifica la cobertura, los descansos, los límites de jornada y las preferencias como criterios de planificación~\cite{propuestaPfg}. De este planteamiento surge \emph{Turnia}, un prototipo local que permite describir el problema, generar un cuadrante y revisar por qué se considera factible o qué incidencias conserva.
+
+\section{Problema y motivación}
+
+Cubrir una plaza reduce el conjunto de asignaciones posibles para las plazas siguientes. Una guardia puede cruzar dos fechas, consumir horas de dos períodos contables e impedir otro turno que, considerado aisladamente, sería compatible. Además, entre dos cuadrantes que cubren la misma demanda, uno puede concentrar las noches en pocas personas o desatender preferencias que el otro sí satisface. La herramienta formaliza estas decisiones en dos niveles. Primero verifica la cobertura y las condiciones obligatorias. A continuación compara el reparto de carga y la satisfacción de preferencias mediante un coste ponderado.
+
+El resultado está pensado para la persona encargada de planificar. Incluye las asignaciones, el calendario por profesional y un diagnóstico. Cuando la búsqueda termina con plazas vacantes, la aplicación conserva la propuesta parcial y permite examinar esas vacantes. Esta salida es pertinente cuando la demanda es incompatible con los datos aportados o cuando la búsqueda dispone de un presupuesto insuficiente para encontrar una asignación completa.
+
+\section{Objetivos}
+
+El objetivo general es diseñar e implementar un prototipo que genere y evalúe cuadrantes de enfermería de urgencias mediante un algoritmo genético configurable. Los objetivos específicos son los siguientes.
+
+\begin{enumerate}
+  \item Modelar el horizonte, los turnos, la plantilla, las coberturas y el historial con fechas e intervalos que permitan evaluar noches y guardias que cruzan medianoche.
+  \item Distinguir las condiciones de factibilidad de las preferencias y los criterios de reparto, y producir un diagnóstico que pueda inspeccionarse.
+  \item Implementar una búsqueda reproducible mediante selección, cruce, mutación, reparación y elitismo, con un presupuesto configurable.
+  \item Integrar el cálculo con una interfaz web local y una línea de comandos, y exportar los datos y los resultados en JSON.
+  \item Verificar el comportamiento de las reglas y los puntos de entrada, y medir en una instancia ficticia qué mejora introduce la evolución sobre la población inicial.
+\end{enumerate}
+
+\section{Alcance y procedimiento}
+
+Las políticas del centro forman parte de los datos de entrada. La aplicación recibe los permisos y las vacaciones como ausencias autorizadas y los máximos de horas como valores efectivos de cada contrato. La verificación del proyecto se realiza con datos ficticios y reglas de demostración. El uso en un centro asistencial requeriría validar las reglas aplicables, completar las que quedasen fuera del modelo y revisar la calidad del historial.
+
+El trabajo parte de las familias de restricciones de la propuesta y las traduce a un modelo verificable. Sobre ese modelo se construyen el evaluador y la búsqueda. La interfaz web y la línea de comandos reutilizan el mismo núcleo. Las pruebas comprueban casos límite temporales, respuestas HTTP y el tratamiento de resultados parciales. El estudio experimental compara, para cada semilla, el mejor cuadrante inicial con el mejor que devuelve la búsqueda completa.
+
+\section{Estructura de la memoria}
+
+El capítulo~\ref{C:estado_arte} sitúa el proyecto en la literatura sobre planificación de enfermería. El capítulo~\ref{C:propuesta} describe los requisitos y el flujo de trabajo. Los capítulos~\ref{C:disenno} y~\ref{C:desarrollo} presentan el modelo, el algoritmo y la integración. El capítulo~\ref{C:pruebas} recoge las pruebas y el experimento. El capítulo~\ref{C:conclusiones} valora el alcance obtenido. Los anexos~\ref{A:manual} y~\ref{A:contratos} reúnen las instrucciones de uso y los contratos para reproducir una ejecución.
+\end{document}

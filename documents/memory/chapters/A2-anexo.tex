@@ -1,0 +1,80 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Contratos de datos y reproducción}
+\label{A:contratos}
+
+\section{Formato de entrada}
+
+La instancia se expresa como un objeto JSON. La tabla~\ref{tab:entrada} resume su estructura. El ejemplo completo se encuentra en \path{examples/urgencias_semana.json}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Campos principales de la instancia}
+  \label{tab:entrada}
+  \begin{tabularx}{\textwidth}{@{}p{.25\textwidth}Y@{}}
+    \hline
+    Campo & Interpretación \\
+    \hline
+    \texttt{inicio}, \texttt{fin} & Fechas inclusivas. Los turnos que se deben cubrir empiezan dentro de ese intervalo. \\
+    \texttt{enfermeros} & Objetos con ID, nombre y, opcionalmente, contrato, competencias, ausencias y preferencias. \\
+    \texttt{turnos} & Objetos con ID, fecha, tipo, hora de inicio y duración. Pueden especificar cobertura, competencias, condición nocturna y festivo. \\
+    \texttt{restricciones} & Política con descansos mínimos, máximos de días y noches consecutivos, y pesos blandos. \\
+    \texttt{historial} & Lista de asignaciones fijas, cada una con \path{enfermero_id} y un objeto \texttt{turno} previo. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+En el contrato, \path{fraccion_jornada} pertenece al intervalo \((0,1]\). Cada máximo se puede desactivar con \texttt{null}. Los límites de horas se indican en \path{max_horas_semanales}, \path{max_horas_mensuales} y \path{max_horas_anuales}. El número máximo de turnos se indica en \path{max_turnos_periodo}. Las competencias se expresan como listas de cadenas. Una ausencia indica \texttt{inicio}, \texttt{fin} y un motivo opcional. Una preferencia indica \texttt{fecha}, \texttt{tipo} y un peso opcional. En un turno de trabajo, los tipos admitidos son \texttt{M}, \texttt{T}, \texttt{N}, \texttt{G12} y \texttt{G24}. \texttt{S} y \texttt{D} se aceptan como preferencias y aparecen como estados derivados.
+
+\section{Contrato HTTP y salida}
+
+Las peticiones POST contienen \texttt{problema} y, opcionalmente, \texttt{configuracion}. La tabla~\ref{tab:http} recoge las rutas del servidor.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Operaciones de la API local}
+  \label{tab:http}
+  \begin{tabularx}{\textwidth}{@{}lp{.28\textwidth}Y@{}}
+    \hline
+    Método & Ruta & Respuesta satisfactoria \\
+    \hline
+    GET  & \path{/api/health}     & Estado del servidor. \\
+    GET  & \path{/api/ejemplo}    & Instancia ficticia y configuración inicial. \\
+    POST & \path{/api/validar}    & Confirmación de que la entrada y la configuración son válidas. \\
+    POST & \path{/api/planificar} & Propuesta y diagnóstico, incluido el caso sin solución factible encontrada. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+Los errores incluyen un campo \texttt{error}. La API devuelve 400 para datos inválidos, 404 para rutas o recursos inexistentes, 409 si el optimizador está ocupado, 413 si el cuerpo no cumple el límite de tamaño, 415 para un tipo de contenido distinto de JSON y 500 ante un error interno del cálculo. Los límites HTTP son 2\,000\,000 bytes de cuerpo, 367 días inclusivos, 1\,500 turnos, 200 profesionales y 3\,000 plazas. Para la búsqueda admite hasta 100 individuos, 200 generaciones y 100 participantes por torneo. Estos límites de admisión se aplican antes de la búsqueda.
+
+La salida, en la versión 1 del esquema, incluye \texttt{estado}, \texttt{factible}, \texttt{horizonte}, \texttt{configuracion}, \texttt{restricciones}, \texttt{evaluacion}, \path{duracion_segundos}, \path{generaciones_ejecutadas}, \texttt{evolucion}, \texttt{asignaciones} y \texttt{calendario}. Las asignaciones identifican la plaza y el turno, con \path{enfermero_id} igual a \texttt{null} si está vacante. El calendario organiza las asignaciones por persona y fecha. El último índice de generación puede ser cero y la evolución siempre incluye la población inicial.
+
+\clearpage
+\section{Reproducción del experimento}
+
+Desde la raíz del repositorio, abrir el intérprete con \texttt{python} y ejecutar el listado~\ref{lst:repro}. Para una misma revisión del código, datos, orden y configuración, se espera reproducir las claves de evaluación y la última generación. Los tiempos dependen del equipo. La ejecución conservada en \path{documents/development/evidencias/cuadrante_semilla42.json} permite inspeccionar las asignaciones del caso de referencia.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python,caption={Reproducción del estudio con cinco semillas},label={lst:repro},xleftmargin=0.9cm]
+from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
+from app.backend.serialization import cargar_problema
+
+problema = cargar_problema("examples/urgencias_semana.json")
+for semilla in range(42, 47):
+    config = ConfiguracionAG(
+        tam_poblacion=30, generaciones=50, prob_cruce=0.85,
+        prob_mutacion=0.08, elitismo=2, tam_torneo=3,
+        paciencia=15, semilla=semilla,
+    )
+    resultado = algoritmo_genetico(problema, config)
+    inicial, final = resultado.historial[0], resultado.historial[-1]
+    print(
+        semilla, inicial.incumplimientos_duros, inicial.penalizacion_blanda,
+        final.incumplimientos_duros, final.penalizacion_blanda,
+        final.generacion, round(resultado.duracion_segundos, 2),
+    )
+
+\end{lstlisting}
+\end{minipage}\par
+\end{document}

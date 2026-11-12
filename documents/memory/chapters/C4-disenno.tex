@@ -1,0 +1,97 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Diseño}
+\label{C:disenno}
+
+\section{Arquitectura}
+
+La arquitectura separa la definición del problema, la evaluación y la búsqueda de los mecanismos de entrada y salida. Python contiene las entidades y las reglas, además de los adaptadores para HTTP y archivos. React administra la edición y presenta el diagnóstico. En una instalación local el propio servidor Python sirve la compilación de la interfaz y recibe las peticiones bajo el mismo origen. La línea de comandos invoca el núcleo directamente. La figura~\ref{fig:arquitectura} muestra ambas rutas.
+
+\begin{figure}[htbp]
+  \centering
+  \setlength{\fboxsep}{8pt}
+  \begin{tabular}{@{}c@{\hspace{1.5em}}c@{}}
+    \fbox{\parbox[c][1.05cm][c]{.32\textwidth}{\centering Navegador\\Interfaz React}} &
+    \fbox{\parbox[c][1.05cm][c]{.32\textwidth}{\centering Terminal\\Archivos JSON}} \\
+    \(\updownarrow\)\enspace HTTP/JSON & \(\updownarrow\)\enspace Lectura y escritura \\
+    \fbox{\parbox[c][.55cm][c]{.32\textwidth}{\centering API local}} &
+    \fbox{\parbox[c][.55cm][c]{.32\textwidth}{\centering Línea de comandos}} \\
+    \multicolumn{2}{c}{\(\searrow\)\enspace Adaptación de datos \enspace\(\swarrow\)} \\
+    \multicolumn{2}{c}{\fbox{\parbox[c][1.05cm][c]{.70\textwidth}{\centering Núcleo Python\\Dominio, evaluación y búsqueda genética}}}
+  \end{tabular}
+  \caption{Componentes y puntos de entrada del planificador}
+  \label{fig:arquitectura}
+\end{figure}
+
+El adaptador convierte los datos recibidos en entidades tipadas. El evaluador recibe una instancia y una asignación candidata. El algoritmo compara candidatos invocando al evaluador y devuelve un resultado que el adaptador convierte a JSON. Por ello, la regla que decide si una plaza es compatible se aplica del mismo modo en el experimento, en la consola y en la interfaz.
+
+\section{Modelo de dominio}
+
+La instancia contiene el horizonte inclusivo, los profesionales, los turnos, las reglas y las asignaciones históricas. Un profesional tiene un identificador estable, contrato y conjuntos de competencias, ausencias y preferencias. El turno identifica su comienzo, duración, cobertura y competencias requeridas. La tabla~\ref{tab:modelo} recoge las relaciones con efecto directo en el cálculo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Entidades y datos que intervienen en la evaluación}
+  \label{tab:modelo}
+  \begin{tabularx}{\textwidth}{@{}p{.22\textwidth}YY@{}}
+    \hline
+    Entidad & Datos principales & Uso en la evaluación \\
+    \hline
+    Profesional y contrato & ID, competencias, fracción de jornada y máximos efectivos & Elegibilidad, límites y normalización de la carga \\
+    Turno & Fecha, hora, duración, tipo, cobertura y marca de festivo & Plazas, intervalos, cómputo y reparto \\
+    Ausencia & Intervalo inclusivo de días y motivo & Indisponibilidad en todo el intervalo \\
+    Preferencia & Fecha, tipo deseado y peso & Penalización cuando no se satisface \\
+    Historial & Profesional y turno previo fijo & Descanso, acumulaciones, rachas y estado diario \\
+    Política & Descansos mínimos, rachas máximas y pesos & Umbrales de factibilidad y coste blando \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\section{Intervalos, medianoche e historial}
+
+Cada turno se trata como un intervalo semiabierto \([a,b)\). Un turno que comienza justo cuando acaba otro queda sujeto al descanso mínimo y no coincide temporalmente con él. Las ausencias se convierten en intervalos que abarcan desde la medianoche de la primera fecha hasta la medianoche posterior a la última. La condición de intersección se aplica al turno completo. Así, una noche que entra en el primer día de vacaciones impide la asignación aunque se inicie el día anterior.
+
+Para computar jornada se parte cada intervalo al llegar a medianoche. La figura~\ref{fig:medianoche} ilustra el caso de una noche de diez horas. Si la medianoche marca un cambio de semana ISO, mes o año, cada tramo suma al período que le corresponde. El descanso comienza a las 08:00, al final del intervalo. Los días trabajados consecutivos se calculan a partir de las fechas con horas efectivas. Las noches consecutivas se calculan por fecha de inicio. Todo turno de tipo N cuenta como noche. Los demás pueden marcarse como nocturnos en la entrada. La condición de festivo se indica por turno. Las horas se interpretan como horas civiles locales, sin ajustar los cambios de hora.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tabular}{@{}r@{\enspace}c@{\enspace}l@{}}
+    Día \(d\), 22:00 & \rule{1.25cm}{1.6pt}\(\bullet\)\rule{5cm}{1.6pt} & Día \(d+1\), 08:00 \\
+     & Medianoche & \\
+     & \small 2 h en \(d\) \qquad 8 h en \(d+1\) &
+  \end{tabular}
+  \caption{División de una noche en dos tramos diarios}
+  \label{fig:medianoche}
+\end{figure}
+
+El calendario muestra los tipos que comienzan cada día. Si no comienza ningún turno, muestra \texttt{S} cuando continúa un intervalo que empezó antes de medianoche, o \texttt{D} cuando tampoco hay una continuación. Un saliente puede contar como día trabajado y no consume una plaza adicional. Las preferencias de \texttt{S} o \texttt{D} se evalúan con el mismo criterio que la vista del calendario.
+
+El historial aporta las asignaciones anteriores que siguen teniendo efectos. Para comprobar un tope mensual o anual deben incluirse las horas previas del período relevante. Los incumplimientos exclusivamente históricos quedan fuera de la búsqueda. El último turno planificado se computa completo aunque finalice fuera del horizonte. En la planificación siguiente puede incorporarse como historial.
+
+\section{Representación y evaluación}
+
+Sea \(T\) el conjunto de turnos, \(c_t\) la cobertura de \(t\) y \(E\) el conjunto de identificadores de la plantilla. El cromosoma \(x\) tiene longitud \(L=\sum_{t\in T}c_t\), con \(x_i\in E\cup\{\bot\}\), donde \(\bot\) representa una vacante. Dos posiciones pueden corresponder al mismo turno cuando su cobertura supera una plaza. La asignación de la misma persona a ambas plazas se detecta como solapamiento. La cobertura de valor cero produce cero posiciones. Los operadores pueden modificar el valor de un gen y conservan su posición y el turno que representa.
+
+\subsection{Condiciones de factibilidad}
+
+Se registra una incidencia por plaza vacante y se comprueba la compatibilidad de cada asignación con las competencias y las ausencias. Para cada profesional se revisan pares de intervalos de forma cronológica, incluyendo guardias que contienen por completo otro turno. Para dos turnos \(i,j\), ordenados por inicio, se exige \(a_j-b_i \geq d_i\) si ambos intervalos son disjuntos. El descanso \(d_i\) es el máximo entre el umbral general y los umbrales aplicables tras noche o guardia de 24 horas.
+
+El evaluador acumula horas por semana ISO, mes y año. Comprueba los períodos que reciben horas nuevas e incorpora las horas históricas de esos períodos. Los máximos de jornada ya se especifican como horas efectivas del contrato. El límite de turnos cuenta los que empiezan dentro del horizonte. También se comprueban las rachas de días trabajados y de noches, incluidas las que continúan desde el historial. Se considera factible un resultado con \(H(x)=0\), donde \(H(x)\) es el número de incidencias duras registradas.
+
+\clearpage
+\subsection{Preferencias y reparto}
+
+Para cada métrica \(m\in\{\text{horas},\text{noches},\text{festivos}\}\), se calcula la carga \(v_{em}(x)\) de las asignaciones nuevas del profesional \(e\) y se divide por su fracción de jornada \(f_e\). La dispersión utiliza la desviación absoluta media de esas cargas relativas.
+\[
+  z_{em}=\frac{v_{em}(x)}{f_e}, \qquad
+  \bar z_m=\frac{1}{|E|}\sum_{e\in E} z_{em}, \qquad
+  D_m(x)=\frac{1}{|E|}\sum_{e\in E} |z_{em}-\bar z_m|.
+\]
+Para una plantilla vacía se toma \(D_m(x)=0\). Por ejemplo, dos profesionales que trabajan 28 y 10 horas, a jornada completa y a media jornada, tienen cargas relativas de 28 y 20. La media es 24 y la dispersión es 4. Si la segunda persona tuviera 14 horas, ambas cargas relativas serían 28 y la dispersión sería cero. La medida resume la dispersión en el horizonte y su interpretación depende de la disponibilidad y del período considerado.
+
+Sea \(P(x)\) la suma de los pesos individuales de las preferencias no satisfechas dentro del horizonte. Con pesos globales no negativos \(w_p\) y \(w_m\), el coste es
+\[
+  B(x)=w_pP(x)+\sum_m w_m D_m(x).
+\]
+Los pesos determinan cuánto influye cada magnitud, ya que la suma agrega horas y recuentos. La comparación usa \((H(x),B(x))\) en orden lexicográfico: una reducción de \(H\) tiene prioridad sobre cualquier variación de \(B\). Para igual \(H\), se elige el menor coste blando. El sistema conserva los cuatro términos de \(B\) para que su interpretación pueda hacerse junto al calendario.
+\end{document}

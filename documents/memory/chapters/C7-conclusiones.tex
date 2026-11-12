@@ -1,0 +1,21 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Conclusiones y trabajo futuro}
+\label{C:conclusiones}
+
+\section{Resultados del proyecto}
+
+Turnia materializa el flujo planteado en el enunciado: recibe un problema de planificación, genera una propuesta mediante un algoritmo genético y la presenta en un calendario con diagnóstico. El núcleo trabaja con fechas, intervalos y contratos individuales. Esto permite distinguir el inicio de una noche, su cómputo en dos días y el descanso que empieza al finalizar el turno. El historial extiende esas comprobaciones al comienzo de un nuevo horizonte.
+
+La separación entre incidencias duras y coste blando hace que las mejoras de reparto o preferencias se valoren después de las condiciones obligatorias. Las vacantes permanecen en el resultado, de modo que es posible examinar una propuesta incompleta y conservarla para análisis. La integración permite utilizar el mismo modelo y el mismo evaluador desde la consola y el navegador.
+
+Las 33 pruebas ejecutadas verificaron casos de dominio, validación, operadores, CLI y API. La comparación experimental sobre la semana ficticia obtuvo factibilidad desde la inicialización en cinco ejecuciones. La evolución redujo el coste blando en cuatro y mantuvo el coste de partida en la quinta. La aportación observada se sitúa en la calidad de las propuestas de esa instancia. La evidencia de rendimiento se limita al tamaño y a las reglas del ejemplo.
+
+\section{Trabajo futuro}
+
+La primera ampliación sería validar el modelo con un centro: documentar la cobertura, los tipos de jornada, las rotaciones y el historial disponible. Después habría que añadir reglas y pruebas para el descanso semanal por ventanas, las compensaciones y los cambios de hora.
+
+Para ampliar la evaluación se necesitan instancias de distinta duración y exigencia. Un modelo exacto en casos pequeños permitiría medir la distancia respecto al óptimo. Una comparación con la construcción inicial y con el mismo presupuesto de cálculo mediría la aportación del bucle evolutivo. El perfilado permitiría valorar una evaluación incremental de la reparación.
+
+Un estudio con las personas que elaboran cuadrantes permitiría medir errores y tiempos al importar datos, corregir entradas y localizar vacantes. La edición guiada de ausencias y competencias, la identificación visible del turno en cada incidencia y el almacenamiento de escenarios ampliarían ese flujo. Para búsquedas más largas serían pertinentes el progreso y la cancelación.
+\end{document}

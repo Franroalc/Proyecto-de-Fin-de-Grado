@@ -1,0 +1,124 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Pruebas y evaluación}
+\label{C:pruebas}
+
+\section{Verificación automatizada}
+
+Se ejecutaron las 33 pruebas con \texttt{python -m unittest discover -s tests -q} el 12 de noviembre de 2026, en Windows con Python 3.14.7. La ejecución final terminó correctamente. Las pruebas de dominio construyen instancias pequeñas para comprobar comportamientos aislados. Las de integración ejercitan la línea de comandos y una API HTTP local. La tabla~\ref{tab:pruebas} relaciona las comprobaciones con los requisitos de la tabla~\ref{tab:requisitos}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cobertura funcional de las comprobaciones realizadas}
+  \label{tab:pruebas}
+  \begin{tabularx}{\textwidth}{@{}p{.23\textwidth}p{.14\textwidth}Y@{}}
+    \hline
+    Bloque & Requisitos & Casos representativos \\
+    \hline
+    Restricciones (16) & R1--R3 & Plazas múltiples, competencias, ausencia que intersecta una noche, descanso exacto, guardia con solapamiento, cambio de semana y de año, historial, rachas y equidad proporcional. \\
+    Validación (6) & R1, R2, R4 & Identificadores duplicados, cromosomas incorrectos, tipos y duraciones de guardia, campos desconocidos y parámetros fuera de rango. \\
+    Algoritmo y CLI (6) & R2, R4, R6 & Cromosomas de longitud cero y uno, caso con vacantes, invariantes de los operadores, elitismo, reproducibilidad y exportación. \\
+    API HTTP (5) & R5, R6 & Disponibilidad, validación, planificación factible e incompleta, formato de petición y conflicto por planificación concurrente. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+El caso de una noche de fin de año comprueba que las horas posteriores a medianoche se imputan al año siguiente. Otro caso comprueba el cambio de semana ISO. La prueba de descanso exacto utiliza un par de turnos cuya separación coincide con el mínimo exigido y otro cuya separación queda por debajo. Estas pruebas detectan errores de frontera que un cuadrante de ejemplo completo podría ocultar. El caso de demanda incompatible comprueba que el sistema mantiene la vacante en la salida.
+
+La verificación automatizada de R5 alcanza el contrato HTTP. La compilación del cliente consta en el manifiesto de verificación del repositorio, en \path{documents/development/evidencias/verificacion.json}. La evaluación formal de accesibilidad y de usabilidad con las personas que elaboran cuadrantes sigue pendiente. Tampoco se ha medido cobertura de líneas o ramas.
+
+\section{Protocolo del experimento semanal}
+
+Se usó la instancia ficticia \path{examples/urgencias_semana.json}, del 14 al 20 de septiembre de 2026. Contiene ocho profesionales, uno a media jornada, una ausencia por vacaciones, una preferencia de libranza y 21 plazas, una por cada turno M/T/N. Las mañanas y tardes duran siete horas y las noches, diez. La semana contiene 168 horas de demanda. La instancia carece de historial, guardias y festivos. Los pesos de preferencias, horas, noches y festivos son \(3,1,2,2\), respectivamente.
+
+Se ejecutaron cinco semillas consecutivas, de la 42 a la 46, con población 30, máximo de 50 generaciones, cruce \(0{,}85\), mutación por gen \(0{,}08\), élite de dos individuos, torneo de tres y paciencia de 15 generaciones. La referencia de cada ejecución es la mejor propuesta de la generación cero, formada por 30 construcciones iniciales. La comparación emparejada mide el cambio observado tras aplicar el bucle evolutivo con esa misma población de partida. El anexo~\ref{A:contratos} incluye el procedimiento de reproducción.
+
+Se midieron las incidencias duras, el coste blando, la última generación registrada y la duración. El tiempo del núcleo incluye la construcción de la población y la evolución, y deja fuera la lectura del archivo, la exportación y el navegador. Las cinco ejecuciones se realizaron de forma secuencial.
+
+\section{Resultados}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mejor coste blando inicial y final en la instancia semanal}
+  \label{tab:semillas}
+  \begin{tabular}{@{}rrrrr@{}}
+    \hline
+    Semilla & Coste inicial & Coste final & Última generación & Tiempo (s) \\
+    \hline
+    42 & 3,4375 & 2,6875 & 24 & 5,39 \\
+    43 & 3,4375 & 2,6875 & 16 & 3,66 \\
+    44 & 3,4375 & 2,6875 & 30 & 6,60 \\
+    45 & 2,6875 & 2,6875 & 15 & 3,46 \\
+    46 & 3,4375 & 2,6875 & 21 & 4,69 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Las cinco poblaciones iniciales contenían un cuadrante con cero incidencias duras, y las cinco propuestas finales también cubrieron las 21 plazas sin incidencias. En cuatro ejecuciones el coste blando disminuyó \(0{,}75\), un 21,8\% sobre el coste inicial de esas ejecuciones. La semilla 45 alcanzó el mismo valor en la población inicial. Las duraciones observadas oscilaron entre \(3{,}46\) y \(6{,}60\) segundos, con una mediana de \(4{,}69\) segundos.
+
+Las cinco ejecuciones terminaron con el mismo desglose ponderado: \(2{,}1875\) en dispersión de horas, \(0{,}5\) en dispersión de noches y cero en preferencias y festivos. El coste nulo de preferencias corresponde a la petición incluida en el ejemplo. El de festivos se explica por la ausencia de turnos de ese tipo. La figura~\ref{fig:evolucion} muestra los dos descensos observados con la semilla 42. El primer descenso ocurre en la generación 4 y el valor final se alcanza en la 9.
+
+\clearpage
+\begin{figure}[!ht]
+  \centering
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(127,53)
+    \put(24,50){\makebox(0,0)[l]{\small Coste blando}}
+    \put(24,12){\vector(1,0){95}}
+    \put(24,12){\vector(0,1){34}}
+    \multiput(24,12)(15,0){7}{\line(0,-1){1.5}}
+    \put(24,7){\makebox(0,0){\small 0}}
+    \put(39,7){\makebox(0,0){\small 4}}
+    \put(54,7){\makebox(0,0){\small 8}}
+    \put(69,7){\makebox(0,0){\small 12}}
+    \put(84,7){\makebox(0,0){\small 16}}
+    \put(99,7){\makebox(0,0){\small 20}}
+    \put(114,7){\makebox(0,0){\small 24}}
+    \put(69,1){\makebox(0,0){\small Generación}}
+    \put(22,16){\makebox(0,0)[r]{\small 2,6875}}
+    \put(22,36){\makebox(0,0)[r]{\small 3,3125}}
+    \put(22,40){\makebox(0,0)[r]{\small 3,4375}}
+    \multiput(22,36)(0,4){2}{\line(1,0){2}}
+    \put(22,16){\line(1,0){2}}
+    \color{blue!55!black}
+    \thicklines
+    \put(24,40){\line(1,0){15}}
+    \put(39,40){\line(0,-1){4}}
+    \put(39,36){\line(1,0){18.75}}
+    \put(57.75,36){\line(0,-1){20}}
+    \put(57.75,16){\line(1,0){56.25}}
+    \put(114,16){\circle*{1.7}}
+  \end{picture}
+  \caption{Evolución del mejor coste blando con semilla 42 y cero incidencias duras}
+  \label{fig:evolucion}
+\end{figure}
+
+\begin{table}[!ht]
+  \centering
+  \caption{Cuadrante de referencia con semilla 42 y datos ficticios}
+  \label{tab:cuadrante}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{@{}lccccccc@{}}
+    \hline
+    Profesional & Lun 14 & Mar 15 & Mié 16 & Jue 17 & Vie 18 & Sáb 19 & Dom 20 \\
+    \hline
+    Ana     & D & D & M & D & D & D & N \\
+    Beatriz & N & S & D & T & D & M & D \\
+    Carmen  & D & M & D & M & D & N & S \\
+    Diego   & T & D & T & N & S & D & D \\
+    Elena   & M & D & D & D & M & D & T \\
+    Fatima  & D & T & D & D & N & S & M \\
+    Gabriel & D & D & N & S & T & T & D \\
+    Hugo    & D & N & S & D & D & D & D \\
+    \hline
+  \end{tabular}
+\end{table}
+
+La tabla~\ref{tab:cuadrante} procede de \path{documents/development/evidencias/cuadrante_semilla42.json}. Cada columna contiene una mañana, una tarde y una noche. La preferencia de descanso del domingo se observa en la fila de Beatriz. La \texttt{S} que sigue a la noche de Hugo indica que parte de esa noche transcurre el miércoles. La noche del domingo acaba el lunes siguiente, que queda fuera de la vista semanal.
+
+\section{Interpretación y límites}
+
+En esta semana, la construcción inicial explica la factibilidad observada. El bucle evolutivo mejora el coste en cuatro de las cinco ejecuciones, y el experimento mide el efecto conjunto de selección, cruce, mutación, reconstrucción y elitismo. Para aislar el efecto de cada operador haría falta comparar configuraciones con presupuestos de evaluación equivalentes. La coincidencia del mejor coste entre semillas tampoco certifica el óptimo.
+
+Variar las semillas explora la sensibilidad al azar para un mismo escenario. La escala mensual o anual, la demanda de festivos y las combinaciones de varias competencias requieren instancias adicionales. Las reglas y preferencias de un centro asistencial tendrían que contrastarse con sus responsables antes de evaluar el uso operativo.
+\end{document}

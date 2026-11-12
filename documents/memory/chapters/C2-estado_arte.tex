@@ -1,0 +1,42 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Estado del arte}
+\label{C:estado_arte}
+
+\section{Planificación de personal de enfermería}
+
+El \emph{nurse rostering problem} consiste en asignar turnos a profesionales a lo largo de un horizonte bajo restricciones de cobertura y de asignación individual. Su dificultad depende de las reglas concretas. Den Hartog, Hoogeveen y van der Zanden demuestran NP-dificultad en sentido fuerte para una variante que combina cobertura, peticiones de días libres y secuencias prohibidas de longitud dos, incluso con tres tipos de turno de trabajo~\cite{denHartog2023}. En Turnia, si hay \(n\) profesionales y \(L\) plazas, el cromosoma permite \((n+1)^L\) combinaciones antes de evaluar restricciones. El término adicional representa una vacante. Esta cuenta describe el espacio de representación del prototipo y explica el coste de enumerarlo.
+
+La segunda competición internacional de planificación de enfermería (INRC-II) organiza el problema en etapas semanales. La información acumulada se transfiere entre semanas para evaluar restricciones que afectan a los límites del horizonte~\cite{ceschia2015}. Turnia adopta una idea afín al recibir asignaciones anteriores como historial fijo. Su contrato admite fechas y horas de inicio explícitas, lo que permite computar una guardia en los distintos períodos naturales que atraviesa.
+
+\section{Programación entera y métodos híbridos}
+
+La programación entera permite formular la asignación con variables binarias y expresar como restricciones la cobertura y las incompatibilidades. Mischek y Musliu estudian extensiones de programación entera para INRC-II que tienen en cuenta las consecuencias de una decisión semanal sobre las etapas siguientes~\cite{mischek2019}. Un modelo exacto de la instancia de Turnia sería una referencia para obtener cotas o certificar el óptimo en casos pequeños. Su implementación exigiría trasladar al modelo las reglas temporales y reproducir el coste del evaluador para que la comparación utilizase el mismo criterio.
+
+Los métodos evolutivos mantienen varias propuestas simultáneamente y modifican sus asignaciones mediante operadores aleatorios. En planificación de enfermería, Abayomi-Alli et al. combinan operadores genéticos y memoria tabú en un caso hospitalario~\cite{abayomi2022}. La memoria tabú permite condicionar el recorrido de la búsqueda con información sobre decisiones anteriores. Turnia conserva los mejores individuos de cada generación y utiliza una reparación constructiva que comprueba la compatibilidad de las asignaciones heredadas. Su estado evolutivo consiste en la población actual y la traza del mejor valor por generación.
+
+Wang et al. combinan una construcción voraz acotada, programación entera y un algoritmo genético local con codificación dinámica~\cite{wang2023}. Su evaluación usa instancias ORTEC y compara métodos sobre el mismo banco de pruebas. Esta estructura experimental es relevante para el proyecto: permite atribuir resultados a un método bajo unas reglas comunes. En Turnia, la primera comparación usa como referencia la propia población inicial, ya que la construcción por sí sola puede cubrir todas las plazas.
+
+\section{Herramientas y transferencia al proyecto}
+
+Leung et al. desarrollan una herramienta con componentes de código abierto a partir de los requisitos de una unidad hospitalaria y de las peticiones del personal~\cite{leung2022}. El caso ilustra que la calidad de un cuadrante depende de la relación entre los datos, las reglas y el flujo de trabajo de la unidad. Turnia permite revisar esos elementos desde una interfaz local y conserva un formato de intercambio que facilita inspeccionar una ejecución. Las métricas del caso hospitalario de Leung et al. corresponden a sus datos y a su procedimiento de evaluación.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Métodos estudiados y su relación con el diseño de Turnia}
+  \label{tab:estado-arte}
+  \begin{tabularx}{\textwidth}{@{}p{.24\textwidth}YY@{}}
+    \hline
+    Trabajo & Método o formulación & Relación con Turnia \\
+    \hline
+    INRC-II~\cite{ceschia2015} & Planificación por etapas con datos de frontera & Incorporación de historial al evaluar un horizonte \\
+    Mischek y Musliu~\cite{mischek2019} & Programación entera multietapa & Referencia posible para comparar calidad en instancias equivalentes \\
+    Abayomi-Alli et al.~\cite{abayomi2022} & Algoritmo genético con memoria tabú & Uso de mecanismos adicionales para guiar la búsqueda \\
+    Wang et al.~\cite{wang2023} & Construcción voraz, programación entera y búsqueda genética local & Interés de medir por separado la construcción y la evolución \\
+    Leung et al.~\cite{leung2022} & Herramienta de planificación a partir de datos de una unidad & Importancia de incorporar políticas locales y peticiones del personal \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+La tabla~\ref{tab:estado-arte} reúne las aportaciones que se trasladan al diseño y a su evaluación. El algoritmo genético responde al encargo del proyecto. La representación por plazas y la reparación con el mismo evaluador que se usa para diagnosticar resultados permiten mantener una correspondencia directa entre la demanda, el cuadrante y las incidencias.
+\end{document}
