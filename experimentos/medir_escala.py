@@ -42,4 +42,4 @@ if __name__ == "__main__":
     salida.writerow(("dias", "personas", "plazas", "estado", "segundos", "duras", "coste_blando"))
     for dias in (7, 30, 365):
         for plantilla in (8, 32):
-            salida.writerow(medir(dias, plantilla, 20))
+            salida.writerow(medir(dias, plantilla, 300))
