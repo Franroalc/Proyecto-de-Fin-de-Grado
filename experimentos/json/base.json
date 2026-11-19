@@ -1,0 +1,404 @@
+{
+  "inicio": "2026-09-14",
+  "fin": "2026-09-20",
+  "enfermeros": [
+    {
+      "id": "ENF-10",
+      "nombre": "Ana",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [
+        {
+          "inicio": "2026-09-14",
+          "fin": "2026-09-15",
+          "motivo": "vacaciones"
+        }
+      ],
+      "preferencias": []
+    },
+    {
+      "id": "ENF-20",
+      "nombre": "Beatriz",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-09-20",
+          "tipo": "D",
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "ENF-30",
+      "nombre": "Carmen",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": []
+    },
+    {
+      "id": "ENF-40",
+      "nombre": "Diego",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": []
+    },
+    {
+      "id": "ENF-50",
+      "nombre": "Elena",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": []
+    },
+    {
+      "id": "ENF-60",
+      "nombre": "Fatima",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": []
+    },
+    {
+      "id": "ENF-70",
+      "nombre": "Gabriel",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_horas_mensuales": 160,
+        "max_horas_anuales": 1600
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": []
+    },
+    {
+      "id": "ENF-80",
+      "nombre": "Hugo",
+      "contrato": {
+        "fraccion_jornada": 0.5,
+        "max_horas_semanales": 20,
+        "max_horas_mensuales": 80,
+        "max_horas_anuales": 800
+      },
+      "competencias": [
+        "urgencias"
+      ],
+      "ausencias": [],
+      "preferencias": []
+    }
+  ],
+  "turnos": [
+    {
+      "id": "2026-09-14-M",
+      "fecha": "2026-09-14",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-14-T",
+      "fecha": "2026-09-14",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-14-N",
+      "fecha": "2026-09-14",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-15-M",
+      "fecha": "2026-09-15",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-15-T",
+      "fecha": "2026-09-15",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-15-N",
+      "fecha": "2026-09-15",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-16-M",
+      "fecha": "2026-09-16",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-16-T",
+      "fecha": "2026-09-16",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-16-N",
+      "fecha": "2026-09-16",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-17-M",
+      "fecha": "2026-09-17",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-17-T",
+      "fecha": "2026-09-17",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-17-N",
+      "fecha": "2026-09-17",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-18-M",
+      "fecha": "2026-09-18",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-18-T",
+      "fecha": "2026-09-18",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-18-N",
+      "fecha": "2026-09-18",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-19-M",
+      "fecha": "2026-09-19",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-19-T",
+      "fecha": "2026-09-19",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-19-N",
+      "fecha": "2026-09-19",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-20-M",
+      "fecha": "2026-09-20",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-20-T",
+      "fecha": "2026-09-20",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-09-20-N",
+      "fecha": "2026-09-20",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "urgencias"
+      ],
+      "festivo": false
+    }
+  ],
+  "restricciones": {
+    "descanso_minimo_horas": 12,
+    "descanso_tras_noche_horas": 24,
+    "descanso_tras_guardia_24_horas": 24,
+    "max_noches_consecutivas": 2,
+    "max_dias_consecutivos": 6,
+    "peso_preferencias": 3,
+    "peso_equidad_horas": 1,
+    "peso_equidad_noches": 2,
+    "peso_equidad_festivos": 2
+  },
+  "historial": []
+}
