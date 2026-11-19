@@ -53,12 +53,16 @@ La salida, en la versión 1 del esquema, incluye \texttt{estado}, \texttt{factib
 \clearpage
 \section{Reproducción del experimento}
 
-Desde la raíz del repositorio, abrir el intérprete con \texttt{python} y ejecutar el listado~\ref{lst:repro}. Para una misma revisión del código, datos, orden y configuración, se espera reproducir las claves de evaluación y la última generación. Los tiempos dependen del equipo. La ejecución conservada en \path{documents/development/evidencias/cuadrante_semilla42.json} permite inspeccionar las asignaciones del caso de referencia.
+Desde la raíz del repositorio, abrir el intérprete con \texttt{python} y ejecutar el listado~\ref{lst:repro}. El listado calcula la clave inicial, la clave final y la mejor clave de la referencia a partir de la cantidad de cuadrantes construidos. Con la misma revisión del código, los datos y su orden se espera reproducir las claves y la última generación. Los tiempos dependen del equipo. La ejecución conservada en \path{documents/development/evidencias/cuadrante_semilla42.json} permite inspeccionar las asignaciones del caso de referencia.
 
 \noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[language=Python,caption={Reproducción del estudio con cinco semillas},label={lst:repro},xleftmargin=0.9cm]
+\begin{lstlisting}[language=Python,caption={Reproducción de la búsqueda y de la comparación con la referencia},label={lst:repro},xleftmargin=0.9cm]
+from random import Random
+
+from app.backend.fitness import calcular_fitness
 from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
 from app.backend.serialization import cargar_problema
+from app.backend.utils import generar_poblacion
 
 problema = cargar_problema("examples/urgencias_semana.json")
 for semilla in range(42, 47):
@@ -69,11 +73,15 @@ for semilla in range(42, 47):
     )
     resultado = algoritmo_genetico(problema, config)
     inicial, final = resultado.historial[0], resultado.historial[-1]
-    print(
-        semilla, inicial.incumplimientos_duros, inicial.penalizacion_blanda,
-        final.incumplimientos_duros, final.penalizacion_blanda,
-        final.generacion, round(resultado.duracion_segundos, 2),
+    nuevos_por_generacion = config.tam_poblacion - config.elitismo
+    cantidad = config.tam_poblacion + final.generacion * nuevos_por_generacion
+    candidatos = generar_poblacion(cantidad, problema, Random(semilla))
+    referencia = min(calcular_fitness(x, problema).clave for x in candidatos)
+    clave_inicial = (
+        inicial.incumplimientos_duros, inicial.penalizacion_blanda
     )
+    print(semilla, clave_inicial, resultado.evaluacion.clave, referencia)
+    print(final.generacion, cantidad, round(resultado.duracion_segundos, 2))
 
 \end{lstlisting}
 \end{minipage}\par
