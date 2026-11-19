@@ -20,19 +20,19 @@ test('edita la plantilla, genera el cuadrante y descarga JSON y PDF', async ({ p
   }
   await page.getByRole('button', { name: /Datos JSON/ }).click();
   const descarga = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Guardar escenario JSON' }).click();
+  await page.getByRole('button', { name: /Exportar entrada/ }).click();
   const archivo = JSON.parse(await readFile(await (await descarga).path()));
-  expect(archivo.ejecucion.genes).toHaveLength(21);
+  expect(archivo.enfermeros[0].nombre).toBe('Profesional de prueba');
   await page.reload();
   await page.getByRole('button', { name: /Datos JSON/ }).click();
   const importar = contenido => page.getByLabel('Importar JSON').setInputFiles({
     name: 'escenario.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(contenido)),
   });
-  await importar({ ...archivo, version: 99 });
+  await importar({ formato: 'turnia.escenario', version: 99 });
   await expect(page.getByRole('alert')).toContainText('incompatible');
   await importar(archivo);
-  await expect(page.getByRole('rowheader', { name: /Profesional de prueba/ })).toBeVisible();
-  await expect(page.getByText('Escenario recuperado.')).toBeVisible();
+  await expect(page.getByText('Datos validados y aplicados.')).toBeVisible();
+  expect(JSON.parse(await page.getByRole('textbox').inputValue())).toEqual(archivo);
 });
 
 test('recupera una entrada inválida e importa una plantilla sin cobertura', async ({ page, request }) => {

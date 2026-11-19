@@ -1,14 +1,5 @@
 import { api } from './api';
 
-export function crearEscenario(datos, limite, resultado) {
-  const ejecucion = resultado && {
-    genes: resultado.asignaciones.map(plaza => plaza.enfermero_id),
-    evolucion: resultado.evolucion,
-    duracion_segundos: resultado.duracion_segundos,
-  };
-  return { formato: 'turnia.escenario', version: 1, ...datos, limite_segundos: limite, ejecucion };
-}
-
 export async function recuperarEscenario(archivo) {
   if (archivo.formato !== 'turnia.escenario' || archivo.version !== 1) {
     throw new Error('Formato o versión de escenario incompatible.');
