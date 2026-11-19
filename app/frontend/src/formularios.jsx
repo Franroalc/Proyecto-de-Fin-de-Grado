@@ -1,3 +1,4 @@
+import { CampoConAyuda } from './CampoConAyuda';
 import React, { useLayoutEffect, useRef } from 'react';
 
 export function Lista({ items = [], onChange, crear, nombre, children, disabled = false, altaAlInicio = false }) {
@@ -27,7 +28,7 @@ export function Lista({ items = [], onChange, crear, nombre, children, disabled 
 export function Competencias({ items = [], onChange }) {
   return <Lista nombre="Competencia" items={items.map(texto => ({ texto }))} crear={() => ({ texto: '' })}
     onChange={filas => onChange(filas.map(f => f.texto))}>
-    {(fila, editar) => <label>Nombre de la competencia<input required value={fila.texto} onChange={e => editar({ texto: e.target.value })}/></label>}
+    {(fila, editar) => <label>Competencia<input required value={fila.texto} onChange={e => editar({ texto: e.target.value })}/></label>}
   </Lista>;
 }
 
@@ -51,7 +52,7 @@ export function Disponibilidad({ persona, inicio, editar }) {
         <label>Tipo preferido<select value={p.tipo} onChange={e => cambiar({ tipo: e.target.value })}>
           {Object.entries({ M: 'Mañana', T: 'Tarde', N: 'Noche', G12: 'Guardia de 12 horas', G24: 'Guardia de 24 horas', S: 'Saliente', D: 'Descanso' }).map(([t, nombre]) => <option key={t} value={t}>{nombre}</option>)}
         </select></label>
-        <label>Importancia de la preferencia (0 para ignorarla)<input type="number" min="0" step="any" value={p.peso ?? 1} onChange={e => cambiar({ peso: Number(e.target.value) })}/></label>
+        <CampoConAyuda titulo="Importancia" ayuda="Un valor mayor da más peso a esta preferencia. Usa 0 para ignorarla."><input type="number" min="0" step="any" value={p.peso ?? 1} onChange={e => cambiar({ peso: Number(e.target.value) })}/></CampoConAyuda>
       </div>}
     </Lista>
   </details>;

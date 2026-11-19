@@ -28,3 +28,16 @@ export const reglasIniciales = {
   max_noches_consecutivas: 2, max_dias_consecutivos: 6, peso_preferencias: 1,
   peso_equidad_horas: 1, peso_equidad_noches: 1, peso_equidad_festivos: 1,
 };
+
+export const titulosCortos = {
+  fraccion_jornada: 'Jornada', max_horas_semanales: 'Horas por semana',
+  max_horas_mensuales: 'Horas por mes', max_horas_anuales: 'Horas por año',
+  max_turnos_periodo: 'Límite de turnos', descanso_minimo_horas: 'Entre turnos',
+  descanso_tras_noche_horas: 'Tras una noche', descanso_tras_guardia_24_horas: 'Tras guardia de 24 h',
+  max_noches_consecutivas: 'Noches seguidas', max_dias_consecutivos: 'Días seguidos',
+  peso_preferencias: 'Preferencias', peso_equidad_horas: 'Reparto de horas',
+  peso_equidad_noches: 'Reparto de noches', peso_equidad_festivos: 'Reparto de festivos',
+  tam_poblacion: 'Población', generaciones: 'Generaciones', elitismo: 'Élite',
+  tam_torneo: 'Tamaño del torneo', prob_cruce: 'Cruce', prob_mutacion: 'Mutación',
+  paciencia: 'Paciencia', semilla: 'Semilla',
+};

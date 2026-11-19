@@ -13,3 +13,9 @@
 .fields { align-items: end; }
 .fields > label { min-width: 0; }
 .fields > label > :is(input:not([type=checkbox]), select) { min-height: 42px; }
+.rotulo-campo { display: flex; align-items: center; gap: .35rem; }
+.campo-con-ayuda { min-width: 0; }
+.rotulo-campo label { white-space: nowrap; }
+.panel .boton-ayuda { padding: 0; width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; color: #345749; }
+.campo-con-ayuda > input { min-height: 42px; }
+.ayuda-campo { max-width: min(28rem, 85vw); padding: 1rem; border: 1px solid #74897c; border-radius: 8px; color: #233a35; box-shadow: 0 4px 18px #233a3526; }
