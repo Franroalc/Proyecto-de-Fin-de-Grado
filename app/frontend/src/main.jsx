@@ -31,6 +31,14 @@ function App() {
     try { const value = await api('planificar', data); setResult(value); setTab('Cuadrante'); setNotice('Planificación terminada.'); }
     catch (e) { setError(e.message); setNotice(''); } finally { setBusy(false); }
   }
+  async function exportCalendar() {
+    try {
+      const { calendarPdf } = await import('./calendarPdf');
+      calendarPdf(result, labels).save(`cuadrante-${result.horizonte.inicio}-${result.horizonte.fin}.pdf`);
+    } catch {
+      setError('No se pudo descargar el calendario PDF. Vuelve a intentarlo.');
+    }
+  }
   async function apply(text) {
     setBusy(true); setError('');
     try { const problem = JSON.parse(text); await api('validar', { ...data, problema: problem }); update({ ...data, problema: problem }); setNotice('Datos validados y aplicados.'); }
@@ -49,7 +57,7 @@ function App() {
         <div className="stats"><article><span>Equipo asistencial</span><strong>{problem.enfermeros.length}<small> profesionales</small></strong></article><article><span>Cobertura solicitada</span><strong>{problem.turnos.reduce((n, t) => n + t.cobertura_minima, 0)}<small> plazas</small></strong></article><article><span>Horizonte de planificación</span><strong className="dates">{problem.inicio} <span>→</span> {problem.fin}</strong></article></div>
         {dirty && <div className="alert">Hay cambios JSON pendientes. Aplícalos o descártalos en Datos JSON antes de generar.</div>}
         <fieldset disabled={busy || loading} className="content">
-        {tab === 'Cuadrante' && <section className="panel"><div className="panel-heading"><div><h2>Cuadrante del equipo</h2><p className="muted">Asignaciones por profesional y día</p></div>{result && <button onClick={() => download('cuadrante.json', result)}>Exportar resultado ↓</button>}</div>
+        {tab === 'Cuadrante' && <section className="panel"><div className="panel-heading"><div><h2>Cuadrante del equipo</h2><p className="muted">Asignaciones por profesional y día</p></div>{result && <div className="actions"><button className="primary" onClick={exportCalendar}>Descargar calendario PDF ↓</button><button onClick={() => download('cuadrante.json', result)}>Exportar JSON ↓</button></div>}</div>
           {!result ? <div className="empty"><div className="calendar-icon">▦</div><h2>Tu próximo cuadrante empieza aquí</h2><p>Revisa la plantilla y las coberturas, ajusta las restricciones<br/>y genera una propuesta con el optimizador.</p><button onClick={() => setTab('Plantilla')}>Revisar plantilla →</button></div> : <>
             <div className={`alert ${result.factible ? 'success' : ''}`}><strong>{result.factible ? 'Solución factible' : 'No se ha encontrado una solución factible'}</strong> · {result.generaciones_ejecutadas} generaciones · {result.duracion_segundos.toFixed(2)} s{!result.factible && <p>La propuesta contiene incumplimientos. Esto no demuestra que el problema sea imposible.</p>}</div>
             <div className="table-wrap"><table><thead><tr><th>Profesional</th>{days.map(day => <th key={day}>{new Date(day + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })}</th>)}</tr></thead><tbody>{result.calendario.map(person => <tr key={person.enfermero_id}><th>{person.nombre}<small>{person.enfermero_id}</small></th>{days.map(day => <td key={day}>{person.dias[day].map((shift, i) => <span key={i} className={`shift ${shift}`} title={labels[shift]}>{shift}</span>)}</td>)}</tr>)}</tbody></table></div>
