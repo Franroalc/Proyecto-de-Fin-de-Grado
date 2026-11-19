@@ -35,11 +35,12 @@ test('edita disponibilidad, cobertura e historial y valida los datos resultantes
   expect((await request.post('/api/validar', { data: { problema } })).ok()).toBeTruthy();
 });
 
-test('muestra el título y la ayuda del tiempo máximo sin abrir un tooltip', async ({ page }) => {
+test('muestra el título y la ayuda del tiempo máximo con el mismo control que los demás ajustes', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Configuración/ }).click();
-  await expect(page.getByRole('heading', { name: 'Optimización del cuadrante' })).toBeVisible();
-  await expect(page.getByText('Tiempo máximo de búsqueda (segundos)', { exact: true })).toBeVisible();
-  await expect(page.getByRole('spinbutton', { name: 'Tiempo máximo de búsqueda (segundos)' })).toHaveValue('300');
+  await expect(page.getByRole('heading', { name: 'Optimización' })).toBeVisible();
+  await expect(page.getByText('Tiempo máximo (s)', { exact: true })).toBeVisible();
+  await expect(page.getByRole('spinbutton', { name: 'Tiempo máximo (s)' })).toHaveValue('300');
+  await page.getByRole('button', { name: 'Ayuda sobre Tiempo máximo (s)' }).click();
   await expect(page.getByText(/Elige entre 1 y 3600 segundos/)).toBeVisible();
 });

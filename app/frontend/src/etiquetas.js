@@ -31,7 +31,7 @@ export const reglasIniciales = {
 };
 
 export const titulosCortos = {
-  limite_segundos: 'Tiempo máximo de búsqueda (segundos)',
+  limite_segundos: 'Tiempo máximo (s)',
   fraccion_jornada: 'Jornada', max_horas_semanales: 'Horas por semana',
   max_horas_mensuales: 'Horas por mes', max_horas_anuales: 'Horas por año',
   max_turnos_periodo: 'Límite de turnos', descanso_minimo_horas: 'Entre turnos',
