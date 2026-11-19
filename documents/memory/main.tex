@@ -41,7 +41,7 @@
 \setlength\parskip{1em}
 
 % Para tener los elementos de texto en español
-\usepackage[english,spanish]{babel}
+\usepackage[spanish]{babel}
 % Para poder resaltar un texto en amarillo con \hl{}
 \usepackage{soul}
 % Definición de colores
@@ -54,6 +54,7 @@
 % Hiperreferencias
 \usepackage[hyphens]{url}
 \usepackage{hyperref}
+\newcommand{\doiref}[1]{\href{https://doi.org/#1}{DOI: \nolinkurl{#1}}.}
 \hypersetup{
     pdftitle={\PFGtitulo},
 	colorlinks = true,
@@ -257,23 +258,12 @@
 
 Este Proyecto Fin de Grado presenta Turnia, un prototipo local que genera cuadrantes de enfermería de urgencias en el contexto del Servicio Andaluz de Salud. El modelo representa coberturas, competencias, ausencias, contratos e historial. Trabaja con intervalos de tiempo para comprobar descansos y distribuir entre fechas las horas de las noches y guardias. Un algoritmo genético con reparación constructiva prioriza las restricciones obligatorias y, a igualdad de incumplimientos, minimiza un coste de preferencias y reparto de horas, noches y festivos. El núcleo en Python se utiliza desde una línea de comandos y una interfaz web en React que presenta el calendario, las incidencias y la evolución del resultado.
 
-Se ejecutaron 33 pruebas automatizadas y se evaluó una instancia ficticia de siete días, ocho profesionales y 21 plazas con cinco semillas. Las cinco ejecuciones contaron con una propuesta factible desde la población inicial. La evolución redujo el coste blando de 3,4375 a 2,6875 en cuatro ejecuciones y mantuvo el valor de 2,6875 en la restante. El estudio mide la aportación de la búsqueda en ese escenario. La validación con datos asistenciales y la evaluación en horizontes mayores quedan como trabajo futuro.
+Se ejecutaron 33 pruebas automatizadas y se evaluó una instancia ficticia de siete días, ocho profesionales y 21 plazas con cinco semillas. Las cinco ejecuciones contaron con una propuesta factible desde la población inicial. La evolución redujo el coste blando de 3,4375 a 2,6875 en cuatro ejecuciones y mantuvo el valor de 2,6875 en la restante. La construcción aleatoria repetida alcanzó el mismo coste final con el mismo número de cuadrantes construidos en cada ejecución. Estos resultados acotan la aportación observada del algoritmo genético a la mejora respecto de su población inicial en el caso semanal. Quedan pendientes la validación con datos asistenciales y la evaluación en horizontes mayores.
 
 \section*{Palabras clave}
 Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optimización combinatoria, restricciones de jornada.
 
-\chapter*{Abstract} % El * indica que no queremos que añada la palabra "Capitulo"
-
-\begin{otherlanguage}{english}
-This final degree project presents Turnia, a local prototype for generating emergency nursing rosters in the context of the Andalusian Health Service. The model represents staffing requirements, skills, absences, contracts and previous assignments. It uses time intervals to check rest periods and allocate hours to the dates on which overnight shifts and on-call duties are worked. A genetic algorithm with constructive repair gives priority to hard constraints. Among rosters with the same number of violations, it minimises a cost based on staff preferences and the distribution of hours, night shifts and holiday shifts. The Python core is accessible through a command-line tool and a React web interface that displays the roster, violations and search progress.
-
-The evaluation included 33 automated tests and five runs with different random seeds on a synthetic seven-day instance with eight nurses and 21 required assignments. All five runs started with a feasible roster in the initial population. The evolutionary search reduced the soft cost from 3.4375 to 2.6875 in four runs and retained the initial value of 2.6875 in the remaining run. The experiment measures the contribution of the search on this instance. Validation with clinical staffing data and evaluation over longer planning horizons remain future work.
-\section*{Keywords}
-Shift scheduling, emergency nursing, genetic algorithms, combinatorial optimisation, working-time constraints.
-\end{otherlanguage}
-
-
-
+\setcounter{tocdepth}{1}
 \tableofcontents %% Índice general
 
 \listoftables
