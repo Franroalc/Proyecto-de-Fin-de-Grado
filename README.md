@@ -4,6 +4,16 @@ Modelo de dominio, evaluación de restricciones, algoritmo genético, API local 
 interfaz React. Python 3.11 o superior para el backend, sin dependencias externas.
 El frontend requiere Node.js y npm para compilar.
 
+## Convención de commits
+
+Todos los commits del proyecto deben llevar un título en inglés con el formato
+`tipo: descripción`. Escribe el tipo en minúsculas y empieza la descripción
+con un verbo en imperativo, como en `feat: export weekly shift calendars as PDF`.
+Usa un tipo acorde con el cambio, por ejemplo `feat` para funcionalidades,
+`fix` para correcciones, `test` para pruebas y `docs` para documentación.
+Antes de publicar una rama, revisa sus commits y corrige los títulos que
+incumplan esta convención.
+
 ## Documentación para la memoria del TFG
 
 La [guía técnica de implementación](documents/development/README.md) desarrolla
