@@ -3,6 +3,12 @@
 \chapter{Desarrollo}
 \label{C:desarrollo}
 
+\section{Metodología de desarrollo}
+
+La metodología se apoya en incrementos que pueden verificarse por separado. El primero reúne las entradas, las reglas y los casos mínimos de cobertura, descanso y ausencia. El segundo incorpora la búsqueda sobre ese evaluador y la línea de comandos para repetir ejecuciones con semilla fija. El tercero expone el mismo cálculo mediante HTTP y lo conecta a la interfaz. Esta secuencia permite comprobar reglas y operadores antes de depender del navegador. Los hitos propuestos para el trimestre se recogen en la tabla~\ref{tab:plan-trimestre}.
+
+El repositorio reúne el código, las pruebas, la instancia ficticia y una salida de referencia. Durante la evaluación, los cambios en reglas se pueden contrastar primero con casos pequeños y después con la ejecución semanal. El parámetro de semilla permite reproducir las decisiones de búsqueda. El resultado JSON permite revisar las asignaciones y el diagnóstico sin abrir la interfaz.
+
 \section{Implementación del núcleo}
 
 El núcleo se implementó en Python con la biblioteca estándar. El modelo usa clases de datos, tipos enumerados y fechas civiles. La adaptación del prototipo inicial sustituyó los días numéricos y el modelo de personal médico por entidades de enfermería con contratos y fechas reales. Esta transición permitió representar intervalos que cruzan medianoche y conservar asignaciones históricas como entrada. El módulo de dominio valida invariantes como la unicidad de identificadores y la duración de las guardias. El adaptador JSON valida formas y campos y convierte los valores al modelo.
@@ -54,7 +60,7 @@ Una propuesta incompleta se serializa con su estado y sus incidencias, tanto en 
 
 \section{Interfaz web}
 
-La interfaz se desarrolla con React y se empaqueta con Vite. Los formularios permiten editar la plantilla, las coberturas y la configuración. El editor JSON amplía el acceso a los datos avanzados. Al validar el borrador, la aplicación envía el problema al backend y lo sustituye en el estado de trabajo si la respuesta es satisfactoria. Mientras haya un borrador pendiente, el botón de generación queda deshabilitado. Si se modifica la entrada aplicada o la configuración, la interfaz retira el cuadrante previo para evitar asociarlo a un escenario distinto.
+La interfaz se desarrolla con React y se empaqueta con Vite. Los formularios permiten editar la plantilla, las coberturas y la configuración. El editor JSON amplía el acceso a los datos avanzados. Al validar el borrador, la aplicación envía el problema al servidor y lo sustituye en el estado de trabajo si la respuesta es satisfactoria. Mientras haya un borrador pendiente, el botón de generación queda deshabilitado. Si se modifica la entrada aplicada o la configuración, la interfaz retira el cuadrante previo para evitar asociarlo a un escenario distinto.
 
 La vista del cuadrante utiliza filas por profesional y columnas por fecha. Las celdas conservan el código textual del turno junto al color. El diagnóstico, el coste y la evolución se consultan debajo del calendario. La lista visible muestra el código y el detalle de cada incumplimiento. El identificador del turno asociado se puede consultar en el JSON exportado. La descarga se crea en el navegador y permite guardar el escenario y el resultado en archivos independientes.
 \end{document}

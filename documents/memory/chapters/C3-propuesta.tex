@@ -36,4 +36,37 @@ La tabla~\ref{tab:requisitos} agrupa los requisitos por el resultado que debe po
 La trazabilidad del diagnóstico exige que cada incumplimiento incluya un código y un detalle, con la identificación de la persona o turno cuando corresponda. La reproducibilidad requiere conservar la entrada, la configuración y la versión del código. La mantenibilidad se apoya en un núcleo que se puede ejecutar desde los distintos canales de uso y probar de manera independiente. La validación de entrada comprueba datos e invariantes antes de iniciar la búsqueda. Determinar si se encuentra un cuadrante factible corresponde a la planificación.
 
 El almacenamiento consiste en archivos JSON y estado temporal del navegador. La revisión y aprobación institucional del cuadrante, la publicación y la integración con sistemas de personal quedan fuera del flujo implementado. El prototipo contempla la disponibilidad derivada de ausencias autorizadas. La gestión del saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas requieren reglas adicionales. La memoria conserva las referencias de la propuesta como antecedentes del alcance, y el experimento utiliza un perfil ficticio para comprobar el comportamiento de las reglas implementadas.
+\clearpage
+\section{Planificación del trabajo en doce semanas}
+\label{sec:plan-trimestre}
+
+Se plantea un calendario de doce semanas, con una dedicación estimada de veinte horas semanales y un total de 240 horas. Estas cifras dimensionan el trabajo de una persona y sirven para priorizar entregables. La tabla~\ref{tab:plan-trimestre} expresa la planificación en semanas relativas al inicio. Las horas son una estimación del esfuerzo y los hitos describen resultados verificables.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Plan de trabajo estimado para un trimestre}
+  \label{tab:plan-trimestre}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}p{.12\textwidth}rp{.24\textwidth}Y@{}}
+    \hline
+    Semanas & Horas & Paquete de trabajo & Resultado para cerrar la fase \\
+    \hline
+    1--2   & 40 & Análisis y alcance & Reglas priorizadas, revisión bibliográfica inicial y casos de referencia. \\
+    3--4   & 40 & Modelo y evaluación & Instancia JSON validada y pruebas de cobertura, contratos y fronteras temporales. \\
+    5--7   & 60 & Búsqueda genética & Operadores y reparación ejecutables desde consola, con semilla y diagnóstico reproducibles. \\
+    8--9   & 40 & Integración e interfaz & Flujo local de preparación, planificación, consulta y exportación, mediante la API y la aplicación web. \\
+    10--12 & 60 & Evaluación y memoria & Pruebas de regresión, comparación de búsquedas, manual de uso y memoria revisada. \\
+    \hline
+    Total & 240 & & \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+El modelo y el evaluador se sitúan antes que los operadores porque sus resultados determinan qué candidatos pueden conservarse. La consola permite verificar el algoritmo mientras se desarrolla la interfaz. La redacción de requisitos y decisiones acompaña al desarrollo. En la última fase se completan el análisis de resultados, la revisión de referencias y la preparación de la entrega.
+
+\subsection{Riesgos y criterio de cierre}
+
+El riesgo principal de alcance es que las políticas de un centro requieran más reglas o datos de los disponibles en un trimestre. Para gestionar esa dependencia, el prototipo utiliza parámetros explícitos, historial aportado como entrada y un escenario ficticio. Otro riesgo es que el tiempo de cálculo crezca con las plazas y el historial. Se limita el presupuesto de búsqueda y se documenta el comportamiento medido en la instancia semanal. Si la integración se retrasa, la consola conserva un recorrido completo para ejecutar y verificar el núcleo.
+
+La entrega del trimestre requiere un recorrido reproducible desde los datos hasta el cuadrante, la identificación de vacantes, pruebas de las restricciones y una comparación documentada con una referencia. El despliegue institucional, la persistencia y la validación con datos reales necesitan fases posteriores.
 \end{document}
