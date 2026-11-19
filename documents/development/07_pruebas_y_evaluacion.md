@@ -177,3 +177,5 @@ Variar población, mutación, torneo, elitismo y paciencia de forma controlada. 
 Comprobar carga inicial y recarga del ejemplo; modificar un contrato y verificar que desaparece el resultado previo; editar JSON con error y confirmar que no sustituye los datos; descartar el borrador y volver a generar; importar una instancia válida; exportar entrada y resultado y revisar sus diferencias; generar con plantilla vacía y demanda positiva; detener el backend y comprobar el mensaje de conexión; revisar la tabla en pantalla estrecha y recorrer los campos con teclado.
 
 Para convertir este guion en evidencia, registrar fecha, navegador, versión, pasos, resultado esperado, observado y captura correspondiente. En esta revisión el guion queda documentado, no ejecutado.
+
+El [protocolo de validación de la interfaz](10_validacion_interfaz.md) recoge los recorridos verificados en Chromium y las tareas para la evaluación con participantes.
