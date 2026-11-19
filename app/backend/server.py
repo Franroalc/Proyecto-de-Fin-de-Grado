@@ -8,6 +8,7 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import unquote, urlsplit
 
+from .escenarios import recuperar_ejecucion
 from . import trabajos
 from .genetic_algorithm import ConfiguracionAG, algoritmo_genetico
 from .serialization import problema_desde_dict, resultado_a_dict
@@ -59,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
         partes = ruta.split("/")
         if len(partes) == 5 and partes[1:3] == ["api", "trabajos"] and partes[4] == "cancelar":
             return self.estado_trabajo(partes[3], cancelar=True)
-        if urlsplit(self.path).path not in ("/api/validar", "/api/planificar", "/api/trabajos"):
+        if urlsplit(self.path).path not in ("/api/validar", "/api/planificar", "/api/trabajos", "/api/recuperar"):
             return self.json_response(404, {"error": "Endpoint inexistente"})
         if self.headers.get_content_type() != "application/json":
             return self.json_response(415, {"error": "Se requiere application/json"})
@@ -68,6 +69,7 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= MAX_BODY:
                 return self.json_response(413, {"error": "El cuerpo debe ocupar entre 1 byte y 2 MB"})
             data = json.loads(self.rfile.read(length))
+            ejecucion = data.pop('ejecucion', None) if ruta == '/api/recuperar' and isinstance(data, dict) else None
             limite = 300
             if ruta == '/api/trabajos' and isinstance(data, dict):
                 limite = data.pop('limite_segundos', 300)
@@ -81,6 +83,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("El servidor local admite hasta 367 días, 1500 turnos, 200 personas y 3000 plazas")
             if config.tam_poblacion > 100 or config.generaciones > 200 or config.tam_torneo > 100:
                 raise ValueError("Máximos del servidor: población 100, generaciones 200 y torneo 100")
+            if ruta == '/api/recuperar':
+                resultado = recuperar_ejecucion(ejecucion, problem, config)
+                return self.json_response(200, {'resultado': resultado, 'configuracion': asdict(config)})
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError) as error:
             return self.json_response(400, {"error": f"Entrada inválida: {error}"})
         if urlsplit(self.path).path == "/api/validar":
