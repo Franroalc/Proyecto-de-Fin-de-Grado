@@ -27,7 +27,7 @@ def mutacion(individuo: Cromosoma, ids: tuple[str, ...], rng: Random, prob: floa
     return tuple(rng.choice(opciones) if rng.random() < prob else gen for gen in individuo)
 
 
-def reparar(individuo: Cromosoma, problema: ProblemaPlanificacion, rng: Random) -> Cromosoma:
+def reparar(individuo: Cromosoma, problema: ProblemaPlanificacion, rng: Random, comprobar=None) -> Cromosoma:
     """Reconstruye conservando genes viables y rellenando huecos.
 
     Añade un enfermero solo cuando desaparece una falta de cobertura sin crear
@@ -42,6 +42,8 @@ def reparar(individuo: Cromosoma, problema: ProblemaPlanificacion, rng: Random) 
     rng.shuffle(orden)
     carga = {e.id: 0.0 for e in problema.enfermeros}
     for i in orden:
+        if comprobar:
+            comprobar()
         turno = puestos[i]
         candidatos = [e for e in problema.enfermeros
                       if turno.competencias_requeridas <= e.competencias
@@ -50,6 +52,8 @@ def reparar(individuo: Cromosoma, problema: ProblemaPlanificacion, rng: Random) 
         candidatos.sort(key=lambda e: (e.id != individuo[i], carga[e.id] / e.contrato.fraccion_jornada))
         base = len(calcular_fitness(tuple(solucion), problema).incumplimientos)
         for enfermero in candidatos:
+            if comprobar:
+                comprobar()
             solucion[i] = enfermero.id
             if len(calcular_fitness(tuple(solucion), problema).incumplimientos) < base:
                 carga[enfermero.id] += turno.duracion_horas
@@ -58,6 +62,6 @@ def reparar(individuo: Cromosoma, problema: ProblemaPlanificacion, rng: Random) 
     return tuple(solucion)
 
 
-def generar_poblacion(tamano: int, problema: ProblemaPlanificacion, rng: Random) -> list[Cromosoma]:
+def generar_poblacion(tamano: int, problema: ProblemaPlanificacion, rng: Random, comprobar=None) -> list[Cromosoma]:
     vacio = (None,) * len(problema.puestos)
-    return [reparar(vacio, problema, rng) for _ in range(tamano)]
+    return [reparar(vacio, problema, rng, comprobar) for _ in range(tamano)]

@@ -51,21 +51,27 @@ class ResultadoAG:
     configuracion: ConfiguracionAG
 
 
-def algoritmo_genetico(problema: ProblemaPlanificacion, config: ConfiguracionAG | None = None) -> ResultadoAG:
+def algoritmo_genetico(problema: ProblemaPlanificacion, config: ConfiguracionAG | None = None, *, comprobar=None, informar=None) -> ResultadoAG:
     config = config or ConfiguracionAG()
     inicio = perf_counter()
     rng = Random(config.semilla)
     ids = tuple(e.id for e in problema.enfermeros)
-    poblacion = generar_poblacion(config.tam_poblacion, problema, rng)
+    poblacion = generar_poblacion(config.tam_poblacion, problema, rng, comprobar)
     progreso = []
     mejor_clave = None
     estancamiento = 0
     for generacion in range(config.generaciones + 1):
-        evaluaciones = [calcular_fitness(ind, problema) for ind in poblacion]
+        evaluaciones = []
+        for individuo in poblacion:
+            if comprobar:
+                comprobar()
+            evaluaciones.append(calcular_fitness(individuo, problema))
         orden = sorted(range(len(poblacion)), key=lambda i: evaluaciones[i].clave)
         mejor = poblacion[orden[0]]
         evaluacion = evaluaciones[orden[0]]
         progreso.append(ProgresoGeneracion(generacion, *evaluacion.clave))
+        if informar:
+            informar(progreso[-1])
         if mejor_clave is None or evaluacion.clave < mejor_clave:
             mejor_clave = evaluacion.clave
             estancamiento = 0
@@ -79,6 +85,6 @@ def algoritmo_genetico(problema: ProblemaPlanificacion, config: ConfiguracionAG 
             madre = seleccion_torneo(poblacion, evaluaciones, rng, config.tam_torneo)
             hijo = cruce(padre, madre, rng) if rng.random() < config.prob_cruce else padre
             hijo = mutacion(hijo, ids, rng, config.prob_mutacion)
-            nueva.append(reparar(hijo, problema, rng))
+            nueva.append(reparar(hijo, problema, rng, comprobar))
         poblacion = nueva
     return ResultadoAG(mejor, evaluacion, tuple(progreso), perf_counter() - inicio, config)
