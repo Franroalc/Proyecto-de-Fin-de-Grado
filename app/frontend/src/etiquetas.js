@@ -1,4 +1,5 @@
 export const nombres = {
+  limite_segundos: 'Elige entre 1 y 3600 segundos. Si se alcanza el límite, la búsqueda se detiene sin generar un cuadrante descargable.',
   fraccion_jornada: 'Proporción de jornada (1 = completa, 0,5 = media)',
   max_horas_semanales: 'Máximo de horas por semana',
   max_horas_mensuales: 'Máximo de horas por mes',
@@ -30,6 +31,7 @@ export const reglasIniciales = {
 };
 
 export const titulosCortos = {
+  limite_segundos: 'Tiempo máximo de búsqueda (segundos)',
   fraccion_jornada: 'Jornada', max_horas_semanales: 'Horas por semana',
   max_horas_mensuales: 'Horas por mes', max_horas_anuales: 'Horas por año',
   max_turnos_periodo: 'Límite de turnos', descanso_minimo_horas: 'Entre turnos',
