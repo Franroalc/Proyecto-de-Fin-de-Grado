@@ -34,3 +34,12 @@ test('edita disponibilidad, cobertura e historial y valida los datos resultantes
   expect(problema.turnos.at(-1).tipo).toBe('G12');
   expect((await request.post('/api/validar', { data: { problema } })).ok()).toBeTruthy();
 });
+
+test('muestra el título y la ayuda del tiempo máximo sin abrir un tooltip', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Configuración/ }).click();
+  await expect(page.getByRole('heading', { name: 'Optimización del cuadrante' })).toBeVisible();
+  await expect(page.getByText('Tiempo máximo de búsqueda (segundos)', { exact: true })).toBeVisible();
+  await expect(page.getByRole('spinbutton', { name: 'Tiempo máximo de búsqueda (segundos)' })).toHaveValue('300');
+  await expect(page.getByText(/Elige entre 1 y 3600 segundos/)).toBeVisible();
+});
