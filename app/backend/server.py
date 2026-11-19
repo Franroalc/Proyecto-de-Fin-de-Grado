@@ -8,6 +8,7 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import unquote, urlsplit
 
+from . import trabajos
 from .genetic_algorithm import ConfiguracionAG, algoritmo_genetico
 from .serialization import problema_desde_dict, resultado_a_dict
 
@@ -29,6 +30,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = unquote(urlsplit(self.path).path)
+        if path.startswith('/api/trabajos/'):
+            return self.estado_trabajo(path.split('/')[-1])
         if path == "/api/health":
             return self.json_response(200, {"estado": "ok"})
         if path == "/api/ejemplo":
@@ -45,8 +48,18 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def estado_trabajo(self, identificador, cancelar=False):
+        estado = trabajos.consultar(identificador, cancelar)
+        if estado is None:
+            return self.json_response(404, {"error": "Ejecución desconocida"})
+        return self.json_response(200, estado)
+
     def do_POST(self):
-        if urlsplit(self.path).path not in ("/api/validar", "/api/planificar"):
+        ruta = urlsplit(self.path).path
+        partes = ruta.split("/")
+        if len(partes) == 5 and partes[1:3] == ["api", "trabajos"] and partes[4] == "cancelar":
+            return self.estado_trabajo(partes[3], cancelar=True)
+        if urlsplit(self.path).path not in ("/api/validar", "/api/planificar", "/api/trabajos"):
             return self.json_response(404, {"error": "Endpoint inexistente"})
         if self.headers.get_content_type() != "application/json":
             return self.json_response(415, {"error": "Se requiere application/json"})
@@ -55,6 +68,11 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= MAX_BODY:
                 return self.json_response(413, {"error": "El cuerpo debe ocupar entre 1 byte y 2 MB"})
             data = json.loads(self.rfile.read(length))
+            limite = 300
+            if ruta == '/api/trabajos' and isinstance(data, dict):
+                limite = data.pop('limite_segundos', 300)
+                if type(limite) is not int or not 1 <= limite <= 3600:
+                    raise ValueError('El límite debe ser de 1 a 3600 segundos')
             if not isinstance(data, dict) or set(data) - {"problema", "configuracion"}:
                 raise ValueError("Se espera un objeto con problema y configuracion")
             problem = problema_desde_dict(data["problema"])
@@ -70,12 +88,16 @@ class Handler(BaseHTTPRequestHandler):
         if not OPTIMIZER_LOCK.acquire(blocking=False):
             return self.json_response(409, {"error": "Ya hay una planificación en ejecución. Inténtalo al terminar."})
         try:
+            if ruta == '/api/trabajos':
+                identificador = trabajos.iniciar(problem, config, limite, OPTIMIZER_LOCK)
+                return self.json_response(202, {'id': identificador})
             result = resultado_a_dict(algoritmo_genetico(problem, config), problem)
         except Exception:
             self.log_error("Error interno del optimizador")
             return self.json_response(500, {"error": "No se pudo completar la planificación"})
         finally:
-            OPTIMIZER_LOCK.release()
+            if ruta != '/api/trabajos':
+                OPTIMIZER_LOCK.release()
         self.json_response(200, result)
 
 
