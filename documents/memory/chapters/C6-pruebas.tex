@@ -31,9 +31,9 @@ La verificación automatizada de R5 alcanza el contrato HTTP. La compilación de
 
 Se usó la instancia ficticia \path{examples/urgencias_semana.json}, del 14 al 20 de septiembre de 2026. Contiene ocho profesionales, uno a media jornada, una ausencia por vacaciones, una preferencia de libranza y 21 plazas, una por cada turno M/T/N. Las mañanas y tardes duran siete horas y las noches, diez. La semana contiene 168 horas de demanda. La instancia carece de historial, guardias y festivos. Los pesos de preferencias, horas, noches y festivos son \(3,1,2,2\), respectivamente.
 
-Se ejecutaron cinco semillas consecutivas, de la 42 a la 46, con población 30, máximo de 50 generaciones, cruce \(0{,}85\), mutación por gen \(0{,}08\), élite de dos individuos, torneo de tres y paciencia de 15 generaciones. La referencia de cada ejecución es la mejor propuesta de la generación cero, formada por 30 construcciones iniciales. La comparación emparejada mide el cambio observado tras aplicar el bucle evolutivo con esa misma población de partida. El anexo~\ref{A:contratos} incluye el procedimiento de reproducción.
+Se ejecutaron cinco semillas consecutivas, de la 42 a la 46, con población 30, máximo de 50 generaciones, cruce \(0{,}85\), mutación por gen \(0{,}08\), élite de dos individuos, torneo de tres y paciencia de 15 generaciones. La referencia de cada ejecución es la mejor propuesta de la generación cero, formada por 30 construcciones iniciales. Esta comparación mide la mejora respecto al punto de partida. Para saber si esa mejora también se consigue sin operadores genéticos, se ejecutó un segundo método de referencia: generar cuadrantes desde cero mediante la misma construcción aleatoria usada en la inicialización.
 
-Se midieron las incidencias duras, el coste blando, la última generación registrada y la duración. El tiempo del núcleo incluye la construcción de la población y la evolución, y deja fuera la lectura del archivo, la exportación y el navegador. Las cinco ejecuciones se realizaron de forma secuencial.
+Se midieron las incidencias duras, el coste blando, la última generación registrada y la duración. El tiempo del núcleo incluye la construcción de la población y la evolución, y deja fuera la lectura del archivo, la exportación y el navegador. Para cada semilla se igualó el número de cuadrantes nuevos construidos. Con \(g\) generaciones evolutivas, el algoritmo construye \(30+28g\) cuadrantes, porque dos individuos por generación se copian de la élite. La referencia construye esa misma cantidad desde cero con la misma semilla. Las primeras treinta construcciones coinciden con la población inicial de la búsqueda genética. El anexo~\ref{A:contratos} permite reproducir ambas comparaciones.
 
 \section{Resultados}
 
@@ -56,9 +56,9 @@ Se midieron las incidencias duras, el coste blando, la última generación regis
 
 Las cinco poblaciones iniciales contenían un cuadrante con cero incidencias duras, y las cinco propuestas finales también cubrieron las 21 plazas sin incidencias. En cuatro ejecuciones el coste blando disminuyó \(0{,}75\), un 21,8\% sobre el coste inicial de esas ejecuciones. La semilla 45 alcanzó el mismo valor en la población inicial. Las duraciones observadas oscilaron entre \(3{,}46\) y \(6{,}60\) segundos, con una mediana de \(4{,}69\) segundos.
 
+\clearpage
 Las cinco ejecuciones terminaron con el mismo desglose ponderado: \(2{,}1875\) en dispersión de horas, \(0{,}5\) en dispersión de noches y cero en preferencias y festivos. El coste nulo de preferencias corresponde a la petición incluida en el ejemplo. El de festivos se explica por la ausencia de turnos de ese tipo. La figura~\ref{fig:evolucion} muestra los dos descensos observados con la semilla 42. El primer descenso ocurre en la generación 4 y el valor final se alcanza en la 9.
 
-\clearpage
 \begin{figure}[!ht]
   \centering
   \setlength{\unitlength}{1mm}
@@ -116,9 +116,34 @@ Las cinco ejecuciones terminaron con el mismo desglose ponderado: \(2{,}1875\) e
 
 La tabla~\ref{tab:cuadrante} procede de \path{documents/development/evidencias/cuadrante_semilla42.json}. Cada columna contiene una mañana, una tarde y una noche. La preferencia de descanso del domingo se observa en la fila de Beatriz. La \texttt{S} que sigue a la noche de Hugo indica que parte de esa noche transcurre el miércoles. La noche del domingo acaba el lunes siguiente, que queda fuera de la vista semanal.
 
+\clearpage
+\section{Comparación con la construcción aleatoria repetida}
+\label{sec:comparacion-construccion}
+
+La tabla~\ref{tab:comparacion-construccion} compara el mejor resultado obtenido por ambos métodos con el mismo número de cuadrantes construidos. Todas las mejores propuestas obtuvieron cero incidencias duras.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Comparación con igual número de cuadrantes construidos}
+  \label{tab:comparacion-construccion}
+  \begin{tabular}{@{}rrrr@{}}
+    \hline
+    Semilla & Cuadrantes construidos & Coste genético & Coste por construcción \\
+    \hline
+    42 & 702 & 2,6875 & 2,6875 \\
+    43 & 478 & 2,6875 & 2,6875 \\
+    44 & 870 & 2,6875 & 2,6875 \\
+    45 & 450 & 2,6875 & 2,6875 \\
+    46 & 618 & 2,6875 & 2,6875 \\
+    \hline
+  \end{tabular}
+\end{table}
+
 \section{Interpretación y límites}
 
-En esta semana, la construcción inicial explica la factibilidad observada. El bucle evolutivo mejora el coste en cuatro de las cinco ejecuciones, y el experimento mide el efecto conjunto de selección, cruce, mutación, reconstrucción y elitismo. Para aislar el efecto de cada operador haría falta comparar configuraciones con presupuestos de evaluación equivalentes. La coincidencia del mejor coste entre semillas tampoco certifica el óptimo.
+La construcción inicial explica la factibilidad observada. La búsqueda genética mejoró su punto de partida en cuatro semillas. La construcción aleatoria repetida llegó a la misma clave final en las cinco comparaciones. Por tanto, la mejora respecto a la población inicial también puede explicarse por la oportunidad de examinar más propuestas en esta instancia. La igualdad de claves admite cuadrantes diferentes y deja abierta la distancia al óptimo.
 
-Variar las semillas explora la sensibilidad al azar para un mismo escenario. La escala mensual o anual, la demanda de festivos y las combinaciones de varias competencias requieren instancias adicionales. Las reglas y preferencias de un centro asistencial tendrían que contrastarse con sus responsables antes de evaluar el uso operativo.
+La unidad de presupuesto es un cuadrante construido. Cada reconstrucción puede requerir distinto número de evaluaciones internas y el algoritmo genético vuelve a evaluar la población de cada generación. El emparejamiento permite comparar la calidad final con igual cantidad de construcciones, mientras que una comparación de eficiencia requeriría contabilizar las llamadas al evaluador o fijar un presupuesto de tiempo. El presupuesto de la referencia depende de la última generación observada en cada ejecución genética.
+
+Las cinco semillas corresponden a una misma instancia. La escala mensual o anual, la cobertura de festivos y la combinación de varias competencias requieren casos adicionales. Evaluar el uso operativo exige contrastar las reglas y los datos con un centro asistencial.
 \end{document}
