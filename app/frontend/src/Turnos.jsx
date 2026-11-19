@@ -46,7 +46,7 @@ export function Turnos({ problema, historial, cambiar }) {
         {['inicio','fin'].map(k => <label key={k}>{k === 'inicio' ? 'Primer día' : 'Último día'}<input type="date" required value={problema[k]} onChange={e => cambiar(k,e.target.value)}/></label>)}
       </div></fieldset>}
     {historial && !problema.enfermeros.length && <p>Añade un profesional en Plantilla para registrar su historial.</p>}
-    <Lista nombre={historial ? 'Asignación anterior' : 'Turno'} items={historial ? problema.historial : problema.turnos}
+    <Lista altaAlInicio={!historial} nombre={historial ? 'Asignación anterior' : 'Turno'} items={historial ? problema.historial : problema.turnos}
       disabled={historial && !problema.enfermeros.length}
       crear={() => historial ? { enfermero_id: problema.enfermeros[0].id, turno: nuevoTurno(previo) } : nuevoTurno(problema.inicio)}
       onChange={filas => cambiar(historial ? 'historial' : 'turnos', filas)}>

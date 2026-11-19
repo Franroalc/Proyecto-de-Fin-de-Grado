@@ -9,3 +9,7 @@
 .panel :focus-visible { outline: 3px solid #22664e; outline-offset: 2px; }
 .panel section > button, .panel fieldset > button { margin: .4rem 0; }
 .panel input:user-invalid { border: 2px solid #a33c36; }
+/* Las etiquetas pueden ocupar varias líneas sin escalonar los controles de una fila. */
+.fields { align-items: end; }
+.fields > label { min-width: 0; }
+.fields > label > :is(input:not([type=checkbox]), select) { min-height: 42px; }
