@@ -34,6 +34,26 @@ class ApiTests(unittest.TestCase):
         body['configuracion'].update(tam_poblacion=3, generaciones=0, elitismo=1)
         return body
 
+    def test_interrumpir_y_reutilizar_motor(self):
+        from time import monotonic, sleep
+        data = self.example()
+        data["configuracion"].update(tam_poblacion=100, generaciones=200)
+        for esperado in ("cancelado", "tiempo_agotado"):
+            data["limite_segundos"] = 1 if esperado == "tiempo_agotado" else 60
+            status, inicio = self.request("POST", "/api/trabajos", data)
+            self.assertEqual(status, 202)
+            ruta = "/api/trabajos/" + inicio["id"]
+            if esperado == "cancelado":
+                self.assertEqual(self.request("POST", ruta + "/cancelar", {})[0], 200)
+            fin = monotonic() + 5
+            while monotonic() < fin:
+                _, estado = self.request("GET", ruta)
+                if estado["estado"] != "ejecutando":
+                    break
+                sleep(.1)
+            self.assertEqual(estado["estado"], esperado)
+        self.assertEqual(self.request("POST", "/api/planificar", self.example())[0], 200)
+
     def test_health_and_unknown(self):
         self.assertEqual(self.request('GET', '/api/health'), (200, {'estado': 'ok'}))
         self.assertEqual(self.request('GET', '/api/missing')[0], 404)
