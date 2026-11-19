@@ -22,6 +22,7 @@ function App() {
   const [data, setData] = useState(null), [tab, setTab] = useState('Cuadrante');
   const [result, setResult] = useState(null), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [draft, setDraft] = useState('');
+  const [trabajo, setTrabajo] = useState(null), [limite, setLimite] = useState(300);
   async function load() {
     setLoading(true); setError('');
     try { const next = await api('ejemplo'); setData(next); setDraft(pretty(next.problema)); setResult(null); setNotice('Ejemplo ficticio cargado. Revisa los datos antes de generar.'); }
@@ -39,8 +40,27 @@ function App() {
       invalid.focus(); invalid.reportValidity(); return;
     }
     setBusy(true); setError(''); setNotice('Optimizando las asignaciones. Esta operación puede tardar unos minutos.'); setResult(null);
-    try { const value = await api('planificar', data); setResult(value); setTab('Cuadrante'); setNotice('Planificación terminada.'); }
-    catch (e) { setError(e.message); setNotice(''); } finally { setBusy(false); }
+    try {
+      const { id } = await api('trabajos', { ...data, limite_segundos: limite });
+      setTrabajo({ id });
+      while (true) {
+        const estado = await api('trabajos/' + id);
+        if (estado.estado === 'completo') {
+          setResult(estado.resultado);
+          setTab('Cuadrante');
+          setNotice('Planificación terminada.');
+          break;
+        }
+        if (estado.estado !== 'ejecutando') {
+          if (estado.estado === 'error') throw new Error('No se pudo completar la planificación.');
+          setNotice(estado.estado === 'cancelado' ? 'Planificación cancelada.' : 'Se alcanzó el límite de tiempo.');
+          break;
+        }
+        setTrabajo(estado);
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
+    }
+    catch (e) { setError(e.message); setNotice(''); } finally { setTrabajo(null); setBusy(false); }
   }
   async function exportCalendar() {
     try {
@@ -63,6 +83,13 @@ function App() {
     <main><header><span>Área de planificación <span className="muted">/ {tab}</span></span><span className="local">● Entorno local</span></header>
       <section className="heading"><div><p className="eyebrow">ORGANIZACIÓN ASISTENCIAL</p><h1>{tab === 'Cuadrante' ? 'Cada turno, en su sitio.' : tab}</h1><p className="muted">Organiza el equipo y encuentra una distribución equilibrada.</p></div><button className="primary" onClick={run} disabled={!data || busy || loading || dirty}>{busy ? 'Procesando…' : 'Generar cuadrante ↗'}</button></section>
       {error && <div className="alert error" role="alert">{error}</div>}
+      {trabajo && <section className="notice" aria-label="Progreso de la planificación">
+        <p role="status">{trabajo.progreso ? 'Generación ' + trabajo.progreso.generacion + ' de ' + data.configuracion.generaciones + ' · Infracciones: ' + trabajo.progreso.incumplimientos_duros : 'Preparando los primeros cuadrantes…'}</p>
+        <button onClick={async () => {
+          try { await api('trabajos/' + trabajo.id + '/cancelar', {}); }
+          catch (e) { setError(e.message); }
+        }}>Cancelar planificación</button>
+      </section>}
       <div aria-live="polite">{notice && <div className="notice">{notice}</div>}</div>
       {loading ? <p>Cargando datos del backend…</p> : !problem ? <button onClick={load}>Reintentar conexión</button> : <>
         <div className="stats"><article><span>Equipo asistencial</span><strong>{problem.enfermeros.length}<small> profesionales</small></strong></article><article><span>Cobertura solicitada</span><strong>{problem.turnos.reduce((n, t) => n + t.cobertura_minima, 0)}<small> plazas</small></strong></article><article><span>Horizonte de planificación</span><strong className="dates">{problem.inicio} <span>→</span> {problem.fin}</strong></article></div>
@@ -80,7 +107,7 @@ function App() {
         </section>}
         {tab === 'Plantilla' && <section className="panel"><div className="panel-heading"><div><h2>Profesionales</h2><p className="muted">Indica la jornada de cada profesional. Deja en blanco los máximos que no quieras aplicar.</p></div><button onClick={() => problemChange('enfermeros', [...problem.enfermeros, { id: crypto.randomUUID(), nombre: 'Nuevo profesional', contrato: { fraccion_jornada: 1 }, competencias: [], ausencias: [], preferencias: [] }])}>+ Añadir profesional</button></div><div className="people">{problem.enfermeros.map((person, index) => <article className="person" key={person.id}><div className="avatar">{person.nombre.slice(0, 2).toUpperCase()}</div><div className="person-fields"><label>Nombre<input value={person.nombre} onChange={e => problemChange('enfermeros', problem.enfermeros.map((p, i) => i === index ? { ...p, nombre: e.target.value } : p))}/></label><small>{person.id}</small><div className="fields">{['fraccion_jornada', 'max_horas_semanales', 'max_horas_mensuales', 'max_horas_anuales', 'max_turnos_periodo'].map(key => <NumberField key={key} campo={key} value={person.contrato?.[key] ?? (key === 'fraccion_jornada' ? 1 : null)} min="0" onChange={value => problemChange('enfermeros', problem.enfermeros.map((p, i) => i === index ? { ...p, contrato: { ...p.contrato, [key]: value } } : p))}/>)}</div><p className="muted">{person.ausencias?.length || 0} ausencias · {person.preferencias?.length || 0} preferencias · {person.competencias?.join(', ') || 'Sin competencias'}</p><Disponibilidad persona={person} inicio={problem.inicio} editar={campos => problemChange('enfermeros', problem.enfermeros.map(p => p.id === person.id ? { ...p, ...campos } : p))}/> <button className="danger" disabled={problem.historial?.some(a => a.enfermero_id === person.id)} onClick={() => problemChange('enfermeros', problem.enfermeros.filter((_, i) => i !== index))}>Eliminar</button>{problem.historial?.some(a => a.enfermero_id === person.id) && <p>Retira primero sus asignaciones en Historial para eliminar este profesional.</p>}</div></article>)}</div></section>}
         {['Coberturas','Historial'].includes(tab) && <Turnos key={tab} problema={problem} historial={tab === 'Historial'} cambiar={problemChange}/>}
-        {tab === 'Configuración' && <section className="panel"><h2>Políticas del centro</h2><div className="fields">{Object.entries({ ...reglasIniciales, ...problem.restricciones }).map(([key, value]) => <NumberField key={key} campo={key} min="0" value={value} onChange={n => problemChange('restricciones', { ...problem.restricciones, [key]: n })}/>)}</div><p>Un peso mayor da más importancia a ese criterio al comparar cuadrantes.</p><h2>Optimización</h2><div className="fields">{Object.entries(data.configuracion).map(([key, value]) => <NumberField key={key} campo={key} value={value} onChange={n => update({ ...data, configuracion: { ...data.configuracion, [key]: n } })}/>)}</div><p className="muted">La semilla permite reproducir los resultados. Máximos locales: población 100 y generaciones 200.</p></section>}
+        {tab === 'Configuración' && <section className="panel"><h2>Políticas del centro</h2><div className="fields">{Object.entries({ ...reglasIniciales, ...problem.restricciones }).map(([key, value]) => <NumberField key={key} campo={key} min="0" value={value} onChange={n => problemChange('restricciones', { ...problem.restricciones, [key]: n })}/>)}</div><p>Un peso mayor da más importancia a ese criterio al comparar cuadrantes.</p><h2>Optimización</h2><NumberField label="Tiempo máximo de búsqueda (segundos)" min="1" max="3600" step="1" required value={limite} onChange={setLimite}/><div className="fields">{Object.entries(data.configuracion).map(([key, value]) => <NumberField key={key} campo={key} value={value} onChange={n => update({ ...data, configuracion: { ...data.configuracion, [key]: n } })}/>)}</div><p className="muted">La semilla permite reproducir los resultados. Máximos locales: población 100 y generaciones 200.</p></section>}
         {tab === 'Datos JSON' && <section className="panel"><h2>Datos completos de planificación</h2><p className="muted">Edita plantilla, turnos, ausencias, preferencias, restricciones e historial. La entrada se valida antes de aplicarse.</p><div className="actions"><label className="file-button">Importar JSON<input type="file" accept=".json,application/json" onChange={async e => { const file = e.target.files[0]; if (file) { try { await apply(await file.text()); } catch (err) { setError(err.message); } } e.target.value = ''; }}/></label><button onClick={() => download('planificacion.json', problem)}>Exportar entrada ↓</button><button onClick={load}>Cargar ejemplo</button></div><label>Datos del problema<textarea spellCheck="false" value={draft} onChange={e => setDraft(e.target.value)}/></label><div className="actions"><button className="primary" onClick={() => apply(draft)}>Validar y aplicar</button><button disabled={!dirty} onClick={() => setDraft(pretty(problem))}>Descartar cambios JSON</button></div></section>}
         </fieldset><footer>Datos de demostración · Las políticas deben validarse con el centro. Los cambios permanecen en esta sesión; exporta la entrada para conservarlos.</footer>
       </>}
