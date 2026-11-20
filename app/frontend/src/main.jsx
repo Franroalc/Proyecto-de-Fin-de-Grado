@@ -46,22 +46,23 @@ function App() {
     }
     setBusy(true); setError(''); setNotice('Optimizando las asignaciones. Esta operación puede tardar unos minutos.'); setResult(null);
     try {
+      const generaciones = data.configuracion.generaciones;
       const { id } = await api('trabajos', { ...data, limite_segundos: limite });
-      setTrabajo({ id });
+      setTrabajo({ id, generaciones });
       while (true) {
         const estado = await api('trabajos/' + id);
         if (estado.estado === 'completo') {
           setWeekIndex(0); setResult(estado.resultado);
           setTab('Cuadrante');
-          setNotice('Planificación terminada.');
+          setNotice(`Planificación terminada en la generación ${estado.resultado.generaciones_ejecutadas} de un máximo de ${generaciones}.`);
           break;
         }
         if (estado.estado !== 'ejecutando') {
           if (estado.estado === 'error') throw new Error('No se pudo completar la planificación.');
-          setNotice(estado.estado === 'cancelado' ? 'Planificación cancelada.' : 'Se alcanzó el límite de tiempo.');
+          setNotice(estado.estado === 'cancelado' ? 'Planificación cancelada.' : `Se alcanzó el límite de ${limite} s. En Configuración puedes aumentar el tiempo máximo o reducir la población y las generaciones.`);
           break;
         }
-        setTrabajo(estado);
+        setTrabajo({ ...estado, generaciones });
         await new Promise(resolve => setTimeout(resolve, 500));
       }
     }
@@ -107,8 +108,12 @@ function App() {
     <main>
       <section className="heading"><div><p className="eyebrow">ORGANIZACIÓN ASISTENCIAL</p><h1>{tab === 'Cuadrante' ? 'Cada turno, en su sitio.' : tab}</h1><p className="muted">Organiza el equipo y encuentra una distribución equilibrada.</p></div><button className="primary" onClick={run} disabled={!data || busy || loading || dirty}>{busy ? 'Procesando…' : 'Generar cuadrante ↗'}</button></section>
       {error && <div className="alert error" role="alert">{error}</div>}
-      {trabajo && <section className="notice" aria-label="Progreso de la planificación">
-        <p role="status">{trabajo.progreso ? 'Generación ' + trabajo.progreso.generacion + ' de ' + data.configuracion.generaciones + ' · Infracciones: ' + trabajo.progreso.incumplimientos_duros : 'Preparando los primeros cuadrantes…'}</p>
+      {trabajo && <section className="notice planning-progress" aria-label="Progreso de la planificación">
+        <p role="status">{trabajo.progreso
+          ? `Generación ${trabajo.progreso.generacion} de ${trabajo.generaciones} · ${trabajo.progreso.incumplimientos_duros} incumplimientos duros`
+          : 'Preparando la población inicial…'}</p>
+        <progress aria-label="Generaciones evaluadas" max={trabajo.generaciones + 1}
+          value={trabajo.progreso ? trabajo.progreso.generacion + 1 : undefined}/>
         <button onClick={async () => {
           try { await api('trabajos/' + trabajo.id + '/cancelar', {}); }
           catch (e) { setError(e.message); }
