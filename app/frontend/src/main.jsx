@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { recuperarEscenario } from './escenarios';
 import { api } from './api';
 import './styles.css';
+import { calendarWeeks } from './calendarWeeks';
 import { CampoConAyuda } from './CampoConAyuda';
 import { nombres, reglasIniciales, titulosCortos } from './etiquetas';
 import { Turnos } from './Turnos';
@@ -23,6 +24,7 @@ function App() {
   const [data, setData] = useState(null), [tab, setTab] = useState('Cuadrante');
   const [result, setResult] = useState(null), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [draft, setDraft] = useState('');
+  const [weekIndex, setWeekIndex] = useState(0);
   const [trabajo, setTrabajo] = useState(null), [limite, setLimite] = useState(300);
   async function load() {
     setLoading(true); setError('');
@@ -47,7 +49,7 @@ function App() {
       while (true) {
         const estado = await api('trabajos/' + id);
         if (estado.estado === 'completo') {
-          setResult(estado.resultado);
+          setWeekIndex(0); setResult(estado.resultado);
           setTab('Cuadrante');
           setNotice('Planificación terminada.');
           break;
@@ -65,8 +67,8 @@ function App() {
   }
   async function exportCalendar() {
     try {
-      const { calendarPdf } = await import('./calendarPdf');
-      calendarPdf(result, labels).save(`cuadrante-${result.horizonte.inicio}-${result.horizonte.fin}.pdf`);
+      const { saveCalendar } = await import('./calendarPdf');
+      saveCalendar(result, labels, weeks);
     } catch {
       setError('No se pudo descargar el calendario PDF. Vuelve a intentarlo.');
     }
@@ -78,7 +80,7 @@ function App() {
         const escenario = await recuperarEscenario(problem);
         update(escenario.datos);
         setLimite(escenario.limite);
-        setResult(escenario.resultado);
+        setWeekIndex(0); setResult(escenario.resultado);
         if (escenario.resultado) setTab('Cuadrante');
         setNotice('Escenario recuperado.');
         return;
@@ -87,7 +89,8 @@ function App() {
     catch (e) { setError(e.message); } finally { setBusy(false); }
   }
   const problem = data?.problema;
-  const days = result?.calendario[0] ? Object.keys(result.calendario[0].dias) : [];
+  const weeks = React.useMemo(() => result ? calendarWeeks(result.horizonte) : [], [result]);
+  const days = weeks[weekIndex] ?? [];
   const dirty = data && draft !== pretty(problem);
   return <div className="layout">
     <aside><a className="brand" href="/">✳ <span>turnia<small>GESTIÓN DE TURNOS</small></span></a><div className="service">URGENCIAS<span>Planificación de enfermería</span></div><nav aria-label="Secciones">{['Cuadrante', 'Plantilla', 'Coberturas', 'Historial', 'Configuración', 'Datos JSON'].map((name, i) => <button key={name} aria-current={tab === name ? 'page' : undefined} className={tab === name ? 'active' : ''} onClick={() => setTab(name)}><span>0{i + 1}</span>{name}</button>)}</nav><p className="aside-note">Planificar mejor.<br/>Cuidar mejor.</p><small>TFG · Prototipo local</small></aside>
@@ -106,10 +109,13 @@ function App() {
         <div className="stats"><article><span>Equipo asistencial</span><strong>{problem.enfermeros.length}<small> profesionales</small></strong></article><article><span>Cobertura solicitada</span><strong>{problem.turnos.reduce((n, t) => n + t.cobertura_minima, 0)}<small> plazas</small></strong></article><article><span>Horizonte de planificación</span><strong className="dates">{problem.inicio} <span>→</span> {problem.fin}</strong></article></div>
         {dirty && <div className="alert">Hay cambios JSON pendientes. Aplícalos o descártalos en Datos JSON antes de generar.</div>}
         <fieldset aria-label={tab} disabled={busy || loading || (dirty && tab !== 'Datos JSON')} className="content">
-        {tab === 'Cuadrante' && <section className="panel"><div className="panel-heading"><div><h2>Cuadrante del equipo</h2></div>{result && <div className="actions"><button className="primary" onClick={exportCalendar}>Descargar calendario PDF ↓</button><button onClick={() => download('cuadrante.json', result)}>Exportar JSON ↓</button></div>}</div>
+        {tab === 'Cuadrante' && <section className="panel"><div className="panel-heading"><div><h2>Cuadrante del equipo</h2></div>{result && <div className="actions"><button className="primary" onClick={exportCalendar}>{weeks.length > 1 ? "Descargar PDF semanales (ZIP) ↓" : "Descargar calendario PDF ↓"}</button><button onClick={() => download('cuadrante.json', result)}>Exportar JSON ↓</button></div>}</div>
           {!result ? <div className="empty"><h3>Aún no hay un cuadrante</h3><p>Revisa la plantilla y las coberturas, ajusta las restricciones<br/>y genera una propuesta con el optimizador.</p><button onClick={() => setTab('Plantilla')}>Revisar plantilla →</button></div> : <>
             <div className={`alert ${result.factible ? 'success' : ''}`}><strong>{result.factible ? 'Solución factible' : 'No se ha encontrado una solución factible'}</strong> · {result.generaciones_ejecutadas} generaciones · {result.duracion_segundos.toFixed(2)} s{!result.factible && <p>La propuesta contiene incumplimientos. Esto no demuestra que el problema sea imposible.</p>}</div>
-            <div className="table-wrap"><table><thead><tr><th>Profesional</th>{days.map(day => <th key={day}>{new Date(day + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })}</th>)}</tr></thead><tbody>{result.calendario.map(person => <tr key={person.enfermero_id}><th>{person.nombre}<small>{person.enfermero_id}</small></th>{days.map(day => <td key={day}>{person.dias[day].map((shift, i) => <span key={i} className={`shift ${shift}`} title={labels[shift]}>{shift}</span>)}</td>)}</tr>)}</tbody></table></div>
+            {weeks.length > 1 && <label>Semana del cuadrante <select value={weekIndex} onChange={e => setWeekIndex(Number(e.target.value))}>
+              {weeks.map((week, i) => <option key={week[0]} value={i}>Semana {i + 1} · {week[0]} al {week.at(-1)}</option>)}
+            </select></label>}
+            <div className="table-wrap"><table><thead><tr><th>Profesional</th>{days.map(day => <th key={day}>{new Date(day + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })}</th>)}</tr></thead><tbody>{result.calendario.map(person => <tr key={person.enfermero_id}><th>{person.nombre}<small>{person.enfermero_id}</small></th>{days.map(day => <td key={day}>{(person.dias[day] ?? []).map((shift, i) => <span key={i} className={`shift ${shift}`} title={labels[shift]}>{shift}</span>)}</td>)}</tr>)}</tbody></table></div>
             <div className="legend">{Object.entries(labels).map(([key, label]) => <span key={key}><b className={`shift ${key}`}>{key}</b>{label}</span>)}</div><p className="muted">S indica continuación de un turno anterior; D indica que no hay turno. Consulta las ausencias en los datos de entrada.</p>
             <h3>Diagnóstico</h3>{result.evaluacion.incumplimientos.length === 0 ? <p>Sin incumplimientos duros en los datos suministrados.</p> : <ul className="issues">{result.evaluacion.incumplimientos.map((item, i) => <li key={i}><strong>{item.codigo}</strong> · {item.detalle}{item.enfermero_id && ` (${item.enfermero_id})`}</li>)}</ul>}
             <div className="metrics">{Object.entries(result.evaluacion.desglose_blandas).map(([key, value]) => <div key={key}><span>{title(key)}</span><strong>{value.toFixed(2)}</strong></div>)}</div>
