@@ -28,13 +28,13 @@ En el contrato, \path{fraccion_jornada} pertenece al intervalo \((0,1]\). Cada m
 
 \section{Contrato HTTP y salida}
 
-Las peticiones POST contienen \texttt{problema} y, opcionalmente, \texttt{configuracion}. La tabla~\ref{tab:http} recoge las rutas del servidor.
+Las operaciones con datos reciben \texttt{problema} y, opcionalmente, \texttt{configuracion}. La tabla~\ref{tab:http} recoge las rutas del servidor.
 
 \begin{table}[htbp]
   \centering
   \caption{Operaciones de la API local}
   \label{tab:http}
-  \begin{tabularx}{\textwidth}{@{}lp{.28\textwidth}Y@{}}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{.31\textwidth}Y@{}}
     \hline
     Método & Ruta & Respuesta satisfactoria \\
     \hline
@@ -42,9 +42,15 @@ Las peticiones POST contienen \texttt{problema} y, opcionalmente, \texttt{config
     GET  & \path{/api/ejemplo}    & Instancia ficticia y configuración inicial. \\
     POST & \path{/api/validar}    & Confirmación de que la entrada y la configuración son válidas. \\
     POST & \path{/api/planificar} & Propuesta y diagnóstico, incluido el caso sin solución factible encontrada. \\
+    POST & \path{/api/trabajos} & HTTP 202 con el identificador del trabajo. \\
+    GET  & \path{/api/trabajos/{id}} & Estado, progreso y resultado cuando se completa el trabajo. \\
+    POST & \path{/api/trabajos/{id}/cancelar} & Solicitud de cancelación y estado actual. \\
+    POST & \path{/api/recuperar} & Configuración y resultado reconstruido a partir de una ejecución archivada. \\
     \hline
   \end{tabularx}
 \end{table}
+
+Para iniciar un trabajo se admite el campo \path{limite_segundos} (entero entre 1 y 3600, con 300 por defecto). Los estados son \texttt{ejecutando}, \texttt{completo}, \texttt{cancelado}, \path{tiempo_agotado} y \texttt{error}. La operación de recuperación admite el campo \texttt{ejecucion}, con el cromosoma, la evolución y la duración, o \texttt{null} para recuperar solo los datos y ajustes.
 
 Los errores incluyen un campo \texttt{error}. La API devuelve 400 para datos inválidos, 404 para rutas o recursos inexistentes, 409 si el optimizador está ocupado, 413 si el cuerpo no cumple el límite de tamaño, 415 para un tipo de contenido distinto de JSON y 500 ante un error interno del cálculo. Los límites HTTP son 2\,000\,000 bytes de cuerpo, 367 días inclusivos, 1\,500 turnos, 200 profesionales y 3\,000 plazas. Para la búsqueda admite hasta 100 individuos, 200 generaciones y 100 participantes por torneo. Estos límites de admisión se aplican antes de la búsqueda.
 

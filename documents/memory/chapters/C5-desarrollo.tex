@@ -50,17 +50,34 @@ Una reconstrucción compara el estado base y hasta \(n\) candidatos por plaza. S
 \[
   O\bigl((P+G(P-q))\,L(n+1)\,C_{\mathrm{eval}}\bigr).
 \]
-La expresión describe las llamadas repetidas al evaluador. A ellas se añaden los costes de selección, filtrado, ordenación y evaluación de la población. El evaluador depende del volumen de historial y puede recorrer pares de intervalos por profesional. La medición semanal aporta una referencia empírica para una única instancia. El rendimiento con horizontes mayores queda por caracterizar.
+La expresión describe las llamadas repetidas al evaluador. A ellas se añaden los costes de selección, filtrado, ordenación y evaluación de la población. El evaluador depende del volumen de historial y puede recorrer pares de intervalos por profesional. Los ensayos del capítulo~\ref{C:pruebas} complementan la comparación semanal con mediciones mensuales y anuales y un perfil del coste de evaluación.
 
 \section{Integración con HTTP y línea de comandos}
 
-La línea de comandos carga la instancia desde disco, construye la configuración a partir de argumentos y escribe el resultado en un archivo. La API sirve el ejemplo y ofrece operaciones separadas de validación y planificación. Esta separación permite que la interfaz compruebe una edición antes de aplicarla. La API usa un servidor con hilos y permite una búsqueda simultánea mediante un bloqueo. Si una petición de planificación llega mientras se ejecuta otra, recibe un conflicto HTTP. El cálculo es síncrono y la respuesta contiene el resultado completo al terminar.
+La línea de comandos carga la instancia desde disco y escribe la propuesta en un archivo. La API conserva una operación síncrona para clientes directos. La interfaz utiliza trabajos asíncronos: recibe un identificador y consulta su estado cada 500 milisegundos para mostrar la generación y los incumplimientos del mejor individuo. Ambas modalidades comparten un bloqueo que admite una sola búsqueda activa.
+
+El trabajo comprueba periódicamente si existe una solicitud de cancelación o si se agotó el tiempo. El límite es configurable de 1 a 3600 segundos y su valor inicial es 300. Ambos tipos de interrupción liberan el optimizador y terminan sin entregar un cuadrante parcial. Los trabajos se conservan temporalmente en memoria del servidor.
 
 Una propuesta incompleta se serializa con su estado y sus incidencias, tanto en la API como en la consola. Los errores de entrada reciben un tratamiento propio, porque la aplicación solo puede interpretar un resultado parcial después de construir una instancia válida. El anexo~\ref{A:contratos} recoge rutas, códigos y campos.
 
 \section{Interfaz web}
 
-La interfaz se desarrolla con React y se empaqueta con Vite. Los formularios permiten editar la plantilla, las coberturas y la configuración. El editor JSON amplía el acceso a los datos avanzados. Al validar el borrador, la aplicación envía el problema al servidor y lo sustituye en el estado de trabajo si la respuesta es satisfactoria. Mientras haya un borrador pendiente, el botón de generación queda deshabilitado. Si se modifica la entrada aplicada o la configuración, la interfaz retira el cuadrante previo para evitar asociarlo a un escenario distinto.
+La interfaz se desarrolla con React y se empaqueta con Vite. Los formularios cubren plantilla, contratos, competencias, ausencias, preferencias, turnos, historial y configuración. Los campos incluyen ayuda contextual. El editor JSON ofrece acceso directo a la instancia y permite aplicar el borrador tras validarlo en la API. Un borrador pendiente bloquea la generación. Los cambios en el problema aplicado o en la configuración genética retiran el resultado anterior.
 
-La vista del cuadrante utiliza filas por profesional y columnas por fecha. Las celdas conservan el código textual del turno junto al color. El diagnóstico, el coste y la evolución se consultan debajo del calendario. La lista visible muestra el código y el detalle de cada incumplimiento. El identificador del turno asociado se puede consultar en el JSON exportado. La descarga se crea en el navegador y permite guardar el escenario y el resultado en archivos independientes.
+El cuadrante muestra filas por profesional y columnas por fecha, con bloques de hasta siete días desde el inicio del horizonte. Si hay varios bloques, la persona usuaria puede elegir cuál mostrar. Las celdas combinan texto y color. El diagnóstico, el coste y la evolución corresponden a toda la planificación. El navegador genera un PDF para un solo bloque o un ZIP con un PDF por bloque para horizontes más largos.
+
+La interfaz exporta por separado la entrada y el resultado en JSON. También admite importar archivos del formato de escenario legado, con la configuración y el límite de búsqueda. Si el archivo incluye una ejecución, el servidor reevalúa las asignaciones y verifica la coherencia con la evolución archivada para reconstruir el resultado sin repetir la búsqueda.
+
+\section{Uso de la inteligencia artificial como herramienta de apoyo}
+\label{sec:uso-ia}
+
+Durante el desarrollo de Turnia se utilizó inteligencia artificial generativa como herramienta de apoyo, principalmente mediante Codex. El autor mantuvo la responsabilidad sobre el diseño, las decisiones de implementación, la validación de los resultados y la redacción final de la memoria.
+
+\paragraph{Productividad en el desarrollo.} Codex ayudó a completar código repetitivo, preparar borradores de pruebas unitarias, proponer refactorizaciones y depurar errores concretos. El apoyo redujo el trabajo mecánico de estas tareas y facilitó la exploración de correcciones. La integración de las propuestas quedó sujeta a la revisión del código y a la comprobación de su comportamiento mediante pruebas.
+
+\paragraph{Desbloqueo técnico y arquitectura.} La herramienta sirvió para contrastar enfoques algorítmicos y resolver dudas puntuales sobre bibliotecas. Las sugerencias se valoraron según su encaje con las restricciones de planificación, la arquitectura y el coste de búsqueda. La revisión de consultas SQL complejas es otro ejemplo de asistencia técnica, ajeno a la implementación de Turnia, cuyo intercambio de datos se realiza mediante archivos JSON.
+
+\paragraph{Revisión de estilo y redacción.} La asistencia se aplicó a borradores de la memoria redactados previamente por el autor para mejorar la claridad, corregir la gramática y ajustar el tono académico. La revisión final preservó el sentido técnico y la interpretación de los resultados.
+
+La aportación de la IA fue cualitativa. El proyecto carece de una medición específica del tiempo ahorrado, por lo que esta valoración se limita a las tareas en las que se utilizó la herramienta.
 \end{document}

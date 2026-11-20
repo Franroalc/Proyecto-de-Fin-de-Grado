@@ -9,13 +9,13 @@ Turnia materializa el flujo planteado en el enunciado: recibe un problema de pla
 
 La separación entre incidencias duras y coste blando hace que las mejoras de reparto o preferencias se valoren después de las condiciones obligatorias. Las vacantes permanecen en el resultado, de modo que es posible examinar una propuesta incompleta y conservarla para análisis. La integración permite utilizar el mismo modelo y el mismo evaluador desde la consola y el navegador.
 
-Las 33 pruebas verificaron el modelo, la validación, los operadores, la línea de comandos y la API. El experimento semanal confirmó la factibilidad desde la inicialización y mostró una mejora durante la evolución en cuatro de las cinco semillas. La referencia por construcción aleatoria repetida igualó el coste final en las cinco comparaciones. Con esta evidencia, los objetivos de modelado, implementación e integración se concretan en un prototipo reproducible. El estudio de calidad queda acotado al ejemplo semanal y la usabilidad con personal de planificación sigue pendiente.
+La verificación automatizada abarca el núcleo, la línea de comandos, la API y recorridos de navegador. El experimento semanal mostró una mejora durante la evolución en cuatro de las cinco semillas y la construcción aleatoria repetida igualó el coste final en las cinco comparaciones. Los ensayos de escala ampliaron la observación a horizontes mensuales y anuales con un presupuesto reducido. Sigue pendiente evaluar la usabilidad con personal de planificación.
 
 \section{Trabajo futuro}
 
 La primera ampliación sería validar el modelo con un centro: documentar la cobertura, los tipos de jornada, las rotaciones y el historial disponible. Después habría que añadir reglas y pruebas para el descanso semanal por ventanas, las compensaciones y los cambios de hora.
 
-Para ampliar la evaluación se necesitan instancias de distinta duración y exigencia. Un modelo exacto en casos pequeños permitiría medir la distancia respecto al óptimo. Medir las llamadas al evaluador o fijar el tiempo por ejecución permitiría ampliar la comparación con la construcción aleatoria. El perfilado permitiría valorar una evaluación incremental de la reparación.
+Para ampliar la evaluación se necesitan más semillas y perfiles de demanda. Un modelo exacto en casos pequeños permitiría medir la distancia respecto al óptimo. El perfilado señala a la evaluación de candidatos durante la reparación como punto de partida para estudiar una evaluación incremental.
 
-Un estudio con las personas que elaboran cuadrantes permitiría medir errores y tiempos al importar datos, corregir entradas y localizar vacantes. La edición guiada de ausencias y competencias, la identificación visible del turno en cada incidencia y el almacenamiento de escenarios ampliarían ese flujo. Para búsquedas más largas serían pertinentes el progreso y la cancelación.
+Un estudio con las personas que elaboran cuadrantes permitiría medir errores y tiempos al importar datos, corregir entradas y localizar vacantes. Mostrar el identificador del turno junto a cada incidencia y ofrecer un archivo que reúna entrada y ejecución ayudarían a revisar y conservar propuestas.
 \end{document}

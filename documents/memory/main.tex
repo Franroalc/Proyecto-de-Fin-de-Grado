@@ -4,27 +4,27 @@
 %% Título corto, para mostrar en el encabezado de las páginas pares. Por defecto se pone el título, pero, si es muy largo, puede acortarse aquí
 \newcommand{\PFGtitulocorto}{Planificación de turnos de enfermería}
 %% Autor/a y directores/as del PFG
-\newcommand{\PFGautor}{Nombre del autor/a del PFG}
-\newcommand{\PFGdirector}{Director/a del PFG}
+\newcommand{\PFGautor}{Francisco Antonio Rodríguez Alcoba}
+\newcommand{\PFGdirector}{María del Rocío Muñoz Mansilla}
 %% Descomentar y rellenar la siguiente línea si hay codirector/a en el PFG
 %\newcommand{\PFGcodirector}{Codirector/a del PFG}
 %% Grado. A elegir entre:
 %% Ingeniería Informática
 %% Ingeniería en Tecnologías de la Información
-\newcommand{\PFGgrado}{[titulación]}
+\newcommand{\PFGgrado}{Ingeniería Informática}
 %% Modalidad. A elegir entre:
 %% genérica
 %% específica
-\newcommand{\PFGmodalidad}{específica}
+\newcommand{\PFGmodalidad}{genérica}
 %% Curso académico en formato 20xx/20xx+1. Por ejemplo 2022/2023
-\newcommand{\PFGcursoacademico}{20XX/20XX}
+\newcommand{\PFGcursoacademico}{2026/2027}
 %% Convocatoria. A elegir entre:
 %% junio
 %% septiembre
 %% diciembre
-\newcommand{\PFGconvocatoria}{[mes]}
+\newcommand{\PFGconvocatoria}{diciembre}
 %% Fecha de lectura (si no se sabe el día concreto, poner mes y año}
-\newcommand{\PFGfechadefensa}{Fecha de lectura}
+\newcommand{\PFGfechadefensa}{Diciembre de 2026}
 
 
 \documentclass[12pt,twoside,openany]{book}
@@ -256,15 +256,15 @@
 
 \chapter*{Resumen} % El * indica que no queremos que añada la palabra "Capitulo"
 
-Este Proyecto Fin de Grado presenta Turnia, un prototipo local que genera cuadrantes de enfermería de urgencias en el contexto del Servicio Andaluz de Salud. El modelo representa coberturas, competencias, ausencias, contratos e historial. Trabaja con intervalos de tiempo para comprobar descansos y distribuir entre fechas las horas de las noches y guardias. Un algoritmo genético con reparación constructiva prioriza las restricciones obligatorias y, a igualdad de incumplimientos, minimiza un coste de preferencias y reparto de horas, noches y festivos. El núcleo en Python se utiliza desde una línea de comandos y una interfaz web en React que presenta el calendario, las incidencias y la evolución del resultado.
+Este Proyecto Fin de Grado presenta Turnia, un prototipo local que genera cuadrantes de enfermería de urgencias en el contexto del Servicio Andaluz de Salud. El modelo representa coberturas, competencias, ausencias, contratos e historial. Trabaja con intervalos de tiempo para comprobar descansos y distribuir entre fechas las horas de las noches y guardias. Un algoritmo genético con reparación constructiva prioriza las restricciones obligatorias y, a igualdad de incumplimientos, minimiza un coste de preferencias y reparto de horas, noches y festivos. El núcleo en Python se utiliza desde una línea de comandos y una interfaz web en React que permite seguir y cancelar la búsqueda, consultar el cuadrante por semanas y exportar el calendario para su impresión.
 
-Se ejecutaron 33 pruebas automatizadas y se evaluó una instancia ficticia de siete días, ocho profesionales y 21 plazas con cinco semillas. Las cinco ejecuciones contaron con una propuesta factible desde la población inicial. La evolución redujo el coste blando de 3,4375 a 2,6875 en cuatro ejecuciones y mantuvo el valor de 2,6875 en la restante. La construcción aleatoria repetida alcanzó el mismo coste final con el mismo número de cuadrantes construidos en cada ejecución. Estos resultados acotan la aportación observada del algoritmo genético a la mejora respecto de su población inicial en el caso semanal. Quedan pendientes la validación con datos asistenciales y la evaluación en horizontes mayores.
+Se superaron 34 pruebas de Python y cuatro recorridos automatizados en Chromium y se evaluó una instancia ficticia de siete días, ocho profesionales y 21 plazas con cinco semillas. Las cinco ejecuciones contaron con una propuesta factible desde la población inicial. La evolución redujo el coste blando de 3,4375 a 2,6875 en cuatro ejecuciones y mantuvo el valor de 2,6875 en la restante. La construcción aleatoria repetida alcanzó el mismo coste final con el mismo número de cuadrantes construidos en cada ejecución. Estos resultados acotan la aportación observada del algoritmo genético a la mejora respecto de su población inicial en el caso semanal. Las mediciones de escala abarcaron hasta 365 días con datos ficticios y un presupuesto de búsqueda reducido. Queda pendiente la validación con datos asistenciales y personal de planificación.
 
 \section*{Palabras clave}
 Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optimización combinatoria, restricciones de jornada.
 
 \setcounter{tocdepth}{1}
-\tableofcontents %% Índice general
+{\small \tableofcontents} %% Índice general
 
 \listoftables
 \listoffigures

@@ -20,12 +20,13 @@ Abrir \url{http://127.0.0.1:8000}. La aplicación carga el ejemplo ficticio al a
 \section{Preparar, generar y guardar}
 
 \begin{enumerate}
-  \item En \textbf{Plantilla}, revisar nombres, fracciones de jornada y límites efectivos. Las competencias, ausencias y preferencias se editan en \textbf{Datos JSON}.
-  \item En \textbf{Coberturas}, revisar el horizonte, las plazas de cada turno y las marcas de festivo. El cambio de fechas del horizonte no desplaza las fechas de los turnos. Para añadir turnos o cambiar horas y competencias, editar el JSON.
-  \item En \textbf{Configuración}, revisar descansos, rachas, pesos y parámetros de búsqueda. Para repetir el ejemplo de esta memoria, usar la semilla 42 y los parámetros del capítulo~\ref{C:pruebas}.
-  \item Si se importa un archivo o se modifica el borrador, usar \textbf{Validar y aplicar}. El archivo de entrada contiene el objeto del problema directamente. Si se elimina una persona con asignaciones históricas, revisar también las referencias a su identificador.
-  \item Pulsar \textbf{Generar cuadrante} y esperar a la respuesta. Revisar el estado, los incumplimientos y el calendario. En la leyenda, M, T y N corresponden a mañana, tarde y noche, G12 y G24 a guardias, S a saliente y D a descanso en la vista.
-  \item Exportar la entrada aplicada y el resultado. Los archivos predeterminados de descarga son \path{planificacion.json} y \path{cuadrante.json}. El segundo conserva la configuración usada. La sesión en el navegador se pierde al recargar la página.
+  \item En \textbf{Plantilla}, revisar nombres, jornadas, límites, competencias, ausencias y preferencias.
+  \item En \textbf{Coberturas}, revisar el horizonte y editar turnos, horarios, competencias y plazas. Cambiar el horizonte conserva las fechas de los turnos existentes.
+  \item En \textbf{Historial}, introducir las asignaciones previas que deban contar para las reglas de descanso y jornada.
+  \item En \textbf{Configuración}, revisar las políticas y los ajustes del algoritmo, incluido el tiempo máximo. Para repetir el ejemplo de esta memoria, usar la semilla 42 y los parámetros del capítulo~\ref{C:pruebas}.
+  \item En \textbf{Datos JSON}, usar \textbf{Importar JSON} para abrir una entrada. Tras editar el borrador, pulsar \textbf{Validar y aplicar} o descartar los cambios.
+  \item Pulsar \textbf{Generar cuadrante}. Consultar el progreso o pulsar \textbf{Cancelar planificación} si se necesita interrumpir el cálculo.
+  \item En \textbf{Cuadrante}, comprobar la factibilidad y el diagnóstico. Usar el selector de semana si aparece. Descargar el PDF para un bloque o el ZIP con todos los PDF semanales. \textbf{Exportar JSON} guarda el resultado y \textbf{Exportar entrada}, en \textbf{Datos JSON}, guarda el problema aplicado.
 \end{enumerate}
 
 Si el estado indica que no se encontró una solución factible, consultar las incidencias. El JSON del resultado incluye \path{turno_id} para localizar una vacante. Si la entrada es correcta, es posible repetir con otra semilla o ajustar el presupuesto de búsqueda. Si aparece un error de planificación en curso, esperar a que termine la ejecución anterior.
