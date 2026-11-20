@@ -221,6 +221,18 @@ class AlgoritmoTests(unittest.TestCase):
         claves = [(g.incumplimientos_duros, g.penalizacion_blanda) for g in a.historial]
         self.assertTrue(all(nueva <= anterior for anterior, nueva in zip(claves, claves[1:])))
 
+    def test_calendario_solo_muestra_salientes_de_turnos_planificados(self):
+        previo = turno("previo", DIA - timedelta(days=1), TipoTurno.NOCHE, 22, 10)
+        noche = turno("noche", DIA + timedelta(days=1), TipoTurno.NOCHE, 22, 10)
+        e = Enfermero("ENF-42", "Ana")
+        p = problema([noche], [e], historial=(AsignacionHistorica(e.id, previo),))
+        resultado = algoritmo_genetico(p, self.config())
+        dias = resultado_a_dict(resultado, p)["calendario"][0]["dias"]
+
+        self.assertEqual(dias[DIA.isoformat()], ["D"])
+        self.assertEqual(dias[noche.fecha.isoformat()], ["N"])
+        self.assertEqual(dias[noche.fin.date().isoformat()], ["S"])
+
     def test_cli_exporta_y_codigos_de_salida(self):
         with tempfile.TemporaryDirectory() as temporal, contextlib.redirect_stdout(io.StringIO()):
             salida = Path(temporal) / "resultado.json"

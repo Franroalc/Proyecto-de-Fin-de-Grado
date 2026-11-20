@@ -69,8 +69,6 @@ def cargar_problema(ruta: str | Path) -> ProblemaPlanificacion:
 def resultado_a_dict(resultado: ResultadoAG, problema: ProblemaPlanificacion) -> dict:
     asignaciones = []
     por_enfermero = {e.id: [] for e in problema.enfermeros}
-    for a in problema.historial:
-        por_enfermero[a.enfermero_id].append(a.turno)
     for puesto, (id_, turno) in enumerate(zip(resultado.cromosoma, problema.puestos)):
         asignaciones.append({"puesto": puesto, "turno_id": turno.id, "enfermero_id": id_,
                              "inicio": turno.inicio.isoformat(), "fin": turno.fin.isoformat(), "tipo": turno.tipo.value})
