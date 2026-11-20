@@ -12,6 +12,8 @@ import { Disponibilidad } from './formularios';
 const labels = { M: 'Mañana', T: 'Tarde', N: 'Noche', S: 'Saliente', D: 'Descanso', G12: 'Guardia 12 h', G24: 'Guardia 24 h' };
 const pretty = value => JSON.stringify(value, null, 2);
 const title = key => nombres[key] ?? key.replaceAll('_', ' ');
+const DIA_MS = 86_400_000;
+const parametrosAnuales = { tam_poblacion: 3, generaciones: 1, elitismo: 1, semilla: 42 };
 function download(name, value) {
   const url = URL.createObjectURL(new Blob([pretty(value)], { type: 'application/json' }));
   const link = document.createElement('a'); link.href = url; link.download = name; link.click();
@@ -85,7 +87,15 @@ function App() {
         setNotice('Escenario recuperado.');
         return;
       }
-      await api('validar', { ...data, problema: problem }); update({ ...data, problema: problem }); setNotice('Datos validados y aplicados.'); }
+      const anual = archivo && (Date.parse(problem?.fin) - Date.parse(problem?.inicio)) / DIA_MS + 1 >= 365;
+      const configuracion = anual ? { ...data.configuracion, ...parametrosAnuales } : data.configuracion;
+      const entrada = { problema: problem, configuracion };
+      await api('validar', entrada);
+      update(entrada);
+      setNotice(anual
+        ? 'Datos validados y aplicados. Para el horizonte anual se han seleccionado 3 cuadrantes por generación y 1 generación. Puedes ajustar estos parámetros en Configuración.'
+        : 'Datos validados y aplicados.');
+    }
     catch (e) { setError(e.message); } finally { setBusy(false); }
   }
   const problem = data?.problema;
