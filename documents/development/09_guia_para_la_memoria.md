@@ -51,7 +51,7 @@ En la revisión del 20 de septiembre de 2026 se ejecutaron satisfactoriamente la
 | Elemento | Fuente | Qué debe explicar su pie |
 | --- | --- | --- |
 | Diagrama de arquitectura | Capítulo 02 | Independencia del núcleo y canales de uso |
-| Secuencia de planificación | Capítulo 02 | Validación, bloqueo, cálculo y respuesta síncrona |
+| Secuencia de planificación | Capítulo 02 | Validación, bloqueo, progreso y resultado del trabajo |
 | Diagrama de entidades | Capítulo 03 | Relaciones entre profesionales, turnos e historial |
 | Ejemplo de una noche entre dos fechas | Capítulo 03 | Diferencia entre comienzo, horas diarias y saliente |
 | Pseudocódigo de reparación y evolución | Capítulo 04 | Orden de operadores y condiciones de aceptación/parada |
@@ -67,7 +67,7 @@ La inspección de [main.tex](../memory/main.tex) detecta referencias a `capitulo
 
 [referencias.tex](../memory/chapters/referencias.tex) utiliza `bibliography{bibliografia}`, y el archivo real está en `chapters/bibliografia.bib`. La ruta de bibliografía deberá revisarse según se compile desde el documento principal o como subarchivo. La plantilla incluye `nocite{*}`, que incorpora todas las entradas de la bibliografía aunque no se citen en el cuerpo.
 
-Los capítulos C3 a C7 contienen texto de marcador. C1 incluye ejemplos de uso de LaTeX y la bibliografía contiene referencias de muestra ajenas al desarrollo del planificador. La portada, los resúmenes y las palabras clave también requieren completar datos. El PDF que ya existe no se ha regenerado en esta revisión y no debe considerarse una exportación de la nueva documentación.
+La memoria desarrolla los capítulos de propuesta, diseño, desarrollo, pruebas y conclusiones. El capítulo de desarrollo incluye el apartado sobre el uso de IA como herramienta de apoyo y los anexos recogen el manual y el contrato HTTP. El PDF principal se genera a partir de `documents/memory/main.tex`.
 
 Al ampliar las ecuaciones o añadir entornos de alineación puede resultar necesario incorporar `amsmath` al preámbulo. Los identificadores con guion bajo deben escribirse con un mecanismo de código literal o escaparse correctamente. Revisar también acentos y Unicode en listados según la configuración de `listings`.
 

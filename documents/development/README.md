@@ -14,7 +14,7 @@ Esta colección describe la implementación del planificador de enfermería de u
 | [04. Algoritmo genético](04_algoritmo_genetico.md) | Representación, operadores, reparación, parada y coste | Desarrollo del optimizador |
 | [05. Datos, API y CLI](05_datos_api_y_cli.md) | Diccionario JSON, HTTP, errores e integración | Desarrollo y anexos técnicos |
 | [06. Interfaz y manual de uso](06_interfaz_y_manual.md) | Estado React, pantallas y recorrido de usuario | Interfaz y manual de usuario |
-| [07. Pruebas y evaluación](07_pruebas_y_evaluacion.md) | 33 pruebas, resultados observados y protocolo experimental | Validación y discusión |
+| [07. Pruebas y evaluación](07_pruebas_y_evaluacion.md) | Verificación actual, resultados observados y protocolo experimental | Validación y discusión |
 | [08. Instalación y mantenimiento](08_instalacion_y_mantenimiento.md) | Arranque, diagnóstico y ampliaciones del código | Manual técnico y trabajo futuro |
 | [09. Guía de redacción](09_guia_para_la_memoria.md) | Correspondencia con LaTeX, textos de partida y evidencias pendientes | Preparación de la memoria |
 | [Requisitos y decisiones de la primera fase](requisitos_y_decisiones.md) | Registro previo de fuentes y decisiones | Antecedentes del diseño |

@@ -6,6 +6,8 @@ El escenario base usa el ejemplo original. El segundo requiere dos profesionales
 
 La construcción repetida mejora el coste del genético en las cinco comparaciones del ejemplo base. En triaje ambos cubren todas las plazas, con tres victorias para la construcción, una para el genético y un empate. Con plantilla insuficiente el genético obtiene 12 incumplimientos en las cinco semillas y la construcción obtiene 12 en cuatro y 13 en una. Los resultados se comparan primero por incumplimientos y después por coste blando. La evidencia se limita a estas variantes semanales y este presupuesto.
 
+Las nueve instancias se conservan en [json/](json/) y se pueden abrir con «Importar JSON» en Turnia o pasar a la CLI con `--entrada`. Los parámetros de cada serie se configuran al ejecutar la medición.
+
 ## Escala con demanda diaria constante
 
 Ejecutar `python -m experimentos.medir_escala` desde la raíz. Se cruzan 7, 30 y 365 días con 8 y 32 profesionales. Cada horizonte solicita tres plazas al día. Aumentar la plantilla mantiene fija la demanda y cambia la disponibilidad por plaza. Las mañanas de cada séptimo día se sustituyen por guardias de 12 horas con competencia de triaje. Hay festivos sintéticos e historial de una noche previa.

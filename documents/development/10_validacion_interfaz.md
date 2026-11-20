@@ -1,6 +1,6 @@
 # Prueba de uso de Turnia
 
-Estado a 19 de noviembre de 2026. Dos recorridos automáticos superados en Chromium (7,9 s). Sesiones con participantes pendientes.
+El 20 de noviembre de 2026 se superaron cuatro pruebas automáticas en Chromium (10,9 s). Cubren edición guiada y validación, ayuda del tiempo máximo, descarga de JSON y PDF de un bloque, y recuperación tras introducir una entrada inválida. Las sesiones con participantes siguen pendientes.
 
 ## Preparación
 

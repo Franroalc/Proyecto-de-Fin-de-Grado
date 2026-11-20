@@ -4,11 +4,7 @@ La documentación ampliada de implementación está en el
 [capítulo de interfaz y manual](../../documents/development/06_interfaz_y_manual.md)
 y en el [contrato de datos, API y CLI](../../documents/development/05_datos_api_y_cli.md).
 
-Incluye plantilla, coberturas, políticas, configuración del algoritmo, edición e
-importación JSON, calendario, diagnóstico, evolución y exportación de resultados.
-Ausencias, preferencias, competencias, historial y nuevos turnos se editan en
-Datos JSON. Los cambios invalidan el resultado previo. Exportar la entrada antes
-de cerrar: no hay persistencia entre sesiones.
+Los formularios permiten editar plantilla, disponibilidad, coberturas, historial y configuración. El editor JSON da acceso al problema completo. Los cambios en el problema o la configuración genética retiran el resultado anterior. Usa las descargas para conservar los datos al cerrar la sesión.
 
 ## Ejecutar
 
@@ -32,22 +28,12 @@ http://127.0.0.1:8000. El servidor distribuye los archivos compilados de `dist`.
 
 ## Contrato HTTP
 
-- `GET /api/health`: estado del servicio.
-- `GET /api/ejemplo`: `{problema, configuracion}` de demostración.
-- `POST /api/validar`: valida `{problema, configuracion}`, devuelve `{valido: true}`.
-- `POST /api/planificar`: misma entrada, devuelve el resultado del optimizador.
+La interfaz consulta `GET /api/ejemplo`, valida entradas con `POST /api/validar` e inicia trabajos con `POST /api/trabajos`. Consulta `GET /api/trabajos/{id}` para obtener el progreso y el resultado. Envía `POST /api/trabajos/{id}/cancelar` para cancelar y usa `POST /api/recuperar` al importar un escenario legado.
 
-Errores JSON con `error`: 400 entrada inválida, 413 tamaño, 415 contenido,
-409 optimizador ocupado, 500 error interno. Una propuesta no factible devuelve
-200 con `factible: false` y diagnóstico. Planificación síncrona, una ejecución
-simultánea; cerrar la página no cancela el cálculo.
+El calendario se consulta por bloques consecutivos de hasta siete días. La descarga local genera un PDF para un bloque o un ZIP con un PDF por bloque. «Exportar entrada» guarda el problema aplicado y «Exportar JSON» guarda el resultado.
 
-Límites locales: cuerpo 2 MB, 367 días, 1500 turnos, 200 profesionales,
-3000 plazas, población 100, generaciones 200 y torneo 100.
-Servidor de desarrollo en loopback, sin autenticación ni base de datos;
-no preparado para exposición pública.
+Consultar el [contrato HTTP](../../documents/development/05_datos_api_y_cli.md) y el [manual](../../documents/development/06_interfaz_y_manual.md).
 
 ## Verificación
 
-`npm run build` compila el frontend. Desde la raíz,
-`python -m unittest discover -s tests -v` comprueba el dominio y la API HTTP.
+`npm run build` compila el frontend. Desde este directorio, `npm run test:e2e` ejecuta Playwright en Chromium con la distribución compilada. Desde la raíz, `python -m unittest discover -s tests -v` comprueba el dominio y la API HTTP.

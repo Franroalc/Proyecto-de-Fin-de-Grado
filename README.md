@@ -21,7 +21,7 @@ el alcance y los requisitos, la arquitectura, el modelo temporal, las restriccio
 la formulación matemática, los operadores genéticos y la reparación, los contratos
 JSON/HTTP, la interfaz y los procedimientos de instalación y mantenimiento.
 
-Incluye diagramas, referencias al código, trazabilidad de las 33 pruebas existentes,
+Incluye diagramas, referencias al código, trazabilidad de las pruebas de Python y Chromium,
 una ejecución de referencia conservada como evidencia y un protocolo de evaluación
 experimental. La [guía de redacción](documents/development/09_guia_para_la_memoria.md)
 relaciona estos documentos con los capítulos de la plantilla LaTeX y señala los
@@ -40,6 +40,10 @@ python -m app.backend.server
 Abrir http://127.0.0.1:8000. Permite editar datos, generar cuadrantes y exportar
 resultados. Para desarrollo con Vite y detalles del contrato HTTP, consultar
 [app/frontend/README.md](app/frontend/README.md).
+
+Turnia permite editar plantilla, competencias, disponibilidad, coberturas e historial mediante formularios o JSON. La búsqueda muestra el progreso y admite cancelación y tiempo máximo. El cuadrante se consulta por bloques de hasta siete días y se descarga como PDF o como ZIP con todos los PDF semanales. La entrada y el resultado también se exportan en JSON.
+
+Los [experimentos reproducibles](experimentos/README.md) incluyen comparaciones semanales y mediciones de escala de 7, 30 y 365 días.
 
 ## Ejecutar
 

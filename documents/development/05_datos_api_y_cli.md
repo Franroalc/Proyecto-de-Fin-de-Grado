@@ -139,10 +139,16 @@ El calendario representa cada fecha mediante una lista, por ejemplo `["M"]`, `["
 | `GET /api/ejemplo` | Ninguna | `200 {"problema": ..., "configuracion": ...}` |
 | `POST /api/validar` | Problema y configuración | `200 {"valido": true}` |
 | `POST /api/planificar` | Problema y configuración | `200` con el resultado |
+| `POST /api/trabajos` | Problema, configuración y límite opcional | `202 {"id": "..."}` |
+| `GET /api/trabajos/{id}` | Identificador | `200` con el estado del trabajo |
+| `POST /api/trabajos/{id}/cancelar` | Identificador | `200` con el estado actual y solicitud de cancelación si sigue ejecutándose |
+| `POST /api/recuperar` | Problema, configuración y ejecución archivada opcional | `200` con configuración normalizada y resultado reconstruido o nulo |
 
-El ejemplo HTTP lee el JSON incluido y crea `ConfiguracionAG(semilla=42)`. Las peticiones POST admiten únicamente `problema` y `configuracion` en su objeto raíz. `problema` es obligatorio; omitir `configuracion` aplica los valores de `ConfiguracionAG()`, incluida semilla nula.
+El ejemplo HTTP lee el JSON incluido y crea `ConfiguracionAG(semilla=42)`. El campo `problema` es obligatorio en las operaciones con datos. Omitir `configuracion` aplica `ConfiguracionAG()`. Para crear un trabajo se admite también `limite_segundos`, un entero entre 1 y 3600 que vale 300 por defecto. Para recuperar una ejecución se admite `ejecucion` con `genes`, `evolucion` y `duracion_segundos`. Un valor nulo u omitido permite recuperar solo los ajustes. El servidor reevalúa los genes y comprueba que la secuencia de generaciones sea consecutiva y que su última clave coincida con la evaluación reconstruida.
 
-Los POST exigen `Content-Type: application/json` y una longitud entre 1 y 2 000 000 bytes según `Content-Length`. El límite es decimal; no son 2 MiB. El código no ofrece soporte específico para cuerpos enviados por transferencia fragmentada sin longitud.
+El estado del trabajo incluye `id`, `estado` y `progreso`, que puede ser nulo al inicio. Los estados son `ejecutando`, `completo`, `cancelado`, `tiempo_agotado` y `error`. Solo `completo` incorpora `resultado`. Un identificador desconocido devuelve 404. El registro conserva hasta cuatro trabajos en memoria y se pierde al detener el servidor.
+
+Los POST con datos de planificación exigen `Content-Type: application/json` y una longitud entre 1 y 2 000 000 bytes según `Content-Length`. El límite es decimal; no son 2 MiB. El código no ofrece soporte específico para cuerpos enviados por transferencia fragmentada sin longitud.
 
 ### Límites del servicio local
 

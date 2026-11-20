@@ -90,6 +90,8 @@ npm run build
 
 Las pruebas necesitan crear archivos temporales y abrir un puerto local efímero. La compilación necesita lanzar esbuild como subproceso. Si un entorno restringido bloquea estas operaciones, su fallo debe distinguirse de un defecto del programa, tal como se registra en [Pruebas y evaluación](07_pruebas_y_evaluacion.md).
 
+Para comprobar la interfaz en Chromium, seguir los pasos de [validación de la interfaz](10_validacion_interfaz.md).
+
 ## 6. Diagnóstico de problemas
 
 | Síntoma | Comprobación | Acción |
@@ -100,7 +102,8 @@ Las pruebas necesitan crear archivos temporales y abrir un puerto local efímero
 | Puerto ocupado | Mensaje al iniciar el servidor | Elegir otro puerto y ajustar proxy si se utiliza Vite |
 | Error 400 | Mensaje `error` y tipos de campos | Corregir entrada o parámetros |
 | Error 409 | Otra búsqueda en curso | Esperar a que termine antes de reintentar |
-| Generación deshabilitada | Borrador JSON pendiente, carga u operación activa | Aplicar o descartar JSON; esperar la operación |
+| Tiempo agotado | La búsqueda alcanzó el límite configurado | Revisar el tiempo máximo y el presupuesto de búsqueda antes de reintentar |
+| Generación deshabilitada | Borrador JSON pendiente, carga u operación activa | Aplicar o descartar el borrador, o esperar a que termine o se cancele el trabajo |
 | Resultado desaparece al editar | Cambio de datos o configuración | Comportamiento previsto; generar una nueva propuesta |
 | El resultado es no factible | Diagnóstico, historial y recursos de la instancia | Revisar datos y presupuesto de búsqueda; no asumir imposibilidad |
 | «Exportar entrada» no contiene el borrador | Ediciones sin aplicar | Validar y aplicar antes de exportar |

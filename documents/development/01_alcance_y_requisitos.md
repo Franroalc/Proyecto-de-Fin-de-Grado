@@ -46,10 +46,12 @@ La numeración siguiente se introduce para facilitar la trazabilidad de la memor
 | RF-09 | Generar propuestas mediante un algoritmo genético configurable | `algoritmo_genetico`, `utils` | Pruebas de operadores, reparación, reproducibilidad y elitismo |
 | RF-10 | Explicar el resultado y exportarlo | `Evaluacion`, `resultado_a_dict`, CLI | `test_cli_exporta_y_codigos_de_salida`, `test_validate_and_plan` |
 | RF-11 | Editar datos y visualizar calendario en navegador | `main.jsx`, `api.js` | Inspección del código; recorrido manual propuesto en el capítulo 07 |
-| RF-12 | Importar y exportar la instancia JSON | `App.apply`, `download`, API de validación | Validación HTTP automatizada; interacción del navegador pendiente de prueba específica |
+| RF-12 | Importar y exportar la instancia JSON | `App.apply`, `download`, API de validación | Importación y descarga del resultado cubiertas en Chromium |
 | RF-13 | Conservar resultados incompletos con diagnóstico | Estado `sin_solucion_factible_encontrada` | `test_instancia_imposible_se_reporta`, `test_infeasible_is_a_result` |
 
 Código de referencia: [modelo](../../app/backend/models.py), [evaluador](../../app/backend/fitness.py), [optimizador](../../app/backend/genetic_algorithm.py), [frontend](../../app/frontend/src/main.jsx), [pruebas de dominio](../../tests/test_planificador.py) y [pruebas HTTP](../../tests/test_api.py).
+
+La interfaz también permite fijar un plazo de 1 a 3600 segundos, usar formularios para disponibilidad, turnos e historial y descargar el calendario como PDF o ZIP de PDF semanales. El [manual de uso](06_interfaz_y_manual.md) recoge los recorridos y [el contrato de la API](05_datos_api_y_cli.md) describe los estados de ejecución.
 
 ## 5. Atributos de calidad
 
@@ -61,7 +63,7 @@ Código de referencia: [modelo](../../app/backend/models.py), [evaluador](../../
 | Robustez de entrada | Validación en adaptadores y entidades | No equivale a un esquema JSON exhaustivo ni a validación normativa |
 | Uso local | Backend sin dependencias externas de ejecución | Frontend requiere herramientas Node para compilar |
 | Transparencia de fallos | Errores de entrada distintos de propuestas no factibles | La API no ofrece trabajos persistentes ni reintentos automáticos |
-| Capacidad de respuesta | HTTP en varios hilos y límite de una búsqueda simultánea | La planificación es síncrona y no tiene cancelación ni plazo máximo |
+| Capacidad de respuesta | HTTP en varios hilos y límite de una búsqueda simultánea | La interfaz permite cancelar y fijar un plazo; el cálculo utiliza comprobaciones cooperativas |
 
 ## 6. Casos de uso principales
 
@@ -71,7 +73,7 @@ El usuario carga el ejemplo o importa un JSON de problema. Revisa la plantilla, 
 
 ### CU-02. Generar y revisar un cuadrante
 
-Con los datos aplicados y sin borrador JSON pendiente, el usuario ejecuta «Generar cuadrante». El cliente envía problema y configuración al backend. Mientras espera, la interfaz señala el procesamiento y deshabilita los campos del contenido. Al terminar muestra calendario, diagnóstico, costes y evolución. Si otra planificación ocupa el servidor, se devuelve un error de conflicto y el usuario puede reintentarlo posteriormente.
+Con los datos aplicados y sin borrador pendiente, el usuario pulsa «Generar cuadrante». El cliente consulta el estado del trabajo, muestra el progreso y permite cancelarlo. Al terminar con resultado, muestra calendario por semanas, diagnóstico, costes y evolución. Si el optimizador está ocupado se devuelve HTTP 409.
 
 ### CU-03. Conservar una ejecución
 

@@ -2,13 +2,17 @@
 
 [Índice](README.md) · [Instalación](08_instalacion_y_mantenimiento.md)
 
+El 20 de noviembre de 2026 se superaron 34 pruebas con `python -m unittest discover -s tests -q`. La nueva prueba HTTP comprueba cancelación, límite de tiempo y reutilización del motor. El inventario de 33 pruebas y la evidencia de septiembre se conservan como registro histórico.
+
+Las mediciones de escala y el perfil del evaluador se describen en [los experimentos](../../experimentos/README.md). Las pruebas de navegador y el protocolo con participantes se recogen en la [validación de la interfaz](10_validacion_interfaz.md).
+
 ## 1. Niveles de verificación
 
 El proyecto utiliza `unittest` de la biblioteca estándar. [test_planificador.py](../../tests/test_planificador.py) combina pruebas de reglas, validaciones, operadores y CLI; [test_api.py](../../tests/test_api.py) utiliza un servidor HTTP real en un puerto efímero de loopback.
 
 Las pruebas de API arrancan `ThreadingHTTPServer` en un hilo, envían peticiones con `HTTPConnection` y cierran el servidor al terminar. La prueba de CLI utiliza un directorio temporal. La batería comprueba comportamientos concretos mediante aserciones; el número de pruebas no equivale a cobertura de líneas, ramas o requisitos completa.
 
-## 2. Inventario de las 33 pruebas existentes
+## 2. Inventario histórico de 33 pruebas
 
 Los nombres se conservan tal como aparecen en el código para facilitar su localización. Algunas pruebas contienen varios escenarios o subcasos.
 
@@ -127,7 +131,7 @@ El resultado íntegro se conserva en [evidencias/cuadrante_semilla42.json](evide
 
 **Reproducibilidad:** se necesita la entrada original, configuración, orden de datos y versión del código. La duración no es determinista. La revisión incluye archivos previamente sin confirmar en Git, por lo que se conservan huellas para identificar lo observado.
 
-## 6. Protocolo experimental propuesto para ampliar la memoria
+## 6. Protocolo para ampliar la evaluación experimental
 
 Este apartado es un plan de trabajo, no un conjunto de experimentos ya ejecutados.
 
@@ -172,10 +176,6 @@ Variar población, mutación, torneo, elitismo y paciencia de forma controlada. 
 | Rendimiento | Instancias mensuales con historial creciente | Medir el coste de reevaluación completa |
 | Dominio | Revisión de políticas y resultados con el centro | Validar que el modelo representa necesidades reales |
 
-## 8. Guion manual del navegador
+## 8. Verificación en navegador
 
-Comprobar carga inicial y recarga del ejemplo; modificar un contrato y verificar que desaparece el resultado previo; editar JSON con error y confirmar que no sustituye los datos; descartar el borrador y volver a generar; importar una instancia válida; exportar entrada y resultado y revisar sus diferencias; generar con plantilla vacía y demanda positiva; detener el backend y comprobar el mensaje de conexión; revisar la tabla en pantalla estrecha y recorrer los campos con teclado.
-
-Para convertir este guion en evidencia, registrar fecha, navegador, versión, pasos, resultado esperado, observado y captura correspondiente. En esta revisión el guion queda documentado, no ejecutado.
-
-El [protocolo de validación de la interfaz](10_validacion_interfaz.md) recoge los recorridos verificados en Chromium y las tareas para la evaluación con participantes.
+El [protocolo de interfaz](10_validacion_interfaz.md) indica cómo ejecutar Playwright y cómo organizar una sesión moderada con participantes.

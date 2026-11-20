@@ -45,38 +45,11 @@ El diagrama muestra responsabilidades principales, no todos los imports. Por eje
 
 ## 3. Secuencia de una planificación web
 
-```mermaid
-sequenceDiagram
-    actor U as Usuario
-    participant R as App React
-    participant H as Handler HTTP
-    participant S as Serialización
-    participant G as Algoritmo genético
-    participant F as Evaluador
-    U->>R: Generar cuadrante
-    R->>H: POST /api/planificar
-    H->>S: problema_desde_dict
-    S-->>H: ProblemaPlanificacion
-    H->>H: Validar configuración y límites
-    H->>H: Adquirir bloqueo sin esperar
-    alt Optimizador ocupado
-        H-->>R: 409 con error
-    else Disponible
-        H->>G: algoritmo_genetico(problema, config)
-        loop Inicialización y generaciones
-            G->>F: Evaluar individuos y candidatos
-            F-->>G: Incumplimientos y coste
-        end
-        G-->>H: ResultadoAG
-        H->>S: resultado_a_dict
-        S-->>H: Resultado JSON
-        H->>H: Liberar bloqueo
-        H-->>R: 200 con propuesta
-        R-->>U: Calendario y diagnóstico
-    end
-```
-
-La respuesta HTTP llega cuando termina el cálculo. La evolución que se presenta en pantalla es el historial ya completado, no una transmisión de progreso en tiempo real. La API de validación comparte el análisis de entrada y los límites, pero termina antes de adquirir el bloqueo o ejecutar el algoritmo.
+1. React carga el ejemplo o valida una entrada editada.
+2. El cliente envía problema, configuración y límite a `POST /api/trabajos`.
+3. El servidor valida la petición, adquiere el bloqueo compartido con la API síncrona e inicia un hilo de trabajo.
+4. React consulta el estado cada 500 ms y puede solicitar cancelación. El núcleo publica progreso y comprueba si se solicitó cancelar o si venció el plazo.
+5. Al completar el trabajo se serializa el resultado. El cliente lo muestra en bloques de siete días y genera localmente sus descargas.
 
 ## 4. Decisiones técnicas y consecuencias
 
@@ -112,11 +85,9 @@ El estado se conserva con `useState`; la carga inicial utiliza `useEffect`. No e
 
 ## 5. Persistencia y concurrencia
 
-En la CLI los archivos JSON son la frontera persistente. El servidor web recibe un problema en cada petición y devuelve un resultado; no lo guarda automáticamente. El navegador conserva sus cambios en memoria hasta recargar o cerrar, salvo exportación manual.
+La CLI y la interfaz intercambian archivos JSON. El navegador mantiene temporalmente los datos y el cuadrante. La API conserva en memoria hasta cuatro trabajos recientes y el bloqueo admite una búsqueda activa por proceso. La recuperación de escenarios legados reevalúa las asignaciones sin volver a ejecutar el algoritmo.
 
-El servidor puede atender varios hilos HTTP. Un `Lock` global impide dos llamadas simultáneas al optimizador dentro del mismo proceso. La adquisición no bloqueante devuelve 409 cuando está ocupado, en vez de mantener una cola. No coordina procesos distintos y no proporciona un identificador de trabajo, recuperación tras reinicio o cancelación.
-
-El bloqueo se libera mediante `finally`, incluso si ocurre una excepción durante la búsqueda o la serialización. La validación de entrada sucede antes de adquirirlo. Por ello, una entrada inválida puede recibir 400 aunque haya una búsqueda activa.
+La exportación de PDF y ZIP se ejecuta en el navegador. El núcleo de planificación trabaja con el horizonte completo y el cliente divide el resultado en bloques de hasta siete días para consultar e imprimir el calendario.
 
 ## 6. Fronteras de validación
 
@@ -132,6 +103,6 @@ Validar la estructura, comprobar una propuesta y encontrar una propuesta factibl
 
 Como análisis del diseño, una representación binaria persona-turno podría facilitar una formulación exacta, pero necesitaría restricciones explícitas sobre cobertura y multiplicidad. La representación por plazas actual incorpora el número solicitado de asignaciones en la propia longitud del individuo.
 
-Un evaluador incremental reduciría recomputaciones, a cambio de mantener acumuladores coherentes al modificar genes. Una arquitectura con cola de trabajos permitiría consultar progreso y cancelar, a cambio de estado adicional. Una base de datos permitiría conservar escenarios, pero exigiría definir versiones, integridad y políticas de acceso.
+Un evaluador incremental reduciría recomputaciones, a cambio de mantener acumuladores coherentes al modificar genes. Una cola de espera permitiría admitir varias solicitudes pendientes y exigiría definir prioridades y caducidad. Una base de datos permitiría conservar escenarios, pero exigiría definir versiones, integridad y políticas de acceso.
 
 Estas alternativas no se han comparado experimentalmente en esta revisión. Deben presentarse como posibles evoluciones y compensaciones del diseño, no como tecnologías descartadas tras un estudio que no se ha realizado.

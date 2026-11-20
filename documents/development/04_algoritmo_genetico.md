@@ -132,6 +132,8 @@ El elitismo conserva al menos un individuo; por eso la mejor clave no debería e
 
 La salida no contiene un campo explícito de motivo de parada. En un análisis puede inferirse comparando configuración y evolución, teniendo en cuenta que varias condiciones podrían cumplirse a la vez. No debe presentarse esa inferencia como un dato exportado por el programa.
 
+La ejecución web añade comprobaciones cooperativas de cancelación y tiempo durante la búsqueda. El trabajo publica la mejor clave de cada generación disponible. Una interrupción entrega el estado terminal y libera el bloqueo, sin devolver un cuadrante parcial. El límite de tiempo es un ajuste del trabajo HTTP, independiente de los criterios de parada de la configuración genética.
+
 ## 9. Aleatoriedad y reproducibilidad
 
 `Random(config.semilla)` se crea dentro de cada ejecución y se pasa a todos los operadores. No se usa el generador global ni se siembra desde otros módulos. Con los mismos datos en el mismo orden, configuración, código y entorno, la secuencia de decisiones es reproducible.
