@@ -1,0 +1,14 @@
+{
+  "semillas": [42, 43, 44, 45, 46],
+  "bateria": {
+    "S": {"poblacion": 5, "generaciones": 9, "torneo": 3, "timeout_s": 25},
+    "M": {"poblacion": 2, "generaciones": 3, "torneo": 1, "timeout_s": 45},
+    "L": {"poblacion": 2, "generaciones": 1, "torneo": 1, "timeout_s": 115}
+  },
+  "perfiles": [
+    {"escenario": "S", "tipo": "perfil_ag", "semilla": 42, "poblacion": 3, "generaciones": 4, "torneo": 2, "timeout_s": 20},
+    {"escenario": "S", "tipo": "perfil_ag", "semilla": 42, "poblacion": 5, "generaciones": 9, "torneo": 3, "reloj": "cpu", "timeout_s": 35},
+    {"escenario": "M", "tipo": "perfil_ag", "semilla": 42, "poblacion": 2, "generaciones": 0, "torneo": 1, "timeout_s": 45},
+    {"escenario": "L", "tipo": "perfil_reparacion", "semilla": 42, "poblacion": 2, "generaciones": 0, "torneo": 1, "timeout_s": 100}
+  ]
+}

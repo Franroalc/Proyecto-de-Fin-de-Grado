@@ -1,0 +1,5 @@
+escenario,tipo,semilla,poblacion,torneo,generaciones,timeout_s,timeout_aplicado_s,estado,motivo_parada,perfil_reloj,fitness_max_origen,duras_por_codigo,blandas_desglose,pared_s,ag_s,cpu_s,pico_mib,inicializacion_s,generacion_media_s,fitness_llamadas,fitness_reparacion_llamadas,fitness_max_ms,fitness_media_ms,duras,blandas_coste,cobertura_pct,preferencias_incumplidas,preferencias_cumplidas_pct,preferencias_unidades_pct,blandas_componentes_activos,generaciones_ejecutadas,generacion_ultima_mejora,generaciones_sin_mejora,generacion_paciencia
+S,perfil_ag,42,3,2,4,20,19.99181719997432,completo,,pared,,,,5.644189100014046,5.181138200103305,5.15625,23.09765625,,,,,,,,,,,,,,,,,
+S,perfil_ag,42,5,3,9,35,34.991284399991855,timeout,,,,,,35.01734799996484,,,,,,,,,,,,,,,,,,,,
+M,perfil_ag,42,2,1,0,45,44.99125690001529,completo,,pared,,,,28.017874100012705,27.555033700075,27.5,24.17578125,,,,,,,,,,,,,,,,,
+L,perfil_reparacion,42,2,1,0,100,76.05494859989267,completo,,pared,,,,74.96973839995917,74.48705920006614,74.265625,24.484375,,,,,,,,,,,,,,,,,

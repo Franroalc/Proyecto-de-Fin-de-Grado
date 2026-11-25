@@ -1,0 +1,5 @@
+{
+  "perfiles": [
+    {"escenario": "S", "tipo": "perfil_ag", "semilla": 42, "poblacion": 3, "generaciones": 4, "torneo": 2, "reloj": "cpu", "timeout_s": 25}
+  ]
+}
