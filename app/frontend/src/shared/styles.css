@@ -26,11 +26,20 @@
 .campo-con-ayuda > input { min-height: 42px; }
 .ayuda-campo { max-width: min(28rem, 85vw); padding: 1rem; border: 1px solid #74897c; border-radius: 8px; color: #233a35; box-shadow: 0 4px 18px #233a3526; }
 @supports (position-area: block-end) {
+  @position-try --ayuda-derecha {
+    position-area: inline-end span-block-end;
+  }
+  @position-try --ayuda-izquierda {
+    position-area: inline-start span-block-end;
+  }
   .ayuda-campo {
     inset: auto;
     margin: .375rem .5rem;
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline, block-end, block-start;
+    position-try-fallbacks: --ayuda-derecha, --ayuda-izquierda, flip-block, flip-inline, flip-block flip-inline;
+    position-try-order: most-width;
+    max-height: calc(100vh - 1rem);
+    overflow-y: auto;
     overflow-wrap: anywhere;
   }
 }
