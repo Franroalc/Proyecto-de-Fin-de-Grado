@@ -1,0 +1,586 @@
+{
+  "version_formato": 1,
+  "fase": "piloto-escala",
+  "inicio": "2026-11-25T21:07:24+01:00",
+  "presupuesto_s": 135,
+  "entorno": {
+    "sistema": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "procesador": "AMD Ryzen 7 5700X 8-Core Processor",
+    "nucleos_fisicos": 8,
+    "hilos_logicos": 16,
+    "ram_total_mib": 32690.2890625,
+    "ram_libre_mib": 17396.3671875,
+    "compromiso_libre_mib": 14558.0234375,
+    "ram_minima_libre_mib": 4096,
+    "limite_proceso_mib": 512,
+    "max_procesos_de_calculo": 1,
+    "timeout_maximo_s": 115
+  },
+  "huellas_sha256": {
+    "studies/performance/__init__.py": "23baf68560087199cbc6e835a186e353cd6562b91c99605d6908106ac74da762",
+    "studies/performance/comparar_reparacion.py": "3e50edfdd5eb893a5c2070792feab14654ae7e7fd071a84c7aea2cdec6c98875",
+    "studies/performance/escenarios.py": "2a8b4a10510f0ed7364dc21fdd067ab77e93efbfac83aadebb2bbf2fec0fc5f2",
+    "studies/performance/medir.py": "9042325102d0bedd947de36ada1447de337406d25cda3f4658c3219d88d9aab8",
+    "studies/performance/recursos.py": "c37af9aa882382330db0b9acf3ccba8b9b924ce2e30c05eabe3c6adf61f7f3dd",
+    "app/backend/algorithm/genetic_algorithm.py": "3f9a1ab83289b32bf1eb93a571505afbaabda9b8353d7d48188ffa8bac1ff0e8",
+    "app/backend/algorithm/operators.py": "729291db4105de68e07aa56124b894b280a802562c84ab28db928c01aa168fd8",
+    "app/backend/algorithm/incremental.py": "f9a098487dc985462fd5e1e91cb5cf36cb21b74fdbf513814cffb44d6c70faf7",
+    "app/backend/domain/models.py": "686b7ac6ea75a9cb3f0ff13ab37f7ea16bc1d98be18f4e4a55218ccf4842523f",
+    "app/backend/domain/fitness.py": "cfdb732f287ed8c9e58b171c8ccd231634f4e01ac1e165c3be3e8d43e00a2047"
+  },
+  "escenarios": {
+    "S": {
+      "personas": 18,
+      "dias": 14,
+      "inicio": "2027-02-01",
+      "fin": "2027-02-14",
+      "plazas": 112,
+      "plazas_por_turno": {
+        "M": 42,
+        "T": 42,
+        "N": 28
+      },
+      "plazas_especializadas": 42,
+      "horas_pedidas": 868,
+      "dias_festivos": 3,
+      "ausencias": 4,
+      "persona_dias_ausencia": 4,
+      "preferencias": 36,
+      "historial": 1,
+      "fitness_testigo": [
+        0,
+        136.91975308641975
+      ]
+    },
+    "M": {
+      "personas": 42,
+      "dias": 28,
+      "inicio": "2027-02-01",
+      "fin": "2027-02-28",
+      "plazas": 528,
+      "plazas_por_turno": {
+        "M": 196,
+        "T": 180,
+        "N": 152
+      },
+      "plazas_especializadas": 84,
+      "horas_pedidas": 4152,
+      "dias_festivos": 5,
+      "ausencias": 14,
+      "persona_dias_ausencia": 14,
+      "preferencias": 168,
+      "historial": 2,
+      "fitness_testigo": [
+        0,
+        559.9160997732426
+      ]
+    },
+    "L": {
+      "personas": 80,
+      "dias": 35,
+      "inicio": "2027-02-01",
+      "fin": "2027-03-07",
+      "plazas": 1220,
+      "plazas_por_turno": {
+        "M": 455,
+        "T": 435,
+        "N": 330
+      },
+      "plazas_especializadas": 210,
+      "horas_pedidas": 9530,
+      "dias_festivos": 6,
+      "ausencias": 48,
+      "persona_dias_ausencia": 64,
+      "preferencias": 400,
+      "historial": 2,
+      "fitness_testigo": [
+        0,
+        1298.8103125
+      ]
+    }
+  },
+  "casos_planificados": [
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 41,
+      "poblacion": 2,
+      "generaciones": 1,
+      "timeout_s": 40
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 41,
+      "poblacion": 2,
+      "generaciones": 0,
+      "timeout_s": 90
+    }
+  ],
+  "ejecuciones": [
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 41,
+      "poblacion": 2,
+      "generaciones": 1,
+      "timeout_s": 40,
+      "pared_s": 0.5515860999003053,
+      "estado": "completo",
+      "timeout_aplicado_s": 39.990802499931306,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            546.6221655328799
+          ],
+          "acumulado_s": 0.0894053999800235,
+          "intervalo_s": 0.0894053999800235
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            546.6221655328799
+          ],
+          "acumulado_s": 0.12045579985715449,
+          "intervalo_s": 0.031050399877130985
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 1,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 41,
+        "reparacion": "adaptativa"
+      },
+      "ag_s": 0.12050630012527108,
+      "cpu_s": 0.125,
+      "inicializacion_s": 0.0894053999800235,
+      "generacion_media_s": 0.031050399877130985,
+      "generaciones_ejecutadas": 1,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 3,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 3.0971333333333333,
+      "fitness_max_ms": 3.1877,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 3,
+          "total_ns": 9291400,
+          "max_ns": 3187700,
+          "plazas_cubiertas_en_max": 528
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        546.6221655328799
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 546.6221655328799,
+      "blandas_desglose": {
+        "preferencias": 540.0,
+        "equidad_horas": 2.48951247165533,
+        "equidad_noches": 2.25,
+        "equidad_festivos": 1.8826530612244898
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 130,
+      "preferencias_total": 168,
+      "preferencias_cumplidas_pct": 22.619047619047617,
+      "preferencias_unidades_pct": 22.746781115879834,
+      "pico_mib": 21.70703125
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 41,
+      "poblacion": 2,
+      "generaciones": 0,
+      "timeout_s": 90,
+      "pared_s": 0.7177565998863429,
+      "estado": "completo",
+      "timeout_aplicado_s": 89.9909415000584,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            1222.429140625
+          ],
+          "acumulado_s": 0.25566400005482137,
+          "intervalo_s": 0.25566400005482137
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 0,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 41,
+        "reparacion": "adaptativa"
+      },
+      "ag_s": 0.2557236000429839,
+      "cpu_s": 0.25,
+      "inicializacion_s": 0.25566400005482137,
+      "generacion_media_s": null,
+      "generaciones_ejecutadas": 0,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 2,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 7.5303,
+      "fitness_max_ms": 7.5973,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 2,
+          "total_ns": 15060600,
+          "max_ns": 7597300,
+          "plazas_cubiertas_en_max": 1220
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        1222.429140625
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 1222.429140625,
+      "blandas_desglose": {
+        "preferencias": 1215.0,
+        "equidad_horas": 2.4394531250000004,
+        "equidad_noches": 2.9265625,
+        "equidad_festivos": 2.0631250000000003
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 305,
+      "preferencias_total": 400,
+      "preferencias_cumplidas_pct": 23.750000000000004,
+      "preferencias_unidades_pct": 23.584905660377352,
+      "pico_mib": 23.7265625
+    }
+  ],
+  "resumen": {
+    "M": {
+      "estados": {
+        "completo": 1
+      },
+      "factibles": 1,
+      "motivo_parada": {
+        "tope_generaciones": 1
+      },
+      "mejor_fitness": [
+        0,
+        546.6221655328799
+      ],
+      "pared_s": {
+        "n": 1,
+        "media": 0.5515860999003053,
+        "de_muestral": null,
+        "min": 0.5515860999003053,
+        "max": 0.5515860999003053
+      },
+      "ag_s": {
+        "n": 1,
+        "media": 0.12050630012527108,
+        "de_muestral": null,
+        "min": 0.12050630012527108,
+        "max": 0.12050630012527108
+      },
+      "cpu_s": {
+        "n": 1,
+        "media": 0.125,
+        "de_muestral": null,
+        "min": 0.125,
+        "max": 0.125
+      },
+      "pico_mib": {
+        "n": 1,
+        "media": 21.70703125,
+        "de_muestral": null,
+        "min": 21.70703125,
+        "max": 21.70703125
+      },
+      "inicializacion_s": {
+        "n": 1,
+        "media": 0.0894053999800235,
+        "de_muestral": null,
+        "min": 0.0894053999800235,
+        "max": 0.0894053999800235
+      },
+      "generacion_media_s": {
+        "n": 1,
+        "media": 0.031050399877130985,
+        "de_muestral": null,
+        "min": 0.031050399877130985,
+        "max": 0.031050399877130985
+      },
+      "fitness_llamadas": {
+        "n": 1,
+        "media": 3,
+        "de_muestral": null,
+        "min": 3,
+        "max": 3
+      },
+      "fitness_reparacion_llamadas": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "fitness_max_ms": {
+        "n": 1,
+        "media": 3.1877,
+        "de_muestral": null,
+        "min": 3.1877,
+        "max": 3.1877
+      },
+      "fitness_media_ms": {
+        "n": 1,
+        "media": 3.0971333333333333,
+        "de_muestral": null,
+        "min": 3.0971333333333333,
+        "max": 3.0971333333333333
+      },
+      "duras": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "blandas_coste": {
+        "n": 1,
+        "media": 546.6221655328799,
+        "de_muestral": null,
+        "min": 546.6221655328799,
+        "max": 546.6221655328799
+      },
+      "cobertura_pct": {
+        "n": 1,
+        "media": 100.0,
+        "de_muestral": null,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "preferencias_incumplidas": {
+        "n": 1,
+        "media": 130,
+        "de_muestral": null,
+        "min": 130,
+        "max": 130
+      },
+      "preferencias_cumplidas_pct": {
+        "n": 1,
+        "media": 22.619047619047617,
+        "de_muestral": null,
+        "min": 22.619047619047617,
+        "max": 22.619047619047617
+      },
+      "preferencias_unidades_pct": {
+        "n": 1,
+        "media": 22.746781115879834,
+        "de_muestral": null,
+        "min": 22.746781115879834,
+        "max": 22.746781115879834
+      },
+      "blandas_componentes_activos": {
+        "n": 1,
+        "media": 4,
+        "de_muestral": null,
+        "min": 4,
+        "max": 4
+      },
+      "generaciones_ejecutadas": {
+        "n": 1,
+        "media": 1,
+        "de_muestral": null,
+        "min": 1,
+        "max": 1
+      },
+      "generacion_ultima_mejora": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "generaciones_sin_mejora": {
+        "n": 1,
+        "media": 1,
+        "de_muestral": null,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "L": {
+      "estados": {
+        "completo": 1
+      },
+      "factibles": 1,
+      "motivo_parada": {
+        "tope_generaciones": 1
+      },
+      "mejor_fitness": [
+        0,
+        1222.429140625
+      ],
+      "pared_s": {
+        "n": 1,
+        "media": 0.7177565998863429,
+        "de_muestral": null,
+        "min": 0.7177565998863429,
+        "max": 0.7177565998863429
+      },
+      "ag_s": {
+        "n": 1,
+        "media": 0.2557236000429839,
+        "de_muestral": null,
+        "min": 0.2557236000429839,
+        "max": 0.2557236000429839
+      },
+      "cpu_s": {
+        "n": 1,
+        "media": 0.25,
+        "de_muestral": null,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "pico_mib": {
+        "n": 1,
+        "media": 23.7265625,
+        "de_muestral": null,
+        "min": 23.7265625,
+        "max": 23.7265625
+      },
+      "inicializacion_s": {
+        "n": 1,
+        "media": 0.25566400005482137,
+        "de_muestral": null,
+        "min": 0.25566400005482137,
+        "max": 0.25566400005482137
+      },
+      "fitness_llamadas": {
+        "n": 1,
+        "media": 2,
+        "de_muestral": null,
+        "min": 2,
+        "max": 2
+      },
+      "fitness_reparacion_llamadas": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "fitness_max_ms": {
+        "n": 1,
+        "media": 7.5973,
+        "de_muestral": null,
+        "min": 7.5973,
+        "max": 7.5973
+      },
+      "fitness_media_ms": {
+        "n": 1,
+        "media": 7.5303,
+        "de_muestral": null,
+        "min": 7.5303,
+        "max": 7.5303
+      },
+      "duras": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "blandas_coste": {
+        "n": 1,
+        "media": 1222.429140625,
+        "de_muestral": null,
+        "min": 1222.429140625,
+        "max": 1222.429140625
+      },
+      "cobertura_pct": {
+        "n": 1,
+        "media": 100.0,
+        "de_muestral": null,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "preferencias_incumplidas": {
+        "n": 1,
+        "media": 305,
+        "de_muestral": null,
+        "min": 305,
+        "max": 305
+      },
+      "preferencias_cumplidas_pct": {
+        "n": 1,
+        "media": 23.750000000000004,
+        "de_muestral": null,
+        "min": 23.750000000000004,
+        "max": 23.750000000000004
+      },
+      "preferencias_unidades_pct": {
+        "n": 1,
+        "media": 23.584905660377352,
+        "de_muestral": null,
+        "min": 23.584905660377352,
+        "max": 23.584905660377352
+      },
+      "blandas_componentes_activos": {
+        "n": 1,
+        "media": 4,
+        "de_muestral": null,
+        "min": 4,
+        "max": 4
+      },
+      "generaciones_ejecutadas": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "generacion_ultima_mejora": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      },
+      "generaciones_sin_mejora": {
+        "n": 1,
+        "media": 0,
+        "de_muestral": null,
+        "min": 0,
+        "max": 0
+      }
+    }
+  },
+  "fase_pared_s": 1.5038151999469846
+}

@@ -235,3 +235,44 @@ La estrategia adaptativa completó los 15 casos con cobertura completa y cero ll
 Se ejecutó además MRV desde el inicio con semilla 42 y los mismos presupuestos genéticos. En L, MRV tardó 11,00 s de AG con coste blando 1.261,13 y la adaptativa obtuvo 1.207,47 en menos de medio segundo. Esta medición motivó reservar el cálculo de todos los dominios para los casos con vacantes en la configuración predeterminada. [Batería adaptativa](datos/fase3-bateria/resultados.json) · [Prueba de MRV](datos/fase3-mrv/resultados.json)
 
 Pasaron 43 pruebas de Python y cuatro recorridos de navegador. Las pruebas contrastan la elección MRV y su dominio con enumeración exhaustiva del oráculo en un caso semanal, comprueban la recuperación de una plaza especializada mediante intercambio, la reversión tras un relevo imposible y la reproducibilidad. [Pruebas de fase 3](../../tests/test_mrv.py)
+
+## 13. Validación final y comparativa de impacto (fase 4)
+
+El 25 de noviembre de 2026 se repitieron los pilotos y la batería con el motor del commit `61d3236`, CPython 3.14.7 y el Ryzen 7 5700X de la línea base. Las 15 ejecuciones finales cubrieron todas las plazas con cero incumplimientos duros. El tiempo de pared de la batería, incluido el arranque de los procesos, pasó de **685,21 a 10,73 s** (63,9 veces más rápida). Los tiempos siguientes son de cálculo dentro del motor, salvo donde se indica tiempo de pared.
+
+### Qué aportó cada fase
+
+El piloto L permite aislar las intervenciones con la misma semilla 41, dos individuos y parada en G0. El recuento de llamadas corresponde a las dos reparaciones juntas.
+
+| Motor en el piloto L | G0 (s) | Llamadas completas desde reparación | Cambio que se mide |
+| --- | ---: | ---: | --- |
+| Fase 0 | 73,108 | 6.687 | Construcción de referencia |
+| Fase 1 | 22,297 | 3.902 | Datos de turno precalculados, descarte de solapamientos y reutilización de evaluaciones |
+| Fase 2 | 0,251 | 0 | Comprobación incremental y reversión por persona |
+| Fase 3, repetida en fase 4 | 0,256 | 0 | Estrategia adaptativa con intercambios y MRV si persisten vacantes |
+
+En las cuatro filas, el piloto L terminó con la misma clave (0 incumplimientos duros y coste blando 1.222,429141 redondeado). La mayor reducción de tiempo procede de sustituir las consultas completas dentro de la reparación. La aportación adicional de la fase 3 fue de cobertura en instancias ajustadas. En la prueba de una construcción por semilla de la sección 12, UCI con refuerzo pasó de 0/5 a 5/5 cuadrantes completos. UCI con baja alcanzó en 5/5 semillas el mínimo demostrable de una vacante. [Piloto final S](datos/fase4-s/resultados.json) · [Pilotos finales M y L](datos/fase4-escala/resultados.json)
+
+### Batería completa antes y después
+
+Medias sobre las semillas 42–46, emparejadas por escenario, con igual población y límite de generaciones. La memoria es el pico de memoria comprometida de cada proceso, promediado entre semillas. La columna de llamadas cuenta todas las consultas al oráculo originadas en reparación durante una ejecución. El coste blando se minimiza entre cuadrantes con igual número de incumplimientos duros.
+
+| Escenario (población, generaciones tras G0) | G0 (s) | Generación posterior (s) | AG total (s) | Llamadas desde reparación | Pico (MiB) | Coste blando final |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S (5, 9) | 1,247 → 0,036 | 0,831 → 0,022 | 8,723 → 0,229 | 9.929,4 → 0 | 20,93 → 21,29 | 101,30 → 99,41 |
+| M (2, 3) | 12,862 → 0,090 | 4,802 → 0,032 | 27,268 → 0,185 | 6.393 → 0 | 21,06 → 22,47 | 527,68 → 527,68 |
+| L (2, 1) | 72,840 → 0,254 | 26,819 → 0,095 | 99,659 → 0,349 | 9.516 → 0 | 21,44 → 23,91 | 1.235,23 → 1.235,23 |
+
+En L, G0 fue unas **287 veces más rápida**, con 2,47 MiB adicionales de pico medio. En la batería final se siguió invocando el evaluador oficial para puntuar la población (41, 5 y 3 llamadas de media por ejecución en S, M y L). En M y L cada semilla reprodujo el coste final original. En S mejoraron las semillas 42, 43 y 46 y empeoraron 44 y 45. La mejora media de 1,89 puntos en S corresponde a estas cinco semillas sobre una instancia. [Batería original](datos/bateria/resultados.json) · [Batería final en JSON](datos/fase4-bateria/resultados.json) · [CSV final](datos/fase4-bateria/resultados.csv)
+
+### Equivalencia, reproducción y siguiente experimento
+
+Se verificaron los escenarios frente a la batería original y las 15 trazas originales frente a la fase 2. Para la repetición final coincidieron con la fase 3 el plan, las huellas del código medido, las configuraciones por semilla, las claves de todas las generaciones, los desgloses finales y los recuentos de llamadas. Se contrastaron los 15 tiempos del AG del CSV con sus filas JSON. Volvieron a pasar las 43 pruebas de Python y los cuatro recorridos de Chromium. La suite incluye la comparación de 4.440 estados incrementales con el oráculo y la enumeración independiente de candidatos de MRV.
+
+Para reproducir la batería desde la raíz, usar un directorio de salida nuevo.
+
+```powershell
+python -m studies.performance.medir --fase bateria --plan studies/performance/plan.json --salida output/validacion-final --presupuesto 720
+```
+
+**Siguiente experimento recomendado.** Recalibrar la búsqueda con un mismo presupuesto de pared por método, instancia y semilla. Comparar poblaciones 2, 4 y 8 con torneos menores que la población y probar el efecto de la mutación por separado. Usar construcción repetida con la misma reparación como referencia. Registrar primero cobertura y tiempo hasta el primer cuadrante factible, y después coste blando y preferencias entre los factibles al vencer el plazo. Reservar otras instancias y semillas para validar la configuración elegida. El punto de partida mensual y de estrés son las poblaciones de dos individuos efectivamente medidas aquí.
