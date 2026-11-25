@@ -16,7 +16,7 @@ import sys
 from time import perf_counter, perf_counter_ns, process_time, thread_time_ns
 from unittest.mock import patch
 
-from app.backend.algorithm import genetic_algorithm as ag, operators
+from app.backend.algorithm import genetic_algorithm as ag, incremental, operators
 from app.backend.domain import fitness, models
 from .escenarios import ESCENARIOS, crear_escenario, verificar_escenario
 from .recursos import MAX_FASE, MAX_SEGUNDOS, LimiteProceso, asegurar_memoria, entorno
@@ -37,11 +37,12 @@ METRICAS = (
 class MedidorFitness:
     def __init__(self):
         self.datos = defaultdict(Counter)
+        self.oraculo = fitness.calcular_fitness
 
     def medir(self, origen):
         def evaluar(individuo, problema):
             inicio = perf_counter_ns()
-            resultado = fitness.calcular_fitness(individuo, problema)
+            resultado = self.oraculo(individuo, problema)
             tiempo = perf_counter_ns() - inicio
             datos = self.datos[origen]
             datos["llamadas"] += 1
@@ -111,7 +112,7 @@ def medir_ag(problema, caso):
         emitir("progreso", registro)
 
     with (patch.object(ag, "calcular_fitness", medidor.medir("poblacion")),
-          patch.object(operators, "calcular_fitness", medidor.medir("reparacion"))):
+          patch.object(fitness, "calcular_fitness", medidor.medir("reparacion"))):
         inicio = perf_counter()
         cpu_inicio = process_time()
         resultado = ag.algoritmo_genetico(problema, config, informar=informar)
@@ -302,7 +303,7 @@ def guardar(registro, salida):
 
 def huellas():
     archivos = sorted((RAIZ / "studies" / "performance").glob("*.py"))
-    archivos += [Path(modulo.__file__).resolve() for modulo in (ag, operators, models, fitness)]
+    archivos += [Path(modulo.__file__).resolve() for modulo in (ag, operators, incremental, models, fitness)]
     return {ruta.relative_to(RAIZ).as_posix(): hashlib.sha256(ruta.read_bytes()).hexdigest()
             for ruta in archivos}
 

@@ -1,0 +1,2428 @@
+{
+  "version_formato": 1,
+  "fase": "bateria",
+  "inicio": "2026-11-25T20:56:52+01:00",
+  "presupuesto_s": 720,
+  "entorno": {
+    "sistema": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "procesador": "AMD Ryzen 7 5700X 8-Core Processor",
+    "nucleos_fisicos": 8,
+    "hilos_logicos": 16,
+    "ram_total_mib": 32690.2890625,
+    "ram_libre_mib": 16515.21875,
+    "compromiso_libre_mib": 16098.04296875,
+    "ram_minima_libre_mib": 4096,
+    "limite_proceso_mib": 512,
+    "max_procesos_de_calculo": 1,
+    "timeout_maximo_s": 115
+  },
+  "huellas_sha256": {
+    "studies/performance/__init__.py": "23baf68560087199cbc6e835a186e353cd6562b91c99605d6908106ac74da762",
+    "studies/performance/escenarios.py": "2a8b4a10510f0ed7364dc21fdd067ab77e93efbfac83aadebb2bbf2fec0fc5f2",
+    "studies/performance/medir.py": "e5d01e19a741762fcf9fae095e3e45e16b0cb787ab1b28654b5b373850a131dd",
+    "studies/performance/recursos.py": "c37af9aa882382330db0b9acf3ccba8b9b924ce2e30c05eabe3c6adf61f7f3dd",
+    "app/backend/algorithm/genetic_algorithm.py": "aa1d9554c54d3280db8699af30f389b350bd82b3bed4a5d618aaf4e86c8083da",
+    "app/backend/algorithm/operators.py": "c0b6640880e2a7a249636aa30d51b0dc8797a66be278a17e50d3138d44639f46",
+    "app/backend/algorithm/incremental.py": "58ae11c01007b135c68f9bbb1b2bbaa242f686ebed954ad62f7acb4286866c12",
+    "app/backend/domain/models.py": "686b7ac6ea75a9cb3f0ff13ab37f7ea16bc1d98be18f4e4a55218ccf4842523f",
+    "app/backend/domain/fitness.py": "cfdb732f287ed8c9e58b171c8ccd231634f4e01ac1e165c3be3e8d43e00a2047"
+  },
+  "escenarios": {
+    "S": {
+      "personas": 18,
+      "dias": 14,
+      "inicio": "2027-02-01",
+      "fin": "2027-02-14",
+      "plazas": 112,
+      "plazas_por_turno": {
+        "M": 42,
+        "T": 42,
+        "N": 28
+      },
+      "plazas_especializadas": 42,
+      "horas_pedidas": 868,
+      "dias_festivos": 3,
+      "ausencias": 4,
+      "persona_dias_ausencia": 4,
+      "preferencias": 36,
+      "historial": 1,
+      "fitness_testigo": [
+        0,
+        136.91975308641975
+      ]
+    },
+    "M": {
+      "personas": 42,
+      "dias": 28,
+      "inicio": "2027-02-01",
+      "fin": "2027-02-28",
+      "plazas": 528,
+      "plazas_por_turno": {
+        "M": 196,
+        "T": 180,
+        "N": 152
+      },
+      "plazas_especializadas": 84,
+      "horas_pedidas": 4152,
+      "dias_festivos": 5,
+      "ausencias": 14,
+      "persona_dias_ausencia": 14,
+      "preferencias": 168,
+      "historial": 2,
+      "fitness_testigo": [
+        0,
+        559.9160997732426
+      ]
+    },
+    "L": {
+      "personas": 80,
+      "dias": 35,
+      "inicio": "2027-02-01",
+      "fin": "2027-03-07",
+      "plazas": 1220,
+      "plazas_por_turno": {
+        "M": 455,
+        "T": 435,
+        "N": 330
+      },
+      "plazas_especializadas": 210,
+      "horas_pedidas": 9530,
+      "dias_festivos": 6,
+      "ausencias": 48,
+      "persona_dias_ausencia": 64,
+      "preferencias": 400,
+      "historial": 2,
+      "fitness_testigo": [
+        0,
+        1298.8103125
+      ]
+    }
+  },
+  "casos_planificados": [
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 42,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 42,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 42,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 43,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 43,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 43,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 44,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 44,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 44,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 45,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 45,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 45,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 46,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 46,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 46,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115
+    }
+  ],
+  "ejecuciones": [
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 42,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25,
+      "pared_s": 0.6642954000271857,
+      "estado": "completo",
+      "timeout_aplicado_s": 24.99134310008958,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            122.77777777777777
+          ],
+          "acumulado_s": 0.032152999890968204,
+          "intervalo_s": 0.032152999890968204
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            122.77777777777777
+          ],
+          "acumulado_s": 0.05281980009749532,
+          "intervalo_s": 0.020666800206527114
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            117.82098765432099
+          ],
+          "acumulado_s": 0.07293440005742013,
+          "intervalo_s": 0.020114599959924817
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            117.82098765432099
+          ],
+          "acumulado_s": 0.09362900000996888,
+          "intervalo_s": 0.020694599952548742
+        },
+        {
+          "generacion": 4,
+          "fitness": [
+            0,
+            110.71913580246914
+          ],
+          "acumulado_s": 0.1139485000167042,
+          "intervalo_s": 0.020319500006735325
+        },
+        {
+          "generacion": 5,
+          "fitness": [
+            0,
+            110.71913580246914
+          ],
+          "acumulado_s": 0.13366049993783236,
+          "intervalo_s": 0.019711999921128154
+        },
+        {
+          "generacion": 6,
+          "fitness": [
+            0,
+            110.71913580246914
+          ],
+          "acumulado_s": 0.15399949997663498,
+          "intervalo_s": 0.020339000038802624
+        },
+        {
+          "generacion": 7,
+          "fitness": [
+            0,
+            104.16358024691358
+          ],
+          "acumulado_s": 0.17879580007866025,
+          "intervalo_s": 0.02479630010202527
+        },
+        {
+          "generacion": 8,
+          "fitness": [
+            0,
+            102.45370370370371
+          ],
+          "acumulado_s": 0.20234710001386702,
+          "intervalo_s": 0.02355129993520677
+        },
+        {
+          "generacion": 9,
+          "fitness": [
+            0,
+            96.96913580246914
+          ],
+          "acumulado_s": 0.2226195998955518,
+          "intervalo_s": 0.02027249988168478
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 5,
+        "generaciones": 9,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 42
+      },
+      "ag_s": 0.22265159990638494,
+      "cpu_s": 0.21875,
+      "inicializacion_s": 0.032152999890968204,
+      "generacion_media_s": 0.021162955556064844,
+      "generaciones_ejecutadas": 9,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 9,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 41,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 0.7371390243902439,
+      "fitness_max_ms": 1.1296,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 41,
+          "total_ns": 30222700,
+          "max_ns": 1129600,
+          "plazas_cubiertas_en_max": 112
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        96.96913580246914
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 96.96913580246914,
+      "blandas_desglose": {
+        "preferencias": 90.0,
+        "equidad_horas": 3.697530864197531,
+        "equidad_noches": 1.962962962962963,
+        "equidad_festivos": 1.308641975308642
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 21,
+      "preferencias_total": 36,
+      "preferencias_cumplidas_pct": 41.666666666666664,
+      "preferencias_unidades_pct": 41.17647058823529,
+      "pico_mib": 21.92578125
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 42,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45,
+      "pared_s": 0.6454786001704633,
+      "estado": "completo",
+      "timeout_aplicado_s": 44.99147709994577,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            526.203231292517
+          ],
+          "acumulado_s": 0.09707179991528392,
+          "intervalo_s": 0.09707179991528392
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            510.1624149659864
+          ],
+          "acumulado_s": 0.12868409999646246,
+          "intervalo_s": 0.031612300081178546
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            510.1624149659864
+          ],
+          "acumulado_s": 0.16532919998280704,
+          "intervalo_s": 0.036645099986344576
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            508.3307823129252
+          ],
+          "acumulado_s": 0.19978810008615255,
+          "intervalo_s": 0.03445890010334551
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 3,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 42
+      },
+      "ag_s": 0.19983369996771216,
+      "cpu_s": 0.1875,
+      "inicializacion_s": 0.09707179991528392,
+      "generacion_media_s": 0.03423876672362288,
+      "generaciones_ejecutadas": 3,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 3,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 5,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 3.11302,
+      "fitness_max_ms": 3.1719,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 5,
+          "total_ns": 15565100,
+          "max_ns": 3171900,
+          "plazas_cubiertas_en_max": 528
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        508.3307823129252
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 508.3307823129252,
+      "blandas_desglose": {
+        "preferencias": 498.0,
+        "equidad_horas": 6.1187641723356005,
+        "equidad_noches": 2.0816326530612246,
+        "equidad_festivos": 2.130385487528345
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 118,
+      "preferencias_total": 168,
+      "preferencias_cumplidas_pct": 29.761904761904766,
+      "preferencias_unidades_pct": 28.755364806866957,
+      "pico_mib": 23.0703125
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 42,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115,
+      "pared_s": 0.8425610000267625,
+      "estado": "completo",
+      "timeout_aplicado_s": 114.98733030003496,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            1227.9984375
+          ],
+          "acumulado_s": 0.2773661999963224,
+          "intervalo_s": 0.2773661999963224
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            1207.471875
+          ],
+          "acumulado_s": 0.37504890002310276,
+          "intervalo_s": 0.09768270002678037
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 1,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 42
+      },
+      "ag_s": 0.37509139999747276,
+      "cpu_s": 0.375,
+      "inicializacion_s": 0.2773661999963224,
+      "generacion_media_s": 0.09768270002678037,
+      "generaciones_ejecutadas": 1,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 1,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 3,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 7.595033333333333,
+      "fitness_max_ms": 7.8889,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 3,
+          "total_ns": 22785100,
+          "max_ns": 7888900,
+          "plazas_cubiertas_en_max": 1220
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        1207.471875
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 1207.471875,
+      "blandas_desglose": {
+        "preferencias": 1197.0,
+        "equidad_horas": 5.4375,
+        "equidad_noches": 3.06,
+        "equidad_festivos": 1.9743749999999998
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 304,
+      "preferencias_total": 400,
+      "preferencias_cumplidas_pct": 24.0,
+      "preferencias_unidades_pct": 24.716981132075468,
+      "pico_mib": 24.1328125
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 43,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25,
+      "pared_s": 0.6829749997705221,
+      "estado": "completo",
+      "timeout_aplicado_s": 24.99163750000298,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            119.8425925925926
+          ],
+          "acumulado_s": 0.03295639995485544,
+          "intervalo_s": 0.03295639995485544
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            119.8425925925926
+          ],
+          "acumulado_s": 0.05271840002387762,
+          "intervalo_s": 0.01976200006902218
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            119.34104938271605
+          ],
+          "acumulado_s": 0.07258190005086362,
+          "intervalo_s": 0.019863500026986003
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            114.97376543209876
+          ],
+          "acumulado_s": 0.09247089992277324,
+          "intervalo_s": 0.01988899987190962
+        },
+        {
+          "generacion": 4,
+          "fitness": [
+            0,
+            114.97376543209876
+          ],
+          "acumulado_s": 0.1131933000870049,
+          "intervalo_s": 0.020722400164231658
+        },
+        {
+          "generacion": 5,
+          "fitness": [
+            0,
+            114.97376543209876
+          ],
+          "acumulado_s": 0.133671399904415,
+          "intervalo_s": 0.02047809981741011
+        },
+        {
+          "generacion": 6,
+          "fitness": [
+            0,
+            114.56172839506173
+          ],
+          "acumulado_s": 0.1544123999774456,
+          "intervalo_s": 0.02074100007303059
+        },
+        {
+          "generacion": 7,
+          "fitness": [
+            0,
+            112.42129629629629
+          ],
+          "acumulado_s": 0.1740902999881655,
+          "intervalo_s": 0.019677900010719895
+        },
+        {
+          "generacion": 8,
+          "fitness": [
+            0,
+            111.87654320987654
+          ],
+          "acumulado_s": 0.19458350003696978,
+          "intervalo_s": 0.020493200048804283
+        },
+        {
+          "generacion": 9,
+          "fitness": [
+            0,
+            105.1141975308642
+          ],
+          "acumulado_s": 0.2140689000952989,
+          "intervalo_s": 0.019485400058329105
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 5,
+        "generaciones": 9,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 43
+      },
+      "ag_s": 0.21410720003768802,
+      "cpu_s": 0.203125,
+      "inicializacion_s": 0.03295639995485544,
+      "generacion_media_s": 0.02012361112671594,
+      "generaciones_ejecutadas": 9,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 9,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 41,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 0.698380487804878,
+      "fitness_max_ms": 0.8034,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 41,
+          "total_ns": 28633600,
+          "max_ns": 803400,
+          "plazas_cubiertas_en_max": 112
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        105.1141975308642
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 105.1141975308642,
+      "blandas_desglose": {
+        "preferencias": 96.0,
+        "equidad_horas": 5.854938271604938,
+        "equidad_noches": 2.0555555555555554,
+        "equidad_festivos": 1.2037037037037035
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 22,
+      "preferencias_total": 36,
+      "preferencias_cumplidas_pct": 38.888888888888886,
+      "preferencias_unidades_pct": 37.254901960784316,
+      "pico_mib": 21.57421875
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 43,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45,
+      "pared_s": 0.6537325999233872,
+      "estado": "completo",
+      "timeout_aplicado_s": 44.99107789993286,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            529.3316326530612
+          ],
+          "acumulado_s": 0.10719580017030239,
+          "intervalo_s": 0.10719580017030239
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            529.3316326530612
+          ],
+          "acumulado_s": 0.14181480021215975,
+          "intervalo_s": 0.03461900004185736
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            529.3316326530612
+          ],
+          "acumulado_s": 0.17482650000602007,
+          "intervalo_s": 0.033011699793860316
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            510.8390022675737
+          ],
+          "acumulado_s": 0.205985700013116,
+          "intervalo_s": 0.031159200007095933
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 3,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 43
+      },
+      "ag_s": 0.20603200001642108,
+      "cpu_s": 0.203125,
+      "inicializacion_s": 0.10719580017030239,
+      "generacion_media_s": 0.0329299666142712,
+      "generaciones_ejecutadas": 3,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 3,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 5,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 3.26978,
+      "fitness_max_ms": 3.4099,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 5,
+          "total_ns": 16348900,
+          "max_ns": 3409900,
+          "plazas_cubiertas_en_max": 528
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        510.8390022675737
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 510.8390022675737,
+      "blandas_desglose": {
+        "preferencias": 501.0,
+        "equidad_horas": 5.224489795918366,
+        "equidad_noches": 2.7142857142857144,
+        "equidad_festivos": 1.9002267573696145
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 122,
+      "preferencias_total": 168,
+      "preferencias_cumplidas_pct": 27.380952380952383,
+      "preferencias_unidades_pct": 28.326180257510725,
+      "pico_mib": 22.0078125
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 43,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115,
+      "pared_s": 0.8324148999527097,
+      "estado": "completo",
+      "timeout_aplicado_s": 114.99150200001895,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            1254.90953125
+          ],
+          "acumulado_s": 0.2694457999896258,
+          "intervalo_s": 0.2694457999896258
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            1254.90953125
+          ],
+          "acumulado_s": 0.3713893999811262,
+          "intervalo_s": 0.10194359999150038
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 1,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 43
+      },
+      "ag_s": 0.3714318999554962,
+      "cpu_s": 0.375,
+      "inicializacion_s": 0.2694457999896258,
+      "generacion_media_s": 0.10194359999150038,
+      "generaciones_ejecutadas": 1,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 3,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 7.818866666666667,
+      "fitness_max_ms": 7.9508,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 3,
+          "total_ns": 23456600,
+          "max_ns": 7950800,
+          "plazas_cubiertas_en_max": 1220
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        1254.90953125
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 1254.90953125,
+      "blandas_desglose": {
+        "preferencias": 1248.0,
+        "equidad_horas": 2.371562500000001,
+        "equidad_noches": 2.6453125,
+        "equidad_festivos": 1.89265625
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 316,
+      "preferencias_total": 400,
+      "preferencias_cumplidas_pct": 20.999999999999996,
+      "preferencias_unidades_pct": 21.509433962264147,
+      "pico_mib": 23.61328125
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 44,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25,
+      "pared_s": 0.6698612000327557,
+      "estado": "completo",
+      "timeout_aplicado_s": 24.99116210010834,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            121.41358024691358
+          ],
+          "acumulado_s": 0.039879299933090806,
+          "intervalo_s": 0.039879299933090806
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            121.41358024691358
+          ],
+          "acumulado_s": 0.060397200053557754,
+          "intervalo_s": 0.020517900120466948
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            116.50617283950618
+          ],
+          "acumulado_s": 0.08035499998368323,
+          "intervalo_s": 0.019957799930125475
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            110.54320987654322
+          ],
+          "acumulado_s": 0.1013086000457406,
+          "intervalo_s": 0.020953600062057376
+        },
+        {
+          "generacion": 4,
+          "fitness": [
+            0,
+            110.54320987654322
+          ],
+          "acumulado_s": 0.12192529998719692,
+          "intervalo_s": 0.020616699941456318
+        },
+        {
+          "generacion": 5,
+          "fitness": [
+            0,
+            110.54320987654322
+          ],
+          "acumulado_s": 0.14340710011310875,
+          "intervalo_s": 0.021481800125911832
+        },
+        {
+          "generacion": 6,
+          "fitness": [
+            0,
+            110.54320987654322
+          ],
+          "acumulado_s": 0.16423340002074838,
+          "intervalo_s": 0.020826299907639623
+        },
+        {
+          "generacion": 7,
+          "fitness": [
+            0,
+            109.70987654320987
+          ],
+          "acumulado_s": 0.18498419993557036,
+          "intervalo_s": 0.020750799914821982
+        },
+        {
+          "generacion": 8,
+          "fitness": [
+            0,
+            105.63888888888889
+          ],
+          "acumulado_s": 0.205603500129655,
+          "intervalo_s": 0.020619300194084644
+        },
+        {
+          "generacion": 9,
+          "fitness": [
+            0,
+            104.25925925925925
+          ],
+          "acumulado_s": 0.2252816001418978,
+          "intervalo_s": 0.019678100012242794
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 5,
+        "generaciones": 9,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 44
+      },
+      "ag_s": 0.22531140013597906,
+      "cpu_s": 0.21875,
+      "inicializacion_s": 0.039879299933090806,
+      "generacion_media_s": 0.020600255578756332,
+      "generaciones_ejecutadas": 9,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 9,
+      "generaciones_sin_mejora": 0,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 41,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 0.7139317073170731,
+      "fitness_max_ms": 0.9249,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 41,
+          "total_ns": 29271200,
+          "max_ns": 924900,
+          "plazas_cubiertas_en_max": 112
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        104.25925925925925
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 104.25925925925925,
+      "blandas_desglose": {
+        "preferencias": 96.0,
+        "equidad_horas": 5.027777777777778,
+        "equidad_noches": 2.148148148148148,
+        "equidad_festivos": 1.0833333333333333
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 23,
+      "preferencias_total": 36,
+      "preferencias_cumplidas_pct": 36.111111111111114,
+      "preferencias_unidades_pct": 37.254901960784316,
+      "pico_mib": 21.109375
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 44,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45,
+      "pared_s": 0.6288023998495191,
+      "estado": "completo",
+      "timeout_aplicado_s": 44.99160660011694,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            508.0093537414966
+          ],
+          "acumulado_s": 0.09200679999776185,
+          "intervalo_s": 0.09200679999776185
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            508.0093537414966
+          ],
+          "acumulado_s": 0.12518169987015426,
+          "intervalo_s": 0.033174899872392416
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            498.7482993197279
+          ],
+          "acumulado_s": 0.1568529000505805,
+          "intervalo_s": 0.03167120018042624
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            498.7482993197279
+          ],
+          "acumulado_s": 0.1883191999513656,
+          "intervalo_s": 0.03146629990078509
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 3,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 44
+      },
+      "ag_s": 0.18835450010374188,
+      "cpu_s": 0.1875,
+      "inicializacion_s": 0.09200679999776185,
+      "generacion_media_s": 0.03210413331786791,
+      "generaciones_ejecutadas": 3,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 2,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 5,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 3.19688,
+      "fitness_max_ms": 3.3556,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 5,
+          "total_ns": 15984400,
+          "max_ns": 3355600,
+          "plazas_cubiertas_en_max": 528
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        498.7482993197279
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 498.7482993197279,
+      "blandas_desglose": {
+        "preferencias": 489.0,
+        "equidad_horas": 5.130385487528345,
+        "equidad_noches": 2.927437641723356,
+        "equidad_festivos": 1.6904761904761905
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 117,
+      "preferencias_total": 168,
+      "preferencias_cumplidas_pct": 30.35714285714286,
+      "preferencias_unidades_pct": 30.04291845493562,
+      "pico_mib": 22.01171875
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 44,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115,
+      "pared_s": 0.8326491999905556,
+      "estado": "completo",
+      "timeout_aplicado_s": 114.99183849990368,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            1245.92828125
+          ],
+          "acumulado_s": 0.26927060005255044,
+          "intervalo_s": 0.26927060005255044
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            1245.92828125
+          ],
+          "acumulado_s": 0.36923960014246404,
+          "intervalo_s": 0.0999690000899136
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 1,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 44
+      },
+      "ag_s": 0.36928370012901723,
+      "cpu_s": 0.359375,
+      "inicializacion_s": 0.26927060005255044,
+      "generacion_media_s": 0.0999690000899136,
+      "generaciones_ejecutadas": 1,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 3,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 7.659866666666667,
+      "fitness_max_ms": 7.7484,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 3,
+          "total_ns": 22979600,
+          "max_ns": 7748400,
+          "plazas_cubiertas_en_max": 1220
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        1245.92828125
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 1245.92828125,
+      "blandas_desglose": {
+        "preferencias": 1239.0,
+        "equidad_horas": 2.2631250000000005,
+        "equidad_noches": 2.7878125000000002,
+        "equidad_festivos": 1.87734375
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 313,
+      "preferencias_total": 400,
+      "preferencias_cumplidas_pct": 21.750000000000004,
+      "preferencias_unidades_pct": 22.0754716981132,
+      "pico_mib": 23.5546875
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 45,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25,
+      "pared_s": 0.6568432999774814,
+      "estado": "completo",
+      "timeout_aplicado_s": 24.991760399891064,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            120.49074074074073
+          ],
+          "acumulado_s": 0.031839300179854035,
+          "intervalo_s": 0.031839300179854035
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            119.60185185185185
+          ],
+          "acumulado_s": 0.05262490012682974,
+          "intervalo_s": 0.020785599946975708
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            116.44444444444444
+          ],
+          "acumulado_s": 0.0741783999837935,
+          "intervalo_s": 0.021553499856963754
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            104.73148148148148
+          ],
+          "acumulado_s": 0.09464200004003942,
+          "intervalo_s": 0.020463600056245923
+        },
+        {
+          "generacion": 4,
+          "fitness": [
+            0,
+            104.73148148148148
+          ],
+          "acumulado_s": 0.11518060020171106,
+          "intervalo_s": 0.02053860016167164
+        },
+        {
+          "generacion": 5,
+          "fitness": [
+            0,
+            98.59722222222223
+          ],
+          "acumulado_s": 0.13582810014486313,
+          "intervalo_s": 0.02064749994315207
+        },
+        {
+          "generacion": 6,
+          "fitness": [
+            0,
+            98.59722222222223
+          ],
+          "acumulado_s": 0.15723960008472204,
+          "intervalo_s": 0.021411499939858913
+        },
+        {
+          "generacion": 7,
+          "fitness": [
+            0,
+            94.36728395061728
+          ],
+          "acumulado_s": 0.17757700011134148,
+          "intervalo_s": 0.020337400026619434
+        },
+        {
+          "generacion": 8,
+          "fitness": [
+            0,
+            89.29320987654322
+          ],
+          "acumulado_s": 0.20101020019501448,
+          "intervalo_s": 0.023433200083673
+        },
+        {
+          "generacion": 9,
+          "fitness": [
+            0,
+            89.29320987654322
+          ],
+          "acumulado_s": 0.22217770013958216,
+          "intervalo_s": 0.02116749994456768
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 5,
+        "generaciones": 9,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 45
+      },
+      "ag_s": 0.22221679985523224,
+      "cpu_s": 0.21875,
+      "inicializacion_s": 0.031839300179854035,
+      "generacion_media_s": 0.021148711106636457,
+      "generaciones_ejecutadas": 9,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 8,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 41,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 0.7120926829268294,
+      "fitness_max_ms": 1.3068,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 41,
+          "total_ns": 29195800,
+          "max_ns": 1306800,
+          "plazas_cubiertas_en_max": 112
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        89.29320987654322
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 89.29320987654322,
+      "blandas_desglose": {
+        "preferencias": 81.0,
+        "equidad_horas": 4.7592592592592595,
+        "equidad_noches": 1.75,
+        "equidad_festivos": 1.7839506172839508
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 19,
+      "preferencias_total": 36,
+      "preferencias_cumplidas_pct": 47.22222222222222,
+      "preferencias_unidades_pct": 47.05882352941176,
+      "pico_mib": 21.07421875
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 45,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45,
+      "pared_s": 0.6615907999221236,
+      "estado": "completo",
+      "timeout_aplicado_s": 44.99107280001044,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            555.96910430839
+          ],
+          "acumulado_s": 0.09080969984643161,
+          "intervalo_s": 0.09080969984643161
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            555.96910430839
+          ],
+          "acumulado_s": 0.12337539996951818,
+          "intervalo_s": 0.03256570012308657
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            555.96910430839
+          ],
+          "acumulado_s": 0.1570425999816507,
+          "intervalo_s": 0.033667200012132525
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            555.96910430839
+          ],
+          "acumulado_s": 0.1894475999288261,
+          "intervalo_s": 0.032404999947175384
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 3,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 45
+      },
+      "ag_s": 0.1894857999868691,
+      "cpu_s": 0.1875,
+      "inicializacion_s": 0.09080969984643161,
+      "generacion_media_s": 0.03287930002746483,
+      "generaciones_ejecutadas": 3,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 3,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 5,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 3.1243,
+      "fitness_max_ms": 3.1792,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 5,
+          "total_ns": 15621500,
+          "max_ns": 3179200,
+          "plazas_cubiertas_en_max": 528
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        555.96910430839
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 555.96910430839,
+      "blandas_desglose": {
+        "preferencias": 549.0,
+        "equidad_horas": 2.8426870748299313,
+        "equidad_noches": 2.193310657596372,
+        "equidad_festivos": 1.9331065759637187
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 132,
+      "preferencias_total": 168,
+      "preferencias_cumplidas_pct": 21.42857142857143,
+      "preferencias_unidades_pct": 21.45922746781116,
+      "pico_mib": 22.67578125
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 45,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115,
+      "pared_s": 0.864751499844715,
+      "estado": "completo",
+      "timeout_aplicado_s": 114.99166110018268,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            1221.958515625
+          ],
+          "acumulado_s": 0.2661559998523444,
+          "intervalo_s": 0.2661559998523444
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            1221.958515625
+          ],
+          "acumulado_s": 0.37838049978017807,
+          "intervalo_s": 0.11222449992783368
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 1,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 45
+      },
+      "ag_s": 0.3784266000147909,
+      "cpu_s": 0.375,
+      "inicializacion_s": 0.2661559998523444,
+      "generacion_media_s": 0.11222449992783368,
+      "generaciones_ejecutadas": 1,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 3,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 8.544733333333333,
+      "fitness_max_ms": 10.2452,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 3,
+          "total_ns": 25634200,
+          "max_ns": 10245200,
+          "plazas_cubiertas_en_max": 1220
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        1221.958515625
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 1221.958515625,
+      "blandas_desglose": {
+        "preferencias": 1215.0,
+        "equidad_horas": 2.192578125,
+        "equidad_noches": 2.6375,
+        "equidad_festivos": 2.1284375
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 305,
+      "preferencias_total": 400,
+      "preferencias_cumplidas_pct": 23.750000000000004,
+      "preferencias_unidades_pct": 23.584905660377352,
+      "pico_mib": 23.56640625
+    },
+    {
+      "escenario": "S",
+      "tipo": "ag",
+      "semilla": 46,
+      "poblacion": 5,
+      "generaciones": 9,
+      "torneo": 3,
+      "timeout_s": 25,
+      "pared_s": 0.7470515999011695,
+      "estado": "completo",
+      "timeout_aplicado_s": 24.99131099996157,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            120.22993827160494
+          ],
+          "acumulado_s": 0.03523379983380437,
+          "intervalo_s": 0.03523379983380437
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            120.22993827160494
+          ],
+          "acumulado_s": 0.05687409988604486,
+          "intervalo_s": 0.02164030005224049
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            120.22993827160494
+          ],
+          "acumulado_s": 0.07981140003539622,
+          "intervalo_s": 0.02293730014935136
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            120.22993827160494
+          ],
+          "acumulado_s": 0.1004329000134021,
+          "intervalo_s": 0.020621499978005886
+        },
+        {
+          "generacion": 4,
+          "fitness": [
+            0,
+            117.375
+          ],
+          "acumulado_s": 0.12309450004249811,
+          "intervalo_s": 0.022661600029096007
+        },
+        {
+          "generacion": 5,
+          "fitness": [
+            0,
+            117.375
+          ],
+          "acumulado_s": 0.1488584999460727,
+          "intervalo_s": 0.025763999903574586
+        },
+        {
+          "generacion": 6,
+          "fitness": [
+            0,
+            113.73765432098766
+          ],
+          "acumulado_s": 0.17127100005745888,
+          "intervalo_s": 0.02241250011138618
+        },
+        {
+          "generacion": 7,
+          "fitness": [
+            0,
+            112.62037037037037
+          ],
+          "acumulado_s": 0.1936458998825401,
+          "intervalo_s": 0.02237489982508123
+        },
+        {
+          "generacion": 8,
+          "fitness": [
+            0,
+            110.87037037037037
+          ],
+          "acumulado_s": 0.21612240001559258,
+          "intervalo_s": 0.02247650013305247
+        },
+        {
+          "generacion": 9,
+          "fitness": [
+            0,
+            110.87037037037037
+          ],
+          "acumulado_s": 0.23739099991507828,
+          "intervalo_s": 0.021268599899485707
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 5,
+        "generaciones": 9,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 3,
+        "paciencia": 15,
+        "semilla": 46
+      },
+      "ag_s": 0.23742919997312129,
+      "cpu_s": 0.234375,
+      "inicializacion_s": 0.03523379983380437,
+      "generacion_media_s": 0.022461911120141547,
+      "generaciones_ejecutadas": 9,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 8,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 41,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 0.7742024390243902,
+      "fitness_max_ms": 1.1117,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 41,
+          "total_ns": 31742300,
+          "max_ns": 1111700,
+          "plazas_cubiertas_en_max": 111
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        110.87037037037037
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 110.87037037037037,
+      "blandas_desglose": {
+        "preferencias": 102.0,
+        "equidad_horas": 5.361111111111111,
+        "equidad_noches": 1.9259259259259258,
+        "equidad_festivos": 1.5833333333333333
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 25,
+      "preferencias_total": 36,
+      "preferencias_cumplidas_pct": 30.555555555555557,
+      "preferencias_unidades_pct": 33.333333333333336,
+      "pico_mib": 21.9140625
+    },
+    {
+      "escenario": "M",
+      "tipo": "ag",
+      "semilla": 46,
+      "poblacion": 2,
+      "generaciones": 3,
+      "torneo": 1,
+      "timeout_s": 45,
+      "pared_s": 0.6686875999439508,
+      "estado": "completo",
+      "timeout_aplicado_s": 44.99123700009659,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            564.5334467120182
+          ],
+          "acumulado_s": 0.09596109995618463,
+          "intervalo_s": 0.09596109995618463
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            564.5334467120182
+          ],
+          "acumulado_s": 0.13032249989919364,
+          "intervalo_s": 0.03436139994300902
+        },
+        {
+          "generacion": 2,
+          "fitness": [
+            0,
+            564.5334467120182
+          ],
+          "acumulado_s": 0.16424029995687306,
+          "intervalo_s": 0.033917800057679415
+        },
+        {
+          "generacion": 3,
+          "fitness": [
+            0,
+            564.5334467120182
+          ],
+          "acumulado_s": 0.19811400002799928,
+          "intervalo_s": 0.03387370007112622
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 3,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 46
+      },
+      "ag_s": 0.19815189996734262,
+      "cpu_s": 0.203125,
+      "inicializacion_s": 0.09596109995618463,
+      "generacion_media_s": 0.03405096669060489,
+      "generaciones_ejecutadas": 3,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 3,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 5,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 3.52004,
+      "fitness_max_ms": 3.835,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 5,
+          "total_ns": 17600200,
+          "max_ns": 3835000,
+          "plazas_cubiertas_en_max": 528
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        564.5334467120182
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 564.5334467120182,
+      "blandas_desglose": {
+        "preferencias": 558.0,
+        "equidad_horas": 2.639455782312926,
+        "equidad_noches": 2.1541950113378685,
+        "equidad_festivos": 1.7397959183673468
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 134,
+      "preferencias_total": 168,
+      "preferencias_cumplidas_pct": 20.238095238095234,
+      "preferencias_unidades_pct": 20.171673819742487,
+      "pico_mib": 22.0234375
+    },
+    {
+      "escenario": "L",
+      "tipo": "ag",
+      "semilla": 46,
+      "poblacion": 2,
+      "generaciones": 1,
+      "torneo": 1,
+      "timeout_s": 115,
+      "pared_s": 0.9024596000090241,
+      "estado": "completo",
+      "timeout_aplicado_s": 114.99104540003464,
+      "historial": [
+        {
+          "generacion": 0,
+          "fitness": [
+            0,
+            1245.85859375
+          ],
+          "acumulado_s": 0.27616699994541705,
+          "intervalo_s": 0.27616699994541705
+        },
+        {
+          "generacion": 1,
+          "fitness": [
+            0,
+            1245.85859375
+          ],
+          "acumulado_s": 0.39369840011931956,
+          "intervalo_s": 0.11753140017390251
+        }
+      ],
+      "configuracion": {
+        "tam_poblacion": 2,
+        "generaciones": 1,
+        "prob_cruce": 0.85,
+        "prob_mutacion": 0.08,
+        "elitismo": 1,
+        "tam_torneo": 1,
+        "paciencia": 15,
+        "semilla": 46
+      },
+      "ag_s": 0.39378780010156333,
+      "cpu_s": 0.390625,
+      "inicializacion_s": 0.27616699994541705,
+      "generacion_media_s": 0.11753140017390251,
+      "generaciones_ejecutadas": 1,
+      "motivo_parada": "tope_generaciones",
+      "generacion_ultima_mejora": 0,
+      "generaciones_sin_mejora": 1,
+      "generacion_paciencia": null,
+      "fitness_llamadas": 3,
+      "fitness_reparacion_llamadas": 0,
+      "fitness_media_ms": 8.074833333333332,
+      "fitness_max_ms": 8.5233,
+      "fitness_max_origen": "poblacion",
+      "fitness_por_origen": {
+        "poblacion": {
+          "llamadas": 3,
+          "total_ns": 24224500,
+          "max_ns": 8523300,
+          "plazas_cubiertas_en_max": 1220
+        },
+        "reparacion": {}
+      },
+      "mejor_fitness": [
+        0,
+        1245.85859375
+      ],
+      "duras": 0,
+      "duras_por_codigo": {},
+      "cobertura_pct": 100.0,
+      "blandas_coste": 1245.85859375,
+      "blandas_desglose": {
+        "preferencias": 1239.0,
+        "equidad_horas": 2.3153125,
+        "equidad_noches": 2.5221875000000002,
+        "equidad_festivos": 2.02109375
+      },
+      "blandas_componentes_activos": 4,
+      "preferencias_incumplidas": 313,
+      "preferencias_total": 400,
+      "preferencias_cumplidas_pct": 21.750000000000004,
+      "preferencias_unidades_pct": 22.0754716981132,
+      "pico_mib": 23.8203125
+    }
+  ],
+  "resumen": {
+    "S": {
+      "estados": {
+        "completo": 5
+      },
+      "factibles": 5,
+      "motivo_parada": {
+        "tope_generaciones": 5
+      },
+      "mejor_fitness": [
+        0,
+        89.29320987654322
+      ],
+      "pared_s": {
+        "n": 5,
+        "media": 0.6842052999418229,
+        "de_muestral": 0.03640744228846787,
+        "min": 0.6568432999774814,
+        "max": 0.7470515999011695
+      },
+      "ag_s": {
+        "n": 5,
+        "media": 0.2243432399816811,
+        "de_muestral": 0.00843118601491933,
+        "min": 0.21410720003768802,
+        "max": 0.23742919997312129
+      },
+      "cpu_s": {
+        "n": 5,
+        "media": 0.21875,
+        "de_muestral": 0.011048543456039806,
+        "min": 0.203125,
+        "max": 0.234375
+      },
+      "pico_mib": {
+        "n": 5,
+        "media": 21.51953125,
+        "de_muestral": 0.4153962158148305,
+        "min": 21.07421875,
+        "max": 21.92578125
+      },
+      "inicializacion_s": {
+        "n": 5,
+        "media": 0.03441235995851457,
+        "de_muestral": 0.003331942384930093,
+        "min": 0.031839300179854035,
+        "max": 0.039879299933090806
+      },
+      "generacion_media_s": {
+        "n": 5,
+        "media": 0.021099488897663023,
+        "de_muestral": 0.0008752451778535368,
+        "min": 0.02012361112671594,
+        "max": 0.022461911120141547
+      },
+      "fitness_llamadas": {
+        "n": 5,
+        "media": 41,
+        "de_muestral": 0.0,
+        "min": 41,
+        "max": 41
+      },
+      "fitness_reparacion_llamadas": {
+        "n": 5,
+        "media": 0,
+        "de_muestral": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "fitness_max_ms": {
+        "n": 5,
+        "media": 1.05528,
+        "de_muestral": 0.19519955686425106,
+        "min": 0.8034,
+        "max": 1.3068
+      },
+      "fitness_media_ms": {
+        "n": 5,
+        "media": 0.7271492682926829,
+        "de_muestral": 0.029760895125040578,
+        "min": 0.698380487804878,
+        "max": 0.7742024390243902
+      },
+      "duras": {
+        "n": 5,
+        "media": 0,
+        "de_muestral": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "blandas_coste": {
+        "n": 5,
+        "media": 101.30123456790123,
+        "de_muestral": 8.333917046314863,
+        "min": 89.29320987654322,
+        "max": 110.87037037037037
+      },
+      "cobertura_pct": {
+        "n": 5,
+        "media": 100.0,
+        "de_muestral": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "preferencias_incumplidas": {
+        "n": 5,
+        "media": 22,
+        "de_muestral": 2.23606797749979,
+        "min": 19,
+        "max": 25
+      },
+      "preferencias_cumplidas_pct": {
+        "n": 5,
+        "media": 38.888888888888886,
+        "de_muestral": 6.2112999374994144,
+        "min": 30.555555555555557,
+        "max": 47.22222222222222
+      },
+      "preferencias_unidades_pct": {
+        "n": 5,
+        "media": 39.21568627450981,
+        "de_muestral": 5.187747668754096,
+        "min": 33.333333333333336,
+        "max": 47.05882352941176
+      },
+      "blandas_componentes_activos": {
+        "n": 5,
+        "media": 4,
+        "de_muestral": 0.0,
+        "min": 4,
+        "max": 4
+      },
+      "generaciones_ejecutadas": {
+        "n": 5,
+        "media": 9,
+        "de_muestral": 0.0,
+        "min": 9,
+        "max": 9
+      },
+      "generacion_ultima_mejora": {
+        "n": 5,
+        "media": 8.6,
+        "de_muestral": 0.5477225575051661,
+        "min": 8,
+        "max": 9
+      },
+      "generaciones_sin_mejora": {
+        "n": 5,
+        "media": 0.4,
+        "de_muestral": 0.5477225575051661,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "M": {
+      "estados": {
+        "completo": 5
+      },
+      "factibles": 5,
+      "motivo_parada": {
+        "tope_generaciones": 5
+      },
+      "mejor_fitness": [
+        0,
+        498.7482993197279
+      ],
+      "pared_s": {
+        "n": 5,
+        "media": 0.6516583999618888,
+        "de_muestral": 0.015439682583186055,
+        "min": 0.6288023998495191,
+        "max": 0.6686875999439508
+      },
+      "ag_s": {
+        "n": 5,
+        "media": 0.19637158000841737,
+        "de_muestral": 0.007419013836131427,
+        "min": 0.18835450010374188,
+        "max": 0.20603200001642108
+      },
+      "cpu_s": {
+        "n": 5,
+        "media": 0.19375,
+        "de_muestral": 0.00855816496101822,
+        "min": 0.1875,
+        "max": 0.203125
+      },
+      "pico_mib": {
+        "n": 5,
+        "media": 22.3578125,
+        "de_muestral": 0.490624066977616,
+        "min": 22.0078125,
+        "max": 23.0703125
+      },
+      "inicializacion_s": {
+        "n": 5,
+        "media": 0.09660903997719288,
+        "de_muestral": 0.006471599941244549,
+        "min": 0.09080969984643161,
+        "max": 0.10719580017030239
+      },
+      "generacion_media_s": {
+        "n": 5,
+        "media": 0.03324062667476634,
+        "de_muestral": 0.0008904518891989344,
+        "min": 0.03210413331786791,
+        "max": 0.03423876672362288
+      },
+      "fitness_llamadas": {
+        "n": 5,
+        "media": 5,
+        "de_muestral": 0.0,
+        "min": 5,
+        "max": 5
+      },
+      "fitness_reparacion_llamadas": {
+        "n": 5,
+        "media": 0,
+        "de_muestral": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "fitness_max_ms": {
+        "n": 5,
+        "media": 3.39032,
+        "de_muestral": 0.270003753677611,
+        "min": 3.1719,
+        "max": 3.835
+      },
+      "fitness_media_ms": {
+        "n": 5,
+        "media": 3.244804,
+        "de_muestral": 0.16625552826898712,
+        "min": 3.11302,
+        "max": 3.52004
+      },
+      "duras": {
+        "n": 5,
+        "media": 0,
+        "de_muestral": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "blandas_coste": {
+        "n": 5,
+        "media": 527.684126984127,
+        "de_muestral": 30.222113617121483,
+        "min": 498.7482993197279,
+        "max": 564.5334467120182
+      },
+      "cobertura_pct": {
+        "n": 5,
+        "media": 100.0,
+        "de_muestral": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "preferencias_incumplidas": {
+        "n": 5,
+        "media": 124.6,
+        "de_muestral": 7.92464510246358,
+        "min": 117,
+        "max": 134
+      },
+      "preferencias_cumplidas_pct": {
+        "n": 5,
+        "media": 25.833333333333336,
+        "de_muestral": 4.7170506562283245,
+        "min": 20.238095238095234,
+        "max": 30.35714285714286
+      },
+      "preferencias_unidades_pct": {
+        "n": 5,
+        "media": 25.75107296137339,
+        "de_muestral": 4.5723767709576215,
+        "min": 20.171673819742487,
+        "max": 30.04291845493562
+      },
+      "blandas_componentes_activos": {
+        "n": 5,
+        "media": 4,
+        "de_muestral": 0.0,
+        "min": 4,
+        "max": 4
+      },
+      "generaciones_ejecutadas": {
+        "n": 5,
+        "media": 3,
+        "de_muestral": 0.0,
+        "min": 3,
+        "max": 3
+      },
+      "generacion_ultima_mejora": {
+        "n": 5,
+        "media": 1.6,
+        "de_muestral": 1.51657508881031,
+        "min": 0,
+        "max": 3
+      },
+      "generaciones_sin_mejora": {
+        "n": 5,
+        "media": 1.4,
+        "de_muestral": 1.51657508881031,
+        "min": 0,
+        "max": 3
+      }
+    },
+    "L": {
+      "estados": {
+        "completo": 5
+      },
+      "factibles": 5,
+      "motivo_parada": {
+        "tope_generaciones": 5
+      },
+      "mejor_fitness": [
+        0,
+        1207.471875
+      ],
+      "pared_s": {
+        "n": 5,
+        "media": 0.8549672399647534,
+        "de_muestral": 0.02963053214878611,
+        "min": 0.8324148999527097,
+        "max": 0.9024596000090241
+      },
+      "ag_s": {
+        "n": 5,
+        "media": 0.37760428003966806,
+        "de_muestral": 0.009698291393265154,
+        "min": 0.36928370012901723,
+        "max": 0.39378780010156333
+      },
+      "cpu_s": {
+        "n": 5,
+        "media": 0.375,
+        "de_muestral": 0.011048543456039806,
+        "min": 0.359375,
+        "max": 0.390625
+      },
+      "pico_mib": {
+        "n": 5,
+        "media": 23.7375,
+        "de_muestral": 0.24558789776237702,
+        "min": 23.5546875,
+        "max": 24.1328125
+      },
+      "inicializacion_s": {
+        "n": 5,
+        "media": 0.271681119967252,
+        "de_muestral": 0.004841938353106669,
+        "min": 0.2661559998523444,
+        "max": 0.2773661999963224
+      },
+      "generacion_media_s": {
+        "n": 5,
+        "media": 0.10587024004198611,
+        "de_muestral": 0.008567937629291231,
+        "min": 0.09768270002678037,
+        "max": 0.11753140017390251
+      },
+      "fitness_llamadas": {
+        "n": 5,
+        "media": 3,
+        "de_muestral": 0.0,
+        "min": 3,
+        "max": 3
+      },
+      "fitness_reparacion_llamadas": {
+        "n": 5,
+        "media": 0,
+        "de_muestral": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "fitness_max_ms": {
+        "n": 5,
+        "media": 8.47132,
+        "de_muestral": 1.0346641517903288,
+        "min": 7.7484,
+        "max": 10.2452
+      },
+      "fitness_media_ms": {
+        "n": 5,
+        "media": 7.938666666666666,
+        "de_muestral": 0.3860127955564857,
+        "min": 7.595033333333333,
+        "max": 8.544733333333333
+      },
+      "duras": {
+        "n": 5,
+        "media": 0,
+        "de_muestral": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "blandas_coste": {
+        "n": 5,
+        "media": 1235.225359375,
+        "de_muestral": 19.756959978580117,
+        "min": 1207.471875,
+        "max": 1254.90953125
+      },
+      "cobertura_pct": {
+        "n": 5,
+        "media": 100.0,
+        "de_muestral": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "preferencias_incumplidas": {
+        "n": 5,
+        "media": 310.2,
+        "de_muestral": 5.357238094391549,
+        "min": 304,
+        "max": 316
+      },
+      "preferencias_cumplidas_pct": {
+        "n": 5,
+        "media": 22.450000000000003,
+        "de_muestral": 1.3393095235978882,
+        "min": 20.999999999999996,
+        "max": 24.0
+      },
+      "preferencias_unidades_pct": {
+        "n": 5,
+        "media": 22.792452830188672,
+        "de_muestral": 1.32344738994341,
+        "min": 21.509433962264147,
+        "max": 24.716981132075468
+      },
+      "blandas_componentes_activos": {
+        "n": 5,
+        "media": 4,
+        "de_muestral": 0.0,
+        "min": 4,
+        "max": 4
+      },
+      "generaciones_ejecutadas": {
+        "n": 5,
+        "media": 1,
+        "de_muestral": 0.0,
+        "min": 1,
+        "max": 1
+      },
+      "generacion_ultima_mejora": {
+        "n": 5,
+        "media": 0.2,
+        "de_muestral": 0.4472135954999579,
+        "min": 0,
+        "max": 1
+      },
+      "generaciones_sin_mejora": {
+        "n": 5,
+        "media": 0.8,
+        "de_muestral": 0.4472135954999579,
+        "min": 0,
+        "max": 1
+      }
+    }
+  },
+  "fase_pared_s": 11.242903099860996
+}

@@ -3,8 +3,9 @@
 from collections.abc import Callable, Sequence
 from random import Random
 
-from ..domain.fitness import Evaluacion, calcular_fitness
+from ..domain.fitness import Evaluacion
 from ..domain.models import Cromosoma, ProblemaPlanificacion
+from .incremental import EstadoReparacion
 
 
 def seleccion_torneo(
@@ -50,36 +51,26 @@ def reparar(
     puestos = problema.puestos
     if len(individuo) != len(puestos):
         raise ValueError("Longitud del cromosoma incorrecta")
-    solucion = [None] * len(puestos)
+    estado = EstadoReparacion(problema)
     orden = list(range(len(puestos)))
     rng.shuffle(orden)
-    carga = {e.id: 0.0 for e in problema.enfermeros}
-    ocupados = {e.id: [] for e in problema.enfermeros}
-    # En el cromosoma vacío solo se diagnostican vacantes: el historial es fijo.
-    base = len(puestos)
     for i in orden:
         if comprobar:
             comprobar()
         turno = puestos[i]
         candidatos = list(problema.candidatos_por_turno[turno.id])
-        indice, fin = problema.rangos_solapamiento[turno.id]
         rng.shuffle(candidatos)
-        candidatos.sort(key=lambda e: (e.id != individuo[i], carga[e.id] / e.contrato.fraccion_jornada))
+        candidatos.sort(key=lambda e: (e.id != individuo[i],
+                                       estado.personas[e.id].totales["horas"] / e.contrato.fraccion_jornada))
+        base = estado.duras
         for enfermero in candidatos:
             if comprobar:
                 comprobar()
-            asignados = ocupados[enfermero.id]
-            if any(anterior <= indice < limite or indice <= anterior < fin for anterior, limite in asignados):
-                continue
-            solucion[i] = enfermero.id
-            fallos = len(calcular_fitness(solucion, problema).incumplimientos)
-            if fallos < base:
-                base = fallos
-                asignados.append((indice, fin))
-                carga[enfermero.id] += turno.duracion_horas
+            cambio = estado.apply(i, enfermero.id)
+            if estado.duras < base:
                 break
-            solucion[i] = None
-    return tuple(solucion)
+            estado.rollback(cambio)
+    return tuple(estado.genes)
 
 
 def generar_poblacion(

@@ -182,3 +182,24 @@ En L, los dos individuos de G0 requirieron **3.343,5 → 1.951 evaluaciones comp
 **Datos compartidos.** Cada turno conserva su inicio, fin, clasificación nocturna y tramos civiles. La instancia conserva sus plazas, los candidatos en el orden de la plantilla y los rangos de solapamiento. Para cada turno ordenado por inicio e identificador, la búsqueda binaria del primer inicio igual o posterior a su fin delimita los solapamientos posteriores, incluidas las guardias que contienen otros turnos. Se baraja una copia privada de los candidatos en cada visita. La caché de evaluaciones usa la tupla completa como clave y contiene como máximo una población de cromosomas distintos. Al formar otra generación solo se retienen las evaluaciones de las élites. Los torneos consultan las puntuaciones de la población.
 
 **Verificación.** En cada fase pasaron 37 pruebas de Python y cuatro recorridos de navegador. La suite fija el cromosoma, la traza y las penalizaciones de la instancia semanal. Una comparación diferencial con 60 semillas reproduce también el estado del generador aleatorio tras reparar en el cambio de año, con guardia, historial, noche y cobertura múltiple. El cuerpo de `calcular_fitness` conserva las reglas y los diagnósticos de referencia. El siguiente punto de comparación para el verificador incremental son las 1.951 consultas completas por reparación de L. La recalibración de operadores requiere medir calidad a tiempo fijo y con varias semillas.
+## 11. Verificación incremental en reparación (fase 2)
+
+El motor conserva por persona los inicios ordenados y los instantes de disponibilidad tras el descanso correspondiente a cada turno. Para una inserción, cuenta los predecesores que aún están ocupados y los sucesores que empiezan antes de que la persona vuelva a estar disponible. Los dos conjuntos son disjuntos y contienen exactamente las parejas nuevas que examinaría el oráculo. Las búsquedas cuestan O(log k) para k turnos de la persona. Insertar en las listas de Python cuesta hasta O(k). El historial participa en estas consultas, incluso si contiene turnos solapados entre sí.
+
+Cada inserción elimina una vacante. El resto de su delta duro se obtiene de la persona afectada. El estado compara los topes de los períodos tocados antes y después, respeta el margen de 1e-9 del oráculo y acumula los tramos en orden cronológico. Una fecha añadida solo puede modificar su racha y la parte contigua que la sigue. Los días y noches históricos cuentan para la longitud y los días actuales determinan qué excesos se penalizan. El estado actualiza también las preferencias de las fechas tocadas y los totales de horas, noches y festivos. La desviación media de equidad se materializa bajo demanda. Cada intento registra sus modificaciones y puede revertirlas en orden inverso, restaurando los valores previos, incluidos los flotantes.
+
+### Pilotos emparejados, semilla 41
+
+| Escenario | G0 fase 1 → 2 (s) | G1+ fase 1 → 2 (s) | Llamadas completas desde reparación | Llamadas de población fase 2 | Pico fase 1 → 2 (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S | 0,297 → 0,024 | 0,134 → 0,011 | 1.467 → 0 | 11 | 20,80 → 20,88 |
+| M | 4,379 → 0,092 | 1,298 → 0,031 | 2.347 → 0 | 3 | 21,37 → 22,13 |
+| L | 22,297 → 0,251 | Solo G0 | 3.902 → 0 | 2 | 21,45 → 23,85 |
+
+Los tres pilotos coincidieron con la fase 1 en configuración, fitness de cada generación, cobertura, infracciones y desglose blando final. En L se pasó de 73,108 s en la fase 0 a 0,251 s en la fase 2 para dos individuos iniciales. [Piloto S](datos/fase2-s/resultados.json) · [Pilotos M y L](datos/fase2-escala/resultados.json)
+
+### Equivalencia y batería de cinco semillas
+
+Pasaron 39 pruebas de Python y cuatro recorridos de navegador. El test diferencial comprueba 4.440 estados en 120 escenarios aleatorios reproducibles (estado vacío, 18 inserciones y sus 18 reversiones por escenario). Incluye asignaciones inválidas simultáneas, historial, guardias, medianoche y cambios de semana ISO, mes y año. Exige igualdad entera del recuento duro y compara los cuatro componentes blandos a nueve decimales. La prueba de reparación de la fase 0 conserva además el cuadrante y el estado del generador aleatorio en sus 60 semillas. [Pruebas de deltas](../../tests/test_incremental.py)
+
+La batería completó 15/15 ejecuciones con cobertura completa. Cada traza de fitness y cada desglose final coincidió exactamente con la ejecución original de igual escenario y semilla. En L, sobre cinco semillas, G0 tardó 0,272 s de media frente a 72,84 s en la batería original, y G1 tardó 0,106 s frente a 26,82 s. El pico medio en L pasó de 21,44 a 23,74 MiB. Estos tiempos corresponden a la población de dos individuos del plan medido. [Batería fase 2](datos/fase2-bateria/resultados.json) · [Batería original](datos/bateria/resultados.json)
