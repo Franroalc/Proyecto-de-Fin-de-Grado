@@ -46,8 +46,8 @@ La capa `algorithm/` depende de `domain/`. Los adaptadores de `io/` utilizan el 
 | [server.py](../../app/backend/server.py) | Rutas HTTP y distribución estática | `Handler`, `MAX_BODY`, `OPTIMIZER_LOCK` |
 | [trabajos.py](../../app/backend/trabajos.py) | Hilo de cálculo, progreso y cancelación | `Trabajo`, `iniciar`, `consultar` |
 | [main.jsx](../../app/frontend/src/main.jsx) | Estado y pantallas del navegador | `App`, `NumberField`, `download` |
-| [api.js](../../app/frontend/src/api.js) | Peticiones y errores del cliente | `api` |
-| [styles.css](../../app/frontend/src/styles.css) | Presentación y adaptación de pantalla | Rejillas, tabla, estados de turno y consultas de medios |
+| [api.js](../../app/frontend/src/shared/api.js) | Peticiones y errores del cliente | `api` |
+| [styles.css](../../app/frontend/src/shared/styles.css) | Presentación y adaptación de pantalla | Rejillas, tabla, estados de turno y consultas de medios |
 | [vite.config.js](../../app/frontend/vite.config.js) | Desarrollo y proxy de API | Redirección `/api` al backend |
 
 ## 3. Secuencia de una planificación web

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Competencias, Lista } from './formularios';
+import { Competencias, Lista } from '../../shared/ui/formularios';
 
 const tipos = { M: 'Mañana', T: 'Tarde', N: 'Noche', G12: 'Guardia de 12 horas', G24: 'Guardia de 24 horas' };
 

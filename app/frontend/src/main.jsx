@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { recuperarEscenario } from './escenarios';
-import { api } from './api';
-import './styles.css';
-import { calendarWeeks } from './calendarWeeks';
-import { calendarCell, calendarShiftHours, shiftColors } from './calendarCells';
-import { CampoConAyuda } from './CampoConAyuda';
-import { nombres, reglasIniciales, titulosCortos } from './etiquetas';
-import { Turnos } from './Turnos';
-import { Disponibilidad } from './formularios';
+import { recuperarEscenario } from './features/datos/escenarios';
+import { api } from './shared/api';
+import './shared/styles.css';
+import { calendarWeeks } from './features/cuadrante/calendarWeeks';
+import { calendarCell, calendarShiftHours, shiftColors } from './features/cuadrante/calendarCells';
+import { CampoConAyuda } from './shared/ui/CampoConAyuda';
+import { nombres, reglasIniciales, titulosCortos } from './shared/etiquetas';
+import { Turnos } from './features/turnos/Turnos';
+import { Disponibilidad } from './features/plantilla/Disponibilidad';
 
 const labels = { M: 'Mañana', T: 'Tarde', N: 'Noche', S: 'Saliente', D: 'Descanso', G12: 'Guardia 12 h', G24: 'Guardia 24 h' };
 const pretty = value => JSON.stringify(value, null, 2);
@@ -71,7 +71,7 @@ function App() {
   }
   async function exportCalendar() {
     try {
-      const { saveCalendar } = await import('./calendarPdf');
+      const { saveCalendar } = await import('./features/cuadrante/calendarPdf');
       saveCalendar(result, labels, weeks);
     } catch {
       setError('No se pudo descargar el calendario PDF. Vuelve a intentarlo.');

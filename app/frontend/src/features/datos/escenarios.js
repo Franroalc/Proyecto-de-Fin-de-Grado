@@ -1,4 +1,4 @@
-import { api } from './api';
+import { api } from '../../shared/api';
 
 export async function recuperarEscenario(archivo) {
   if (archivo.formato !== 'turnia.escenario' || archivo.version !== 1) {
