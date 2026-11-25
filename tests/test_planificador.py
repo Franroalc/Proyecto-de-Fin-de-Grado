@@ -211,6 +211,57 @@ class AlgoritmoTests(unittest.TestCase):
         ev = calcular_fitness((), problema())
         self.assertEqual(seleccion_torneo([padre], [ev], Random(1), k=3), padre)
 
+    def test_traza_y_cuadrante_de_referencia(self):
+        p = cargar_problema(Path(__file__).resolve().parents[1] / "examples/urgencias_semana.json")
+        r = algoritmo_genetico(p, ConfiguracionAG(tam_poblacion=5, generaciones=5, semilla=41))
+        ids = (20, 70, 80, 20, 70, 40, 60, 50, 10, 40, 30, 20, 70, 30, 50, 40, 10, 60, 50, 30, 10)
+        self.assertEqual(r.cromosoma, tuple(f"ENF-{i}" for i in ids))
+        self.assertEqual([(g.incumplimientos_duros, g.penalizacion_blanda) for g in r.historial],
+                         [(0, 3.5)] * 6)
+        self.assertEqual(r.evaluacion, calcular_fitness(r.cromosoma, p))
+        self.assertEqual(r.evaluacion.desglose_blandas,
+                         dict(preferencias=0, equidad_horas=2.5, equidad_noches=1, equidad_festivos=0))
+
+    def test_reparacion_equivalente_en_frontera_de_calendario(self):
+        # El 1/1/2021 pertenece a la semana ISO 53 de 2020.
+        inicio = date(2020, 12, 31)
+        previo = turno("hist", inicio - timedelta(days=1), TipoTurno.NOCHE, 22, 10)
+        personas = (Enfermero("a", "A", Contrato(max_horas_semanales=24)),
+                    Enfermero("b", "B", ausencias=(Ausencia(inicio, inicio),)),
+                    Enfermero("c", "C", competencias=frozenset({"uci"})))
+        turnos = (turno("g", inicio, TipoTurno.GUARDIA_24, 8, 24),
+                  turno("n", inicio, TipoTurno.NOCHE, 22, 10, cobertura_minima=2),
+                  turno("m", inicio + timedelta(days=1), competencias_requeridas=frozenset({"uci"})),
+                  turno("lunes", date(2021, 1, 4), cobertura_minima=2))
+        p = ProblemaPlanificacion(inicio, date(2021, 1, 4), personas, turnos,
+                                  historial=(AsignacionHistorica("a", previo),))
+        for semilla in range(60):
+            with self.subTest(semilla=semilla):
+                rng = Random(semilla)
+                heredado = tuple(rng.choice((None, "a", "b", "c")) for _ in p.puestos)
+                rng_motor = Random()
+                rng_motor.setstate(rng.getstate())
+                # Construcción de referencia: consultar siempre al oráculo antes y después.
+                genes = [None] * len(heredado)
+                carga = dict.fromkeys(("a", "b", "c"), 0.0)
+                orden = list(range(len(genes)))
+                rng.shuffle(orden)
+                for i in orden:
+                    t = p.puestos[i]
+                    candidatos = [e for e in personas if t.competencias_requeridas <= e.competencias
+                                  and not any(a.afecta(t) for a in e.ausencias)]
+                    rng.shuffle(candidatos)
+                    candidatos.sort(key=lambda e: (e.id != heredado[i], carga[e.id] / e.contrato.fraccion_jornada))
+                    base = calcular_fitness(tuple(genes), p).clave[0]
+                    for e in candidatos:
+                        genes[i] = e.id
+                        if calcular_fitness(tuple(genes), p).clave[0] < base:
+                            carga[e.id] += t.duracion_horas
+                            break
+                        genes[i] = None
+                self.assertEqual(reparar(heredado, p, rng_motor), tuple(genes))
+                self.assertEqual(rng_motor.getstate(), rng.getstate())
+
     def test_reproducibilidad_y_elitismo(self):
         p = cargar_problema(Path(__file__).resolve().parents[1] / "examples/urgencias_semana.json")
         a = algoritmo_genetico(p, self.config())
