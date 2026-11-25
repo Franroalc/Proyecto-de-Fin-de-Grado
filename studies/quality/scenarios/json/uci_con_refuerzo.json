@@ -1,0 +1,1078 @@
+{
+  "inicio": "2026-10-05",
+  "fin": "2026-10-11",
+  "enfermeros": [
+    {
+      "id": "ENF-01",
+      "nombre": "Ana",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "ausencias": [
+        {
+          "inicio": "2026-10-06",
+          "fin": "2026-10-07",
+          "motivo": "vacaciones"
+        }
+      ],
+      "preferencias": [
+        {
+          "fecha": "2026-10-05",
+          "tipo": "M",
+          "peso": 1
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 2
+        }
+      ]
+    },
+    {
+      "id": "ENF-02",
+      "nombre": "Beatriz",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-06",
+          "tipo": "T",
+          "peso": 2
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "ENF-03",
+      "nombre": "Carmen",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-07",
+          "tipo": "N",
+          "peso": 3
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "ENF-04",
+      "nombre": "Diego",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "soporte_avanzado",
+        "hemofiltracion"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-08",
+          "tipo": "M",
+          "peso": 1
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "ENF-05",
+      "nombre": "Elena",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-09",
+          "tipo": "T",
+          "peso": 2
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 2
+        }
+      ]
+    },
+    {
+      "id": "ENF-06",
+      "nombre": "Hugo",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-05",
+          "tipo": "N",
+          "peso": 3
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "ENF-07",
+      "nombre": "Irene",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "hemofiltracion"
+      ],
+      "ausencias": [
+        {
+          "inicio": "2026-10-08",
+          "fin": "2026-10-09",
+          "motivo": "permiso"
+        }
+      ],
+      "preferencias": [
+        {
+          "fecha": "2026-10-06",
+          "tipo": "M",
+          "peso": 1
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "ENF-08",
+      "nombre": "Jorge",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci",
+        "hemofiltracion"
+      ],
+      "ausencias": [
+        {
+          "inicio": "2026-10-08",
+          "fin": "2026-10-08",
+          "motivo": "vacaciones"
+        }
+      ],
+      "preferencias": [
+        {
+          "fecha": "2026-10-07",
+          "tipo": "T",
+          "peso": 2
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "ENF-09",
+      "nombre": "Laura",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-08",
+          "tipo": "N",
+          "peso": 3
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 2
+        }
+      ]
+    },
+    {
+      "id": "ENF-10",
+      "nombre": "Marcos",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-09",
+          "tipo": "M",
+          "peso": 1
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "ENF-11",
+      "nombre": "Nadia",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [
+        {
+          "inicio": "2026-10-09",
+          "fin": "2026-10-10",
+          "motivo": "permiso"
+        }
+      ],
+      "preferencias": [
+        {
+          "fecha": "2026-10-05",
+          "tipo": "T",
+          "peso": 2
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "ENF-12",
+      "nombre": "Pablo",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-06",
+          "tipo": "N",
+          "peso": 3
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "ENF-13",
+      "nombre": "Raquel",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [
+        {
+          "inicio": "2026-10-05",
+          "fin": "2026-10-06",
+          "motivo": "baja"
+        }
+      ],
+      "preferencias": [
+        {
+          "fecha": "2026-10-07",
+          "tipo": "M",
+          "peso": 1
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 2
+        }
+      ]
+    },
+    {
+      "id": "ENF-14",
+      "nombre": "Sara",
+      "contrato": {
+        "fraccion_jornada": 1,
+        "max_horas_semanales": 40,
+        "max_turnos_periodo": 5
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-08",
+          "tipo": "T",
+          "peso": 2
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "ENF-15",
+      "nombre": "Teresa",
+      "contrato": {
+        "fraccion_jornada": 0.75,
+        "max_horas_semanales": 30,
+        "max_turnos_periodo": 4
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-09",
+          "tipo": "N",
+          "peso": 3
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "ENF-16",
+      "nombre": "Victor",
+      "contrato": {
+        "fraccion_jornada": 0.5,
+        "max_horas_semanales": 20,
+        "max_turnos_periodo": 3
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-05",
+          "tipo": "M",
+          "peso": 1
+        },
+        {
+          "fecha": "2026-10-11",
+          "tipo": "D",
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "ENF-17",
+      "nombre": "Alba",
+      "contrato": {
+        "fraccion_jornada": 0.5,
+        "max_horas_semanales": 20,
+        "max_turnos_periodo": 3
+      },
+      "competencias": [
+        "uci"
+      ],
+      "ausencias": [],
+      "preferencias": [
+        {
+          "fecha": "2026-10-06",
+          "tipo": "T",
+          "peso": 2
+        },
+        {
+          "fecha": "2026-10-10",
+          "tipo": "D",
+          "peso": 2
+        }
+      ]
+    }
+  ],
+  "turnos": [
+    {
+      "id": "2026-10-05-uci-M",
+      "fecha": "2026-10-05",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-05-soporte_avanzado-M",
+      "fecha": "2026-10-05",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-05-uci-T",
+      "fecha": "2026-10-05",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-05-soporte_avanzado-T",
+      "fecha": "2026-10-05",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-05-uci-N",
+      "fecha": "2026-10-05",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-05-soporte_avanzado-N",
+      "fecha": "2026-10-05",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-uci-M",
+      "fecha": "2026-10-06",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-soporte_avanzado-M",
+      "fecha": "2026-10-06",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-uci-T",
+      "fecha": "2026-10-06",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-soporte_avanzado-T",
+      "fecha": "2026-10-06",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-uci-N",
+      "fecha": "2026-10-06",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-soporte_avanzado-N",
+      "fecha": "2026-10-06",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-06-renal-G12",
+      "fecha": "2026-10-06",
+      "tipo": "G12",
+      "hora_inicio": "08:00",
+      "duracion_horas": 12,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "hemofiltracion"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-07-uci-M",
+      "fecha": "2026-10-07",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": true
+    },
+    {
+      "id": "2026-10-07-soporte_avanzado-M",
+      "fecha": "2026-10-07",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": true
+    },
+    {
+      "id": "2026-10-07-uci-T",
+      "fecha": "2026-10-07",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": true
+    },
+    {
+      "id": "2026-10-07-soporte_avanzado-T",
+      "fecha": "2026-10-07",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": true
+    },
+    {
+      "id": "2026-10-07-uci-N",
+      "fecha": "2026-10-07",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": true
+    },
+    {
+      "id": "2026-10-07-soporte_avanzado-N",
+      "fecha": "2026-10-07",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": true
+    },
+    {
+      "id": "2026-10-08-uci-M",
+      "fecha": "2026-10-08",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-08-soporte_avanzado-M",
+      "fecha": "2026-10-08",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-08-uci-T",
+      "fecha": "2026-10-08",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-08-soporte_avanzado-T",
+      "fecha": "2026-10-08",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-08-uci-N",
+      "fecha": "2026-10-08",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-08-soporte_avanzado-N",
+      "fecha": "2026-10-08",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-08-renal-G12",
+      "fecha": "2026-10-08",
+      "tipo": "G12",
+      "hora_inicio": "08:00",
+      "duracion_horas": 12,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "hemofiltracion"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-09-uci-M",
+      "fecha": "2026-10-09",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-09-soporte_avanzado-M",
+      "fecha": "2026-10-09",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-09-uci-T",
+      "fecha": "2026-10-09",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-09-soporte_avanzado-T",
+      "fecha": "2026-10-09",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-09-uci-N",
+      "fecha": "2026-10-09",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-09-soporte_avanzado-N",
+      "fecha": "2026-10-09",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-uci-M",
+      "fecha": "2026-10-10",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-soporte_avanzado-M",
+      "fecha": "2026-10-10",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-uci-T",
+      "fecha": "2026-10-10",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-soporte_avanzado-T",
+      "fecha": "2026-10-10",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-uci-N",
+      "fecha": "2026-10-10",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-soporte_avanzado-N",
+      "fecha": "2026-10-10",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-10-renal-G12",
+      "fecha": "2026-10-10",
+      "tipo": "G12",
+      "hora_inicio": "08:00",
+      "duracion_horas": 12,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "hemofiltracion"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-11-uci-M",
+      "fecha": "2026-10-11",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-11-soporte_avanzado-M",
+      "fecha": "2026-10-11",
+      "tipo": "M",
+      "hora_inicio": "08:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-11-uci-T",
+      "fecha": "2026-10-11",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 2,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-11-soporte_avanzado-T",
+      "fecha": "2026-10-11",
+      "tipo": "T",
+      "hora_inicio": "15:00",
+      "duracion_horas": 7,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-11-uci-N",
+      "fecha": "2026-10-11",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci"
+      ],
+      "festivo": false
+    },
+    {
+      "id": "2026-10-11-soporte_avanzado-N",
+      "fecha": "2026-10-11",
+      "tipo": "N",
+      "hora_inicio": "22:00",
+      "duracion_horas": 10,
+      "cobertura_minima": 1,
+      "competencias_requeridas": [
+        "uci",
+        "soporte_avanzado"
+      ],
+      "festivo": false
+    }
+  ],
+  "restricciones": {
+    "descanso_minimo_horas": 12,
+    "descanso_tras_noche_horas": 24,
+    "max_noches_consecutivas": 2,
+    "max_dias_consecutivos": 5,
+    "peso_preferencias": 3,
+    "peso_equidad_horas": 1,
+    "peso_equidad_noches": 4,
+    "peso_equidad_festivos": 3
+  },
+  "historial": [
+    {
+      "enfermero_id": "ENF-02",
+      "turno": {
+        "id": "2026-10-04-uci-N",
+        "fecha": "2026-10-04",
+        "tipo": "N",
+        "hora_inicio": "22:00",
+        "duracion_horas": 10,
+        "cobertura_minima": 1,
+        "competencias_requeridas": [
+          "uci"
+        ],
+        "festivo": false
+      }
+    },
+    {
+      "enfermero_id": "ENF-10",
+      "turno": {
+        "id": "2026-10-04-uci-N",
+        "fecha": "2026-10-04",
+        "tipo": "N",
+        "hora_inicio": "22:00",
+        "duracion_horas": 10,
+        "cobertura_minima": 1,
+        "competencias_requeridas": [
+          "uci"
+        ],
+        "festivo": false
+      }
+    }
+  ]
+}

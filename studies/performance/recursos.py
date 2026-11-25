@@ -5,7 +5,6 @@ from ctypes import wintypes as w
 import os
 import platform
 import sys
-from pathlib import Path
 
 
 MIB = 1024 ** 2

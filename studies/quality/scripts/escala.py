@@ -1,14 +1,16 @@
 """Escenarios de escala con demanda diaria constante y datos ficticios."""
-from datetime import date, timedelta
 from copy import deepcopy
+from datetime import date, timedelta
 import json
 from pathlib import Path
 
-from app.backend.serialization import problema_desde_dict
+from app.backend.domain.models import ProblemaPlanificacion
+from app.backend.io.serialization import problema_desde_dict
 
 
-def instancia(dias, plantilla):
-    ejemplo = Path(__file__).resolve().parents[1] / "examples/urgencias_semana.json"
+def instancia(dias: int, plantilla: int) -> ProblemaPlanificacion:
+    """Amplía la semana ficticia a los días y al tamaño de plantilla indicados."""
+    ejemplo = Path(__file__).resolve().parents[3] / "examples" / "urgencias_semana.json"
     datos = json.loads(ejemplo.read_text(encoding="utf-8"))
     inicio = date.fromisoformat(datos["inicio"])
     datos["fin"] = (inicio + timedelta(days=dias - 1)).isoformat()

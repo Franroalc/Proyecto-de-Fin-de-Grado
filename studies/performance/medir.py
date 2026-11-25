@@ -16,14 +16,13 @@ import sys
 from time import perf_counter, perf_counter_ns, process_time, thread_time_ns
 from unittest.mock import patch
 
-from app.backend import genetic_algorithm as ag
-from app.backend import utils
-from app.backend.fitness import calcular_fitness, estado_dia
+from app.backend.algorithm import genetic_algorithm as ag, operators
+from app.backend.domain import fitness, models
 from .escenarios import ESCENARIOS, crear_escenario, verificar_escenario
 from .recursos import MAX_FASE, MAX_SEGUNDOS, LimiteProceso, asegurar_memoria, entorno
 
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parents[2]
 SEMILLAS = (42, 43, 44, 45, 46)
 METRICAS = (
     "pared_s", "ag_s", "cpu_s", "pico_mib", "inicializacion_s", "generacion_media_s",
@@ -42,7 +41,7 @@ class MedidorFitness:
     def medir(self, origen):
         def evaluar(individuo, problema):
             inicio = perf_counter_ns()
-            resultado = calcular_fitness(individuo, problema)
+            resultado = fitness.calcular_fitness(individuo, problema)
             tiempo = perf_counter_ns() - inicio
             datos = self.datos[origen]
             datos["llamadas"] += 1
@@ -68,7 +67,7 @@ def calidad(cromosoma, evaluacion, problema):
             if problema.inicio <= preferencia.fecha <= problema.fin:
                 total += 1
                 peso_total += preferencia.peso
-                if preferencia.tipo.value not in estado_dia(asignados[enfermero.id], preferencia.fecha):
+                if preferencia.tipo.value not in fitness.estado_dia(asignados[enfermero.id], preferencia.fecha):
                     incumplidas += 1
                     peso_incumplido += preferencia.peso
     blandas = evaluacion.desglose_blandas
@@ -112,7 +111,7 @@ def medir_ag(problema, caso):
         emitir("progreso", registro)
 
     with (patch.object(ag, "calcular_fitness", medidor.medir("poblacion")),
-          patch.object(utils, "calcular_fitness", medidor.medir("reparacion"))):
+          patch.object(operators, "calcular_fitness", medidor.medir("reparacion"))):
         inicio = perf_counter()
         cpu_inicio = process_time()
         resultado = ag.algoritmo_genetico(problema, config, informar=informar)
@@ -154,7 +153,7 @@ def perfilar(problema, caso, archivo):
     cpu_inicio = process_time()
     if caso["tipo"] == "perfil_reparacion":
         cromosoma = perfil.runcall(
-            utils.reparar, (None,) * len(problema.puestos), problema, Random(config.semilla),
+            operators.reparar, (None,) * len(problema.puestos), problema, Random(config.semilla),
         )
     else:
         cromosoma = perfil.runcall(ag.algoritmo_genetico, problema, config).cromosoma
@@ -179,7 +178,7 @@ def perfilar(problema, caso, archivo):
         "perfil_archivo": archivo.name, "perfil_reloj": reloj,
         "ag_s": pared, "cpu_s": cpu, "perfil_total_s": estadisticas.total_tt,
         "perfil_funciones": sorted(funciones, key=lambda f: -f["propio_s"]),
-        "mejor_fitness": calcular_fitness(cromosoma, problema).clave,
+        "mejor_fitness": fitness.calcular_fitness(cromosoma, problema).clave,
     }
 
 
@@ -219,7 +218,7 @@ def ejecutar_caso(caso, limite, salida):
     inicio = perf_counter()
     env = {**os.environ, "PYTHONHASHSEED": "0"}
     with subprocess.Popen(
-        [sys.executable, "-X", "utf8", "-m", "benchmarks.medir", "--worker",
+        [sys.executable, "-X", "utf8", "-m", "studies.performance.medir", "--worker",
          json.dumps(caso), str(archivo)],
         cwd=RAIZ, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         text=True, encoding="utf-8", creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS,
@@ -302,9 +301,8 @@ def guardar(registro, salida):
 
 
 def huellas():
-    archivos = sorted((RAIZ / "benchmarks").glob("*.py"))
-    archivos += [RAIZ / "app" / "backend" / f"{nombre}.py"
-                 for nombre in ("genetic_algorithm", "utils", "models", "fitness")]
+    archivos = sorted((RAIZ / "studies" / "performance").glob("*.py"))
+    archivos += [Path(modulo.__file__).resolve() for modulo in (ag, operators, models, fitness)]
     return {ruta.relative_to(RAIZ).as_posix(): hashlib.sha256(ruta.read_bytes()).hexdigest()
             for ruta in archivos}
 
@@ -340,7 +338,7 @@ def main():
     parser.add_argument("--fase", choices=("piloto-s", "piloto-escala", "bateria", "perfil"))
     parser.add_argument("--salida", type=Path)
     parser.add_argument("--presupuesto", type=int, default=MAX_FASE)
-    parser.add_argument("--plan", type=Path, default=RAIZ / "benchmarks" / "plan.json")
+    parser.add_argument("--plan", type=Path, default=RAIZ / "studies" / "performance" / "plan.json")
     parser.add_argument("--worker", nargs=2, metavar=("CASO", "PERFIL"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:

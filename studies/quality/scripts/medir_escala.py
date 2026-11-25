@@ -1,10 +1,10 @@
-"""Ejecutar con python -m experimentos.medir_escala."""
+"""Ejecutar con python -m studies.quality.scripts.medir_escala."""
 import csv
 from multiprocessing import get_context
 import sys
 from time import perf_counter
 
-from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
+from app.backend import ConfiguracionAG, algoritmo_genetico
 from .escala import instancia
 
 
@@ -15,7 +15,8 @@ def ejecutar(problema, conexion):
     conexion.close()
 
 
-def medir(dias, personas, limite):
+def medir(dias: int, personas: int, limite: float) -> tuple:
+    """Devuelve la fila de métricas del caso ejecutado en un proceso con plazo."""
     contexto = get_context("spawn")
     problema = instancia(dias, personas)
     lectura, escritura = contexto.Pipe(duplex=False)

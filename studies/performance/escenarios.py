@@ -1,12 +1,12 @@
 """Instancias sintéticas de urgencias y cuadrantes testigo para el benchmark."""
 
 from collections import Counter
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import date, time, timedelta
 from random import Random
 
-from app.backend.fitness import calcular_fitness
-from app.backend.models import (
+from app.backend.domain.fitness import calcular_fitness
+from app.backend.domain.models import (
     AsignacionHistorica, Ausencia, Contrato, Enfermero, MotivoAusencia,
     Preferencia, ProblemaPlanificacion, Restricciones, TipoTurno, Turno,
 )

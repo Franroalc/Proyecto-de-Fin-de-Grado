@@ -1,6 +1,6 @@
 # Rendimiento del planificador genético de enfermería
 
-Estudio realizado el 25 de noviembre de 2026 sobre el motor Python del TFG. Las instancias representan servicios de urgencias sintéticos con las familias de restricciones implementadas en el repositorio. Para trasladarlas a un centro concreto se necesitan sus dotaciones por turno, contratos, calendario, historial y reglas aplicables. [Modelo del repositorio](../documents/development/03_modelo_y_restricciones.md) · [Guía laboral del SAS](https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/profesionales/guia-laboral/jornadas-vacaciones-permisos-y-licencias)
+Estudio realizado el 25 de noviembre de 2026 sobre el motor Python del TFG. Las instancias representan servicios de urgencias sintéticos con las familias de restricciones implementadas en el repositorio. Para trasladarlas a un centro concreto se necesitan sus dotaciones por turno, contratos, calendario, historial y reglas aplicables. [Modelo del repositorio](../../documents/development/03_modelo_y_restricciones.md) · [Guía laboral del SAS](https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/profesionales/guia-laboral/jornadas-vacaciones-permisos-y-licencias)
 
 ## 1. Entorno y límites
 
@@ -17,7 +17,7 @@ El pico medido por el Job Object es memoria comprometida del proceso. La disponi
 
 ## 2. Diagnóstico del algoritmo
 
-El cromosoma es una tupla inmutable con un gen por plaza de cobertura. Cada gen contiene el ID de una de las `N` personas o `None`. Un turno con cobertura mínima de `c` genera `c` plazas. Con `Q` plazas, el espacio bruto es `(N + 1)^Q` y distingue las permutaciones de plazas idénticas. La reparación y las restricciones reducen los cuadrantes que se visitan. [models.py](../app/backend/models.py)
+El cromosoma es una tupla inmutable con un gen por plaza de cobertura. Cada gen contiene el ID de una de las `N` personas o `None`. Un turno con cobertura mínima de `c` genera `c` plazas. Con `Q` plazas, el espacio bruto es `(N + 1)^Q` y distingue las permutaciones de plazas idénticas. La reparación y las restricciones reducen los cuadrantes que se visitan. [models.py](../../app/backend/domain/models.py)
 
 | Parte | Implementación |
 | --- | --- |
@@ -30,7 +30,7 @@ El cromosoma es una tupla inmutable con un gen por plaza de cobertura. Cada gen 
 | Valores por defecto | 30 individuos, 50 generaciones además de la evaluación G0, 2 élites, torneo de 3 y paciencia de 15 generaciones. La semilla es opcional. |
 | Parada | Tope de generaciones, fitness `(0, 0)` o 15 generaciones consecutivas sin mejora estricta con la paciencia por defecto. Las élites se reutilizan como tuplas y se reevalúan en la siguiente generación. |
 
-La API de trabajos también aplica un plazo cooperativo, con 300 s por defecto. La batería llama al motor directamente y lo supervisa desde otro proceso con los plazos de la sección 1. [fitness.py](../app/backend/fitness.py) · [genetic_algorithm.py](../app/backend/genetic_algorithm.py) · [utils.py](../app/backend/utils.py) · [server.py](../app/backend/server.py)
+La API de trabajos también aplica un plazo cooperativo, con 300 s por defecto. La batería llama al motor directamente y lo supervisa desde otro proceso con los plazos de la sección 1. [fitness.py](../../app/backend/domain/fitness.py) · [genetic_algorithm.py](../../app/backend/algorithm/genetic_algorithm.py) · [operators.py](../../app/backend/algorithm/operators.py) · [server.py](../../app/backend/server.py)
 
 **Coste de una evaluación.** Sean `H` las asignaciones históricas, `Tᵢ` los turnos históricos y nuevos de la persona `i`, `Aᵢ` sus intervalos de ausencia y `Pᵢ` sus preferencias. Se recrean las plazas y los índices en `O(Q + N + H)`. Se recorre cada plaza ocupada y hasta `Aᵢ` ausencias de la persona asignada. Se ordenan los calendarios y las fechas de racha en hasta `O(Σ Tᵢ log(Tᵢ + 1))`. Se examinan parejas de turnos para detectar descansos y solapamientos. El recorrido puede cortar temprano, pero `todos[i + 1:]` crea una nueva sublista en cada iteración externa y ya implica `O(Σ Tᵢ²)` copias de referencias en conjunto. Las preferencias pueden recorrer todo el calendario de la persona, en hasta `O(Σ Pᵢ(Tᵢ + 1))`. Los tramos por medianoche y la acumulación horaria son lineales en turnos porque el modelo limita su duración a 24 horas. El evaluador materializa además los objetos de diagnóstico y los cuatro costes blandos.
 
@@ -121,7 +121,7 @@ El perfilador nativo `cProfile` se ejecutó por separado. El tiempo propio de un
 | `estado_dia`, tiempo acumulado | 10,49 % | 15,12 % | 17,54 % |
 | `ProblemaPlanificacion.puestos`, tiempo acumulado | 1,54 % | 1,07 % | 0,87 % |
 
-En la reparación de L se invocó `Turno.fin` 15,2 millones de veces, `Turno.inicio` 31,4 millones y `estado_dia` 1,37 millones. Precalcular los límites de los turnos y sus tramos ataca trabajo repetido presente en el perfil. Evitar las evaluaciones completas durante la reparación reduce además el recorrido de calendarios, las comprobaciones de preferencias y la reconstrucción de las plazas. [Evaluador](../app/backend/fitness.py) · [Propiedades del modelo](../app/backend/models.py)
+En la reparación de L se invocó `Turno.fin` 15,2 millones de veces, `Turno.inicio` 31,4 millones y `estado_dia` 1,37 millones. Precalcular los límites de los turnos y sus tramos ataca trabajo repetido presente en el perfil. Evitar las evaluaciones completas durante la reparación reduce además el recorrido de calendarios, las comprobaciones de preferencias y la reconstrucción de las plazas. [Evaluador](../../app/backend/domain/fitness.py) · [Propiedades del modelo](../../app/backend/domain/models.py)
 
 El primer intento con reloj CPU usó la configuración S completa de la batería y se interrumpió a los 35 s por la sobrecarga de instrumentación. La repetición con el alcance del perfil S de pared terminó en 12,19 s. Pilotos, batería y perfiles sumaron **15 min 35 s** de tiempo medido, incluido el intento interrumpido. Los tiempos de escalabilidad se obtuvieron en las ejecuciones de la batería.
 
@@ -150,11 +150,11 @@ Los impactos son hipótesis. La referencia para aceptar cada cambio es el coste 
 Desde la raíz del repositorio en Windows con Python 3.11 o posterior. Para replicar las trazas de esta máquina se utilizó CPython 3.14.7 de 64 bits y se fija `PYTHONHASHSEED=0` en los procesos hijos. Cada destino debe ser un directorio nuevo.
 
 ```powershell
-python -m benchmarks.medir --fase piloto-s --salida output/bench-piloto-s --presupuesto 25
-python -m benchmarks.medir --fase piloto-escala --salida output/bench-piloto-escala --presupuesto 135
-python -m benchmarks.medir --fase bateria --salida output/bench-bateria --presupuesto 720
-python -m benchmarks.medir --fase perfil --salida output/bench-perfil --presupuesto 145
-python -m benchmarks.medir --fase perfil --plan benchmarks/plan_perfil_cpu.json --salida output/bench-perfil-cpu --presupuesto 30
+python -m studies.performance.medir --fase piloto-s --salida output/bench-piloto-s --presupuesto 25
+python -m studies.performance.medir --fase piloto-escala --salida output/bench-piloto-escala --presupuesto 135
+python -m studies.performance.medir --fase bateria --salida output/bench-bateria --presupuesto 720
+python -m studies.performance.medir --fase perfil --salida output/bench-perfil --presupuesto 145
+python -m studies.performance.medir --fase perfil --plan studies/performance/plan_perfil_cpu.json --salida output/bench-perfil-cpu --presupuesto 30
 ```
 
 La serie original de perfiles devuelve código 1 si alguno alcanza su límite. El JSON conserva ese estado junto con los perfiles completos.

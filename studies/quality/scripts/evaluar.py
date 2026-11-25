@@ -1,19 +1,24 @@
-"""Ejecutar desde la raíz con python -m experimentos.evaluar."""
+"""Ejecutar desde la raíz con python -m studies.quality.scripts.evaluar."""
+import argparse
 import csv
 import sys
 from random import Random
 from time import perf_counter
 
-from app.backend.fitness import calcular_fitness
-from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
-from app.backend.utils import generar_poblacion
-from .escenarios import escenarios
+from app.backend import ConfiguracionAG, algoritmo_genetico
+from app.backend.algorithm.operators import generar_poblacion
+from app.backend.domain.fitness import calcular_fitness
+from .escenarios import escenarios, escenarios_exigentes
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Comparar dos métodos de planificación semanal")
+    parser.add_argument("--exigentes", action="store_true",
+                        help="evaluar la serie de urgencias y UCI con múltiples puestos por turno")
+    args = parser.parse_args()
     salida = csv.writer(sys.stdout, lineterminator="\n")
     salida.writerow(("escenario", "semilla", "metodo", "construcciones", "duras", "coste_blando", "segundos"))
-    for nombre, problema in escenarios():
+    for nombre, problema in (escenarios_exigentes() if args.exigentes else escenarios()):
         for semilla in range(42, 47):
             config = ConfiguracionAG(tam_poblacion=10, generaciones=10, semilla=semilla)
             resultado = algoritmo_genetico(problema, config)
