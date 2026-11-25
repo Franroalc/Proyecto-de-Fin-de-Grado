@@ -1,11 +1,11 @@
 """Evaluación explicable: cualquier solución factible precede a una inviable."""
 
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
-from .models import Cromosoma, ProblemaPlanificacion, TipoTurno, Turno
+from .models import ProblemaPlanificacion, TipoTurno, Turno
 
 
 @dataclass(frozen=True)
@@ -37,11 +37,7 @@ class Evaluacion:
 
 def tramos_diarios(turno: Turno) -> Iterator[tuple[date, float]]:
     """Devuelve una pareja de fecha y horas trabajadas por cada día del turno."""
-    cursor = turno.inicio
-    while cursor < turno.fin:
-        fin = min(turno.fin, datetime.combine(cursor.date() + timedelta(days=1), time()))
-        yield cursor.date(), (fin - cursor).total_seconds() / 3600
-        cursor = fin
+    return iter(turno.tramos)
 
 
 def estado_dia(turnos: list[Turno], fecha: date) -> list[str]:
@@ -55,7 +51,7 @@ def estado_dia(turnos: list[Turno], fecha: date) -> list[str]:
     return [TipoTurno.DESCANSO.value]
 
 
-def calcular_fitness(individuo: Cromosoma, problema: ProblemaPlanificacion) -> Evaluacion:
+def calcular_fitness(individuo: Sequence[str | None], problema: ProblemaPlanificacion) -> Evaluacion:
     """Evalúa un gen por plaza con las reglas y el historial del problema.
 
     Devuelve los incumplimientos y el coste blando. Si la longitud o los IDs

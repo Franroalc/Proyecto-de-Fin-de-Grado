@@ -80,12 +80,15 @@ def algoritmo_genetico(
     progreso = []
     mejor_clave = None
     estancamiento = 0
+    cache: dict[Cromosoma, Evaluacion] = {}
     for generacion in range(config.generaciones + 1):
         evaluaciones = []
         for individuo in poblacion:
             if comprobar:
                 comprobar()
-            evaluaciones.append(calcular_fitness(individuo, problema))
+            if individuo not in cache:
+                cache[individuo] = calcular_fitness(individuo, problema)
+            evaluaciones.append(cache[individuo])
         orden = sorted(range(len(poblacion)), key=lambda i: evaluaciones[i].clave)
         mejor = poblacion[orden[0]]
         evaluacion = evaluaciones[orden[0]]
@@ -100,6 +103,7 @@ def algoritmo_genetico(
         if generacion == config.generaciones or evaluacion.clave == (0, 0) or estancamiento >= config.paciencia:
             break
         nueva = [poblacion[i] for i in orden[:config.elitismo]]
+        cache = {individuo: cache[individuo] for individuo in nueva}
         while len(nueva) < config.tam_poblacion:
             padre = seleccion_torneo(poblacion, evaluaciones, rng, config.tam_torneo)
             madre = seleccion_torneo(poblacion, evaluaciones, rng, config.tam_torneo)

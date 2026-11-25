@@ -1,9 +1,13 @@
 """Entidades inmutables del planificador. Las políticas del centro son datos."""
 
+from bisect import bisect_left
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from enum import Enum
+from functools import cached_property
 from math import isfinite
+from types import MappingProxyType
 
 
 def validar_numero(valor: float, nombre: str, minimo: float = 0) -> None:
@@ -140,17 +144,28 @@ class Turno:
         if self.hora_inicio.tzinfo is not None:
             raise ValueError("Esta versión utiliza horarios civiles locales sin zona horaria")
 
-    @property
+    @cached_property
     def inicio(self) -> datetime:
         return datetime.combine(self.fecha, self.hora_inicio)
 
-    @property
+    @cached_property
     def fin(self) -> datetime:
         return self.inicio + timedelta(hours=self.duracion_horas)
 
-    @property
+    @cached_property
     def es_noche(self) -> bool:
         return self.tipo == TipoTurno.NOCHE or self.cuenta_como_noche
+
+    @cached_property
+    def tramos(self) -> tuple[tuple[date, float], ...]:
+        """Horas civiles por fecha, compartidas por todas las plazas del turno."""
+        cursor = self.inicio
+        resultado = []
+        while cursor < self.fin:
+            fin = min(self.fin, datetime.combine(cursor.date() + timedelta(days=1), time()))
+            resultado.append((cursor.date(), (fin - cursor).total_seconds() / 3600))
+            cursor = fin
+        return tuple(resultado)
 
 
 @dataclass(frozen=True)
@@ -213,10 +228,25 @@ class ProblemaPlanificacion:
                 raise ValueError("Asignación histórica duplicada")
             claves_historial.add(clave)
 
-    @property
+    @cached_property
     def puestos(self) -> tuple[Turno, ...]:
         """Un gen por plaza requerida, con orden estable de entrada."""
         return tuple(t for t in self.turnos for _ in range(t.cobertura_minima))
+
+    @cached_property
+    def candidatos_por_turno(self) -> Mapping[str, tuple[Enfermero, ...]]:
+        return MappingProxyType({
+            t.id: tuple(e for e in self.enfermeros if t.competencias_requeridas <= e.competencias
+                        and not any(a.afecta(t) for a in e.ausencias))
+            for t in self.turnos if t.cobertura_minima
+        })
+
+    @cached_property
+    def rangos_solapamiento(self) -> Mapping[str, tuple[int, int]]:
+        """Para el turno i, los posteriores con índice j < fin_exclusivo solapan."""
+        orden = sorted((t for t in self.turnos if t.cobertura_minima), key=lambda t: (t.inicio, t.id))
+        inicios = [t.inicio for t in orden]
+        return MappingProxyType({t.id: (i, bisect_left(inicios, t.fin)) for i, t in enumerate(orden)})
 
 
 Cromosoma = tuple[str | None, ...]

@@ -54,21 +54,28 @@ def reparar(
     orden = list(range(len(puestos)))
     rng.shuffle(orden)
     carga = {e.id: 0.0 for e in problema.enfermeros}
+    ocupados = {e.id: [] for e in problema.enfermeros}
+    # En el cromosoma vacío solo se diagnostican vacantes: el historial es fijo.
+    base = len(puestos)
     for i in orden:
         if comprobar:
             comprobar()
         turno = puestos[i]
-        candidatos = [e for e in problema.enfermeros
-                      if turno.competencias_requeridas <= e.competencias
-                      and not any(a.afecta(turno) for a in e.ausencias)]
+        candidatos = list(problema.candidatos_por_turno[turno.id])
+        indice, fin = problema.rangos_solapamiento[turno.id]
         rng.shuffle(candidatos)
         candidatos.sort(key=lambda e: (e.id != individuo[i], carga[e.id] / e.contrato.fraccion_jornada))
-        base = len(calcular_fitness(tuple(solucion), problema).incumplimientos)
         for enfermero in candidatos:
             if comprobar:
                 comprobar()
+            asignados = ocupados[enfermero.id]
+            if any(anterior <= indice < limite or indice <= anterior < fin for anterior, limite in asignados):
+                continue
             solucion[i] = enfermero.id
-            if len(calcular_fitness(tuple(solucion), problema).incumplimientos) < base:
+            fallos = len(calcular_fitness(solucion, problema).incumplimientos)
+            if fallos < base:
+                base = fallos
+                asignados.append((indice, fin))
                 carga[enfermero.id] += turno.duracion_horas
                 break
             solucion[i] = None

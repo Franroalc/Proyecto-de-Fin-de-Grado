@@ -164,3 +164,21 @@ Se comprobó la correspondencia de filas entre CSV y JSON, la monotonía de la c
 - [Batería en CSV](datos/bateria/resultados.csv) y [JSON con metadatos, historial, máximos y agregados](datos/bateria/resultados.json).
 - [Perfiles de pared en JSON](datos/perfil/resultados.json) y [perfil complementario con reloj CPU](datos/perfil-cpu/resultados.json). Los archivos `.prof` de ambos directorios se pueden abrir con `python -m pstats ruta/al/archivo.prof`.
 - [Script de ejecución](medir.py) y [límites de recursos](recursos.py).
+
+## 10. Primera implementación y comparación por fases
+
+Se repitieron los pilotos anteriores con semilla 41, CPython 3.14.7 y el supervisor del estudio. La fase 0 corresponde al motor de referencia y la fase 1 incorpora preprocesado, reutilización del recuento duro en reparación y caché de población. Cada celda de rendimiento muestra fase 0 → fase 1. Los tiempos corresponden a una ejecución por configuración.
+
+| Piloto (población, generaciones tras G0) | G0, s | Media G1+, s | Llamadas totales | Desde reparación | Pico, MiB | Fitness final en ambas fases |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S (3, 4) | 0,911 → 0,297 | 0,511 → 0,134 | 2.742 → 1.478 | 2.727 → 1.467 | 20,89 → 20,80 | (0, 122,271605) |
+| M (2, 1) | 14,540 → 4,379 | 4,881 → 1,298 | 4.083 → 2.350 | 4.079 → 2.347 | 21,04 → 21,37 | (0, 546,622166) |
+| L (2, 0) | 73,108 → 22,297 | — | 6.689 → 3.904 | 6.687 → 3.902 | 21,54 → 21,45 | (0, 1.222,429141) |
+
+En L, los dos individuos de G0 requirieron **3.343,5 → 1.951 evaluaciones completas por reparación** en promedio. Las tres trazas por generación, el desglose blando final y la cobertura coincidieron exactamente. Los JSON conservan las configuraciones, los valores sin redondear y las huellas del código. [S base](datos/fase0-s/resultados.json) · [S optimizado](datos/fase1-s/resultados.json) · [M y L base](datos/fase0-escala/resultados.json) · [M y L optimizados](datos/fase1-escala/resultados.json)
+
+**Equivalencia de la reparación.** El cuadrante vacío tiene una infracción por plaza. El evaluador cuenta las infracciones de historial únicamente cuando afectan a asignaciones actuales. Una inserción rellena una sola vacante, por lo que la primera infracción adicional basta para impedir una mejora estricta. Por inducción, el estado aceptado solo contiene infracciones de cobertura. Un solapamiento con un turno ya asignado permite descartar el intento. En los demás intentos se consulta el oráculo sobre la lista provisional, que solo se modifica nuevamente cuando ha terminado la evaluación. Al aceptar se guarda el recuento devuelto y al rechazar se restaura la vacante. La comparación conserva el criterio estricto original.
+
+**Datos compartidos.** Cada turno conserva su inicio, fin, clasificación nocturna y tramos civiles. La instancia conserva sus plazas, los candidatos en el orden de la plantilla y los rangos de solapamiento. Para cada turno ordenado por inicio e identificador, la búsqueda binaria del primer inicio igual o posterior a su fin delimita los solapamientos posteriores, incluidas las guardias que contienen otros turnos. Se baraja una copia privada de los candidatos en cada visita. La caché de evaluaciones usa la tupla completa como clave y contiene como máximo una población de cromosomas distintos. Al formar otra generación solo se retienen las evaluaciones de las élites. Los torneos consultan las puntuaciones de la población.
+
+**Verificación.** En cada fase pasaron 37 pruebas de Python y cuatro recorridos de navegador. La suite fija el cromosoma, la traza y las penalizaciones de la instancia semanal. Una comparación diferencial con 60 semillas reproduce también el estado del generador aleatorio tras reparar en el cambio de año, con guardia, historial, noche y cobertura múltiple. El cuerpo de `calcular_fitness` conserva las reglas y los diagnósticos de referencia. El siguiente punto de comparación para el verificador incremental son las 1.951 consultas completas por reparación de L. La recalibración de operadores requiere medir calidad a tiempo fijo y con varias semillas.
