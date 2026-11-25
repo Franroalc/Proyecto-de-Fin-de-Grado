@@ -4,7 +4,11 @@
 
 El 20 de noviembre de 2026 se superaron 34 pruebas con `python -m unittest discover -s tests -q`. La nueva prueba HTTP comprueba cancelación, límite de tiempo y reutilización del motor. El inventario de 33 pruebas y la evidencia de septiembre se conservan como registro histórico.
 
-Las mediciones de escala y el perfil del evaluador se describen en [los experimentos](../../experimentos/README.md). Las pruebas de navegador y el protocolo con participantes se recogen en la [validación de la interfaz](10_validacion_interfaz.md).
+El 25 de noviembre de 2026, tras reorganizar los módulos, se superaron 35 pruebas de Python y cuatro de Chromium. La corrida de la CLI con semilla 42 conservó las 21 asignaciones, los cero incumplimientos duros, el coste blando 2,6875 y las 24 generaciones de la línea base. El JSON completo coincidió salvo en la duración.
+
+Las 60 ejecuciones de calidad y los seis casos de escala reprodujeron todos los campos de los CSV históricos salvo el tiempo. El piloto S y el perfil de CPU para S completaron la ejecución y reprodujeron el fitness registrado.
+
+Las comparaciones de calidad y las mediciones de escala se describen en [los estudios de calidad](../../studies/quality/README.md). El estudio de tiempo y memoria está en el [informe de rendimiento](../../studies/performance/INFORME_RENDIMIENTO.md). Las pruebas de navegador y el protocolo con participantes se recogen en la [validación de la interfaz](10_validacion_interfaz.md).
 
 ## 1. Niveles de verificación
 

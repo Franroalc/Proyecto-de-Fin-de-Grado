@@ -14,30 +14,37 @@ flowchart TB
     CLI[main.py: CLI] --> JSON[serialization.py]
     HTTP --> JSON
     HTTP --> AG[genetic_algorithm.py]
+    HTTP --> JOBS[trabajos.py]
+    JOBS --> AG
+    HTTP --> REC[recuperacion.py]
+    REC --> EVAL[fitness.py]
+    REC --> JSON
     CLI --> AG
     JSON --> MODELO[models.py]
-    AG --> OPS[utils.py]
-    AG --> EVAL[fitness.py]
+    AG --> OPS[operators.py]
+    AG --> EVAL
     OPS --> EVAL
     EVAL --> MODELO
     JSON --> RESULTADO[JSON y calendario]
 ```
 
-El diagrama muestra responsabilidades principales, no todos los imports. Por ejemplo, `serialization.py` también utiliza `estado_dia` y el tipo `ResultadoAG`. No existe un servidor de base de datos ni un servicio independiente de optimización.
+La capa `algorithm/` depende de `domain/`. Los adaptadores de `io/` utilizan el dominio y los tipos del algoritmo. La CLI y la API reúnen estas piezas para ejecutar el flujo de planificación.
 
 ## 2. Responsabilidad por archivo
 
 | Archivo | Responsabilidad | Elementos principales |
 | --- | --- | --- |
-| [models.py](../../app/backend/models.py) | Datos e invariantes del dominio | `Contrato`, `Enfermero`, `Turno`, `ProblemaPlanificacion` |
-| [fitness.py](../../app/backend/fitness.py) | Evaluación y representación diaria | `calcular_fitness`, `tramos_diarios`, `estado_dia` |
-| [utils.py](../../app/backend/utils.py) | Operadores de búsqueda | `seleccion_torneo`, `cruce`, `mutacion`, `reparar`, `generar_poblacion` |
-| [genetic_algorithm.py](../../app/backend/genetic_algorithm.py) | Coordinación evolutiva y resultados | `ConfiguracionAG`, `ProgresoGeneracion`, `ResultadoAG`, `algoritmo_genetico` |
-| [serialization.py](../../app/backend/serialization.py) | Frontera JSON y archivos | `problema_desde_dict`, `cargar_problema`, `resultado_a_dict`, `guardar_resultado` |
+| [models.py](../../app/backend/domain/models.py) | Datos e invariantes del dominio | `Contrato`, `Enfermero`, `Turno`, `ProblemaPlanificacion` |
+| [fitness.py](../../app/backend/domain/fitness.py) | Evaluación y representación diaria | `calcular_fitness`, `tramos_diarios`, `estado_dia` |
+| [operators.py](../../app/backend/algorithm/operators.py) | Operadores de búsqueda | `seleccion_torneo`, `cruce`, `mutacion`, `reparar`, `generar_poblacion` |
+| [genetic_algorithm.py](../../app/backend/algorithm/genetic_algorithm.py) | Coordinación evolutiva y resultados | `ConfiguracionAG`, `ProgresoGeneracion`, `ResultadoAG`, `algoritmo_genetico` |
+| [serialization.py](../../app/backend/io/serialization.py) | Frontera JSON y archivos | `problema_desde_dict`, `cargar_problema`, `resultado_a_dict`, `guardar_resultado` |
+| [recuperacion.py](../../app/backend/io/recuperacion.py) | Lectura de resultados archivados | `recuperar_ejecucion` |
 | [main.py](../../app/backend/main.py) | Argumentos y códigos de salida CLI | `main` |
 | [__main__.py](../../app/backend/__main__.py) | Ejecución del paquete | Delega en `main` |
 | [__init__.py](../../app/backend/__init__.py) | Exportaciones públicas del paquete | Tipos principales y `algoritmo_genetico` |
 | [server.py](../../app/backend/server.py) | Rutas HTTP y distribución estática | `Handler`, `MAX_BODY`, `OPTIMIZER_LOCK` |
+| [trabajos.py](../../app/backend/trabajos.py) | Hilo de cálculo, progreso y cancelación | `Trabajo`, `iniciar`, `consultar` |
 | [main.jsx](../../app/frontend/src/main.jsx) | Estado y pantallas del navegador | `App`, `NumberField`, `download` |
 | [api.js](../../app/frontend/src/api.js) | Peticiones y errores del cliente | `api` |
 | [styles.css](../../app/frontend/src/styles.css) | Presentación y adaptación de pantalla | Rejillas, tabla, estados de turno y consultas de medios |

@@ -1,66 +1,45 @@
 # Planificación de enfermería de urgencias del SAS
 
-Modelo de dominio, evaluación de restricciones, algoritmo genético, API local e
-interfaz React. Python 3.11 o superior para el backend, sin dependencias externas.
-El frontend requiere Node.js y npm para compilar.
+Turnia genera cuadrantes de enfermería a partir de la demanda de cobertura, la
+plantilla, su disponibilidad, los contratos y las reglas del centro. El problema
+puede prepararse en la interfaz web o en un archivo JSON.
 
-## Convención de commits
+La CLI y la API HTTP convierten la entrada JSON al mismo modelo de dominio. El
+algoritmo genético construye y compara cuadrantes con el evaluador de
+restricciones. El resultado se exporta como JSON y Turnia permite consultar el
+calendario por semanas y descargarlo como PDF o ZIP.
 
-Todos los commits del proyecto deben llevar un título en inglés con el formato
-`tipo: descripción`. Escribe el tipo en minúsculas y empieza la descripción
-con un verbo en imperativo, como en `feat: export weekly shift calendars as PDF`.
-Usa un tipo acorde con el cambio, por ejemplo `feat` para funcionalidades,
-`fix` para correcciones, `test` para pruebas y `docs` para documentación.
-Antes de publicar una rama, revisa sus commits y corrige los títulos que
-incumplan esta convención.
+## Requisitos e instalación
 
-## Documentación para la memoria del TFG
+Ejecuta los comandos de PowerShell desde la raíz del repositorio, donde están
+`pyproject.toml` y `app/`.
 
-La [guía técnica de implementación](documents/development/README.md) desarrolla
-el alcance y los requisitos, la arquitectura, el modelo temporal, las restricciones,
-la formulación matemática, los operadores genéticos y la reparación, los contratos
-JSON/HTTP, la interfaz y los procedimientos de instalación y mantenimiento.
+- Python 3.11 o superior. La CLI, la API y los estudios de calidad usan la
+  biblioteca estándar y se ejecutan directamente desde el repositorio.
+- Node.js 20 o 22 en adelante y npm para compilar el frontend y ejecutar Playwright.
+- El estudio de rendimiento requiere Windows y al menos 4 GiB libres de RAM y
+  de memoria comprometible antes de cada ejecución.
 
-Incluye diagramas, referencias al código, trazabilidad de las pruebas de Python y Chromium,
-una ejecución de referencia conservada como evidencia y un protocolo de evaluación
-experimental. La [guía de redacción](documents/development/09_guia_para_la_memoria.md)
-relaciona estos documentos con los capítulos de la plantilla LaTeX y señala los
-aspectos pendientes de completar para la memoria.
-
-## Aplicación web
+Instala las dependencias web fijadas en el archivo de bloqueo y compila la interfaz.
 
 ```powershell
-cd app/frontend
-npm install
-npm run build
-cd ../..
-python -m app.backend.server
+npm --prefix app/frontend ci
+npm --prefix app/frontend run build
 ```
 
-Abrir http://127.0.0.1:8000. Permite editar datos, generar cuadrantes y exportar
-resultados. Para desarrollo con Vite y detalles del contrato HTTP, consultar
-[app/frontend/README.md](app/frontend/README.md).
-
-Turnia permite editar plantilla, competencias, disponibilidad, coberturas e historial mediante formularios o JSON. La búsqueda muestra el progreso y admite cancelación y tiempo máximo. El cuadrante se consulta por bloques de hasta siete días y se descarga como PDF o como ZIP con todos los PDF semanales. La entrada y el resultado también se exportan en JSON.
-
-Los [experimentos reproducibles](experimentos/README.md) incluyen comparaciones semanales y mediciones de escala de 7, 30 y 365 días.
-
-## Ejecutar
-
-Desde PowerShell, en la raíz del proyecto:
+## Ejecutar por línea de comandos
 
 ```powershell
-Set-Location 'F:\Proyectos\TFG\Proyecto-de-Fin-de-Grado'
-python -m app.backend --semilla 42
-python -m unittest discover -s tests -v
+python -m app.backend --semilla 42 --salida output/cuadrante.json
+python -m app.backend --help
 ```
 
-La primera orden lee `examples/urgencias_semana.json` y escribe
-`output/cuadrante.json`. El ejemplo contiene datos ficticios: ocho enfermeros,
-uno a media jornada, una ausencia por vacaciones, una preferencia de libranza
-y 21 plazas M/T/N del 14 al 20 de septiembre de 2026.
+La primera orden lee `examples/urgencias_semana.json` y escribe el resultado
+en `output/cuadrante.json`. El ejemplo ficticio incluye ocho enfermeros y 21
+plazas de mañana, tarde y noche para una semana.
 
-Para otro horizonte y parámetros:
+Usa `--entrada` para indicar otro archivo y las opciones de la CLI para ajustar
+los parámetros de búsqueda.
 
 ```powershell
 python -m app.backend --entrada examples/urgencias_semana.json --salida output/cuadrante.json --poblacion 30 --generaciones 50 --elitismo 2 --torneo 3 --cruce 0.85 --mutacion 0.08 --paciencia 15 --semilla 42
@@ -72,38 +51,90 @@ también exportan su diagnóstico. No se afirma que sean matemáticamente imposi
 La misma entrada, configuración y semilla reproducen el cromosoma y su evolución
 en el mismo entorno; el tiempo de ejecución varía.
 
+## Ejecutar la aplicación web
+
+```powershell
+python -m app.backend.server
+```
+
+Abre [Turnia en el puerto 8000](http://127.0.0.1:8000) tras compilar la interfaz.
+Puedes editar la entrada, seguir el progreso de la búsqueda, cancelarla y
+exportar el cuadrante. Para desarrollo con Vite y detalles de la API, consulta
+la [guía del frontend](app/frontend/README.md).
+
+## Ejecutar las pruebas
+
+```powershell
+python -m unittest discover -s tests -v
+npm --prefix app/frontend exec -- playwright install chromium --only-shell
+npm --prefix app/frontend run build
+npm --prefix app/frontend run test:e2e
+```
+
+`unittest` cubre el dominio, el algoritmo, la CLI y la API HTTP local.
+Playwright arranca el servidor en el puerto 18765 y prueba los recorridos en
+Chromium sobre la versión compilada.
+
+## Ejecutar los estudios
+
+```powershell
+New-Item -ItemType Directory -Force output | Out-Null
+python -m studies.quality.scripts.evaluar > output/calidad-base.csv
+python -m studies.quality.scripts.evaluar --exigentes > output/calidad-exigentes.csv
+python -m studies.quality.scripts.medir_escala > output/escala.csv
+python -m studies.performance.medir --fase piloto-s --salida output/rendimiento-piloto --presupuesto 25
+```
+
+Las tres primeras mediciones emiten CSV. La última escribe CSV y JSON en un
+directorio de salida nuevo. Los escenarios y presupuestos se describen en la
+[guía de calidad y escala](studies/quality/README.md) y las fases de batería
+y perfilado en el [informe de rendimiento](studies/performance/INFORME_RENDIMIENTO.md).
+
 ## Estructura
 
 ```text
 app/
   backend/
-    models.py             Entidades y validación
-    fitness.py            Restricciones y evaluación explicable
-    utils.py              Inicialización, torneo, cruce, mutación y reparación
-    genetic_algorithm.py  Bucle evolutivo, elitismo y parada
-    serialization.py      Entrada y salida JSON
-    main.py               CLI
-    __main__.py           Punto de entrada del paquete
-    server.py             API HTTP y servidor local del frontend
-  frontend/               Interfaz React con Vite
+    algorithm/            Búsqueda y operadores genéticos
+      genetic_algorithm.py  Configuración, evolución, elitismo y parada
+      operators.py           Inicialización, torneo, cruce, mutación y reparación
+    domain/               Entidades y reglas de planificación
+      models.py             Modelo e invariantes
+      fitness.py            Restricciones, coste y estados diarios
+    io/                   Adaptadores JSON
+      serialization.py      Problemas de entrada y resultados de salida
+      recuperacion.py       Reconstrucción de ejecuciones guardadas
+    __init__.py           API Python del paquete
+    __main__.py, main.py  Entrada y argumentos de la CLI
+    server.py, trabajos.py  API local, archivos web y control de trabajos
+  frontend/
+    src/                  Interfaz React, calendarios y exportación
+    e2e/                  Pruebas de navegador con Playwright
 examples/
   urgencias_semana.json   Datos ficticios y política de demostración
 tests/
   test_planificador.py    Pruebas unitarias y de integración
   test_api.py             Pruebas del contrato HTTP con servidor real
 documents/
-  development/           Documentación técnica extensa y guía para la memoria
-    evidencias/           Resultado de referencia y manifiesto de verificación
-  considerations/        Propuesta y enunciado originales
-  memory/                Memoria original
-  references/            Bibliografía y manuales originales
-output/                   Resultados generados, excluidos de Git
-pyproject.toml            Metadatos del paquete
+  development/            Guía técnica, trazabilidad y evidencias de verificación
+  considerations/         Propuesta y enunciado originales
+  memory/                 Fuentes LaTeX de la memoria
+  references/             Bibliografía y manuales
+studies/
+  quality/                Comparación de métodos y estudio de escala
+    scripts/                Generadores y comandos de medición
+    scenarios/json/         Instancias importables
+    results/                CSV históricos
+  performance/            Banco de rendimiento, planes e informe
+    datos/                  Resultados y perfiles históricos
+output/                   Salida temporal de la aplicación, excluida de Git
+pyproject.toml            Metadatos y requisitos del paquete Python
 ```
 
-Se adapta el prototipo existente de `app/backend` al dominio de enfermería.
-La API anterior basada en `Medico` y días numéricos se sustituye por `Enfermero`,
-fechas reales y `ProblemaPlanificacion`. Ejecutar como paquete con `python -m`.
+La [guía técnica de implementación](documents/development/README.md) detalla
+arquitectura, dominio, algoritmo, contratos JSON/HTTP, interfaz y pruebas. La
+[guía de redacción](documents/development/09_guia_para_la_memoria.md) relaciona
+estos documentos con los capítulos de la memoria.
 
 ## Modelo de entrada
 
@@ -194,5 +225,11 @@ Pendiente para fases posteriores: validación del perfil del centro, descanso
 semanal por ventanas y descansos compensatorios, cómputos retribuidos de permisos,
 reglas específicas de rotación y libranzas, cambios de hora y persistencia.
 Esta versión utiliza horas civiles locales sin zona horaria y
-no contabiliza ajustes de horario de verano. El evaluador y la reparación
-priorizan claridad; falta medir y optimizar el rendimiento mensual/anual.
+no contabiliza ajustes de horario de verano. El informe de rendimiento registra
+mediciones mensuales y anuales y localiza el coste de la evaluación y la reparación.
+
+## Convención de commits
+
+Los títulos de commit se escriben en inglés con el formato `tipo: descripción`.
+Usa un tipo en minúsculas y un verbo en imperativo, como en
+`docs: explain benchmark commands`. Revisa los títulos antes de publicar una rama.

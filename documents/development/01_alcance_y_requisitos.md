@@ -49,7 +49,7 @@ La numeración siguiente se introduce para facilitar la trazabilidad de la memor
 | RF-12 | Importar y exportar la instancia JSON | `App.apply`, `download`, API de validación | Importación y descarga del resultado cubiertas en Chromium |
 | RF-13 | Conservar resultados incompletos con diagnóstico | Estado `sin_solucion_factible_encontrada` | `test_instancia_imposible_se_reporta`, `test_infeasible_is_a_result` |
 
-Código de referencia: [modelo](../../app/backend/models.py), [evaluador](../../app/backend/fitness.py), [optimizador](../../app/backend/genetic_algorithm.py), [frontend](../../app/frontend/src/main.jsx), [pruebas de dominio](../../tests/test_planificador.py) y [pruebas HTTP](../../tests/test_api.py).
+Código de referencia: [modelo](../../app/backend/domain/models.py), [evaluador](../../app/backend/domain/fitness.py), [optimizador](../../app/backend/algorithm/genetic_algorithm.py), [frontend](../../app/frontend/src/main.jsx), [pruebas de dominio](../../tests/test_planificador.py) y [pruebas HTTP](../../tests/test_api.py).
 
 La interfaz también permite fijar un plazo de 1 a 3600 segundos, usar formularios para disponibilidad, turnos e historial y descargar el calendario como PDF o ZIP de PDF semanales. El [manual de uso](06_interfaz_y_manual.md) recoge los recorridos y [el contrato de la API](05_datos_api_y_cli.md) describe los estados de ejecución.
 
@@ -85,7 +85,7 @@ Si hay vacantes, el usuario revisa su diagnóstico, la disponibilidad y los lím
 
 ## 7. Alcance excluido
 
-No se implementan base de datos, autenticación, edición manual de asignaciones finales, publicación de cuadrantes, notificaciones, intercambio de turnos, integración con sistemas de personal ni auditoría persistente. La carpeta `app/database` contiene únicamente un marcador.
+No se implementan base de datos, autenticación, edición manual de asignaciones finales, publicación de cuadrantes, notificaciones, intercambio de turnos, integración con sistemas de personal ni auditoría persistente.
 
 No se modelan el derecho a permisos, su saldo, el cómputo retribuido de ausencias, descansos compensatorios, reglas completas de fines de semana, descanso semanal por ventanas o cambios de hora. Las ausencias llegan autorizadas y se utilizan como indisponibilidad.
 

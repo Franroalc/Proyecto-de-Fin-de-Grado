@@ -2,7 +2,7 @@
 
 [Índice](README.md) · [Datos, API y CLI](05_datos_api_y_cli.md)
 
-Fuentes: [genetic_algorithm.py](../../app/backend/genetic_algorithm.py), [utils.py](../../app/backend/utils.py) y [fitness.py](../../app/backend/fitness.py).
+Fuentes: [genetic_algorithm.py](../../app/backend/algorithm/genetic_algorithm.py), [operators.py](../../app/backend/algorithm/operators.py) y [fitness.py](../../app/backend/domain/fitness.py).
 
 ## 1. Enfoque y representación
 

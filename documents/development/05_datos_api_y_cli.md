@@ -2,7 +2,7 @@
 
 [Índice](README.md) · [Interfaz](06_interfaz_y_manual.md)
 
-Fuentes: [serialization.py](../../app/backend/serialization.py), [server.py](../../app/backend/server.py) y [main.py](../../app/backend/main.py).
+Fuentes: [serialization.py](../../app/backend/io/serialization.py), [server.py](../../app/backend/server.py) y [main.py](../../app/backend/main.py).
 
 ## 1. Problema, petición y resultado son formatos distintos
 
@@ -224,8 +224,8 @@ La lectura de archivos acepta UTF-8 con o sin BOM mediante `utf-8-sig`. No hay a
 ## 7. Uso como biblioteca Python
 
 ```python
-from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
-from app.backend.serialization import cargar_problema, resultado_a_dict
+from app.backend import ConfiguracionAG, algoritmo_genetico
+from app.backend.io.serialization import cargar_problema, resultado_a_dict
 
 problema = cargar_problema("examples/urgencias_semana.json")
 config = ConfiguracionAG(tam_poblacion=6, generaciones=5, elitismo=1, semilla=42)

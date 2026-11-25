@@ -65,10 +65,10 @@ Desde la raíz del repositorio, abrir el intérprete con \texttt{python} y ejecu
 \begin{lstlisting}[language=Python,caption={Reproducción de la búsqueda y de la comparación con la referencia},label={lst:repro},xleftmargin=0.9cm]
 from random import Random
 
-from app.backend.fitness import calcular_fitness
-from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
-from app.backend.serialization import cargar_problema
-from app.backend.utils import generar_poblacion
+from app.backend.domain.fitness import calcular_fitness
+from app.backend import ConfiguracionAG, algoritmo_genetico
+from app.backend.io.serialization import cargar_problema
+from app.backend.algorithm.operators import generar_poblacion
 
 problema = cargar_problema("examples/urgencias_semana.json")
 for semilla in range(42, 47):

@@ -2,7 +2,7 @@
 
 [Índice](README.md) · [Algoritmo](04_algoritmo_genetico.md)
 
-Fuentes principales: [models.py](../../app/backend/models.py) y [fitness.py](../../app/backend/fitness.py).
+Fuentes principales: [models.py](../../app/backend/domain/models.py) y [fitness.py](../../app/backend/domain/fitness.py).
 
 ## 1. Entidades y relaciones
 

@@ -38,7 +38,7 @@ Desde la raíz:
 
 ```powershell
 Set-Location app/frontend
-npm install
+npm ci
 npm run build
 Set-Location ../..
 python -m app.backend.server
@@ -66,13 +66,13 @@ Otra terminal, desde la raíz:
 
 ```powershell
 Set-Location app/frontend
-npm install
+npm ci
 npm run dev
 ```
 
 Abrir la dirección que imprima Vite. Su proxy redirige `/api` a `http://127.0.0.1:8000`. Si se cambia el puerto del backend hay que ajustar [vite.config.js](../../app/frontend/vite.config.js). `npm run preview` permite previsualizar una compilación existente y también tiene proxy configurado; no inicia el backend.
 
-`npm install` requiere acceso al registro cuando faltan dependencias. Para reproducir una entrega conviene conservar un archivo de bloqueo de dependencias junto con el código y utilizar el flujo de instalación correspondiente; esta recomendación no sustituye el registro de las versiones efectivamente usadas.
+`npm ci` instala las versiones fijadas en `package-lock.json` y usa el registro si los paquetes faltan en la caché local.
 
 ## 5. Ejecutar verificaciones
 
