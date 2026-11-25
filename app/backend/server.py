@@ -8,10 +8,9 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import unquote, urlsplit
 
-from .escenarios import recuperar_ejecucion
-from . import trabajos
-from .genetic_algorithm import ConfiguracionAG, algoritmo_genetico
-from .serialization import problema_desde_dict, resultado_a_dict
+from . import ConfiguracionAG, algoritmo_genetico, trabajos
+from .io.recuperacion import recuperar_ejecucion
+from .io.serialization import problema_desde_dict, resultado_a_dict
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "app/frontend/dist"
@@ -20,6 +19,8 @@ OPTIMIZER_LOCK = Lock()
 
 
 class Handler(BaseHTTPRequestHandler):
+    """Atiende la API de planificación y sirve los archivos compilados de Turnia."""
+
     def json_response(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode()
         self.send_response(status)
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         partes = ruta.split("/")
         if len(partes) == 5 and partes[1:3] == ["api", "trabajos"] and partes[4] == "cancelar":
             return self.estado_trabajo(partes[3], cancelar=True)
-        if urlsplit(self.path).path not in ("/api/validar", "/api/planificar", "/api/trabajos", "/api/recuperar"):
+        if ruta not in ("/api/validar", "/api/planificar", "/api/trabajos", "/api/recuperar"):
             return self.json_response(404, {"error": "Endpoint inexistente"})
         if self.headers.get_content_type() != "application/json":
             return self.json_response(415, {"error": "Se requiere application/json"})
@@ -88,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json_response(200, {'resultado': resultado, 'configuracion': asdict(config)})
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError) as error:
             return self.json_response(400, {"error": f"Entrada inválida: {error}"})
-        if urlsplit(self.path).path == "/api/validar":
+        if ruta == "/api/validar":
             return self.json_response(200, {"valido": True})
         if not OPTIMIZER_LOCK.acquire(blocking=False):
             return self.json_response(409, {"error": "Ya hay una planificación en ejecución. Inténtalo al terminar."})
@@ -106,7 +107,8 @@ class Handler(BaseHTTPRequestHandler):
         self.json_response(200, result)
 
 
-def main():
+def main() -> None:
+    """Inicia el servidor HTTP en la dirección local y el puerto indicado."""
     parser = argparse.ArgumentParser(description="Servidor local de planificación")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()

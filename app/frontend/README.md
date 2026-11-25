@@ -18,7 +18,7 @@ En otra terminal:
 
 ```powershell
 cd app/frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -36,4 +36,12 @@ Consultar el [contrato HTTP](../../documents/development/05_datos_api_y_cli.md) 
 
 ## Verificación
 
-`npm run build` compila el frontend. Desde este directorio, `npm run test:e2e` ejecuta Playwright en Chromium con la distribución compilada. Desde la raíz, `python -m unittest discover -s tests -v` comprueba el dominio y la API HTTP.
+Desde este directorio, instala Chromium y ejecuta las pruebas con la distribución compilada.
+
+```powershell
+npx playwright install chromium --only-shell
+npm run build
+npm run test:e2e
+```
+
+Desde la raíz, `python -m unittest discover -s tests -v` comprueba el dominio y la API HTTP.

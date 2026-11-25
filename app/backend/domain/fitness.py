@@ -1,14 +1,17 @@
 """Evaluación explicable: cualquier solución factible precede a una inviable."""
 
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 
 from .models import Cromosoma, ProblemaPlanificacion, TipoTurno, Turno
 
 
 @dataclass(frozen=True)
 class Incumplimiento:
+    """Diagnóstico de una infracción dura con sus identificadores, si se conocen."""
+
     codigo: str
     detalle: str
     enfermero_id: str | None = None
@@ -17,6 +20,8 @@ class Incumplimiento:
 
 @dataclass(frozen=True)
 class Evaluacion:
+    """Infracciones duras y coste blando con su desglose ponderado."""
+
     incumplimientos: tuple[Incumplimiento, ...]
     penalizacion_blanda: float
     desglose_blandas: dict[str, float]
@@ -30,8 +35,8 @@ class Evaluacion:
         return len(self.incumplimientos), self.penalizacion_blanda
 
 
-def tramos_diarios(turno: Turno):
-    """Divide noches/guardias entre días y, por tanto, semanas, meses y años."""
+def tramos_diarios(turno: Turno) -> Iterator[tuple[date, float]]:
+    """Devuelve una pareja de fecha y horas trabajadas por cada día del turno."""
     cursor = turno.inicio
     while cursor < turno.fin:
         fin = min(turno.fin, datetime.combine(cursor.date() + timedelta(days=1), time()))
@@ -39,7 +44,8 @@ def tramos_diarios(turno: Turno):
         cursor = fin
 
 
-def estado_dia(turnos: list[Turno], fecha) -> list[str]:
+def estado_dia(turnos: list[Turno], fecha: date) -> list[str]:
+    """Devuelve los tipos que empiezan ese día, S si continúa un turno o D."""
     comienzos = [t.tipo.value for t in turnos if t.fecha == fecha]
     if comienzos:
         return comienzos
@@ -50,6 +56,11 @@ def estado_dia(turnos: list[Turno], fecha) -> list[str]:
 
 
 def calcular_fitness(individuo: Cromosoma, problema: ProblemaPlanificacion) -> Evaluacion:
+    """Evalúa un gen por plaza con las reglas y el historial del problema.
+
+    Devuelve los incumplimientos y el coste blando. Si la longitud o los IDs
+    del cromosoma son inválidos, lanza ValueError.
+    """
     puestos = problema.puestos
     if len(individuo) != len(puestos):
         raise ValueError("El cromosoma debe tener exactamente un gen por plaza")

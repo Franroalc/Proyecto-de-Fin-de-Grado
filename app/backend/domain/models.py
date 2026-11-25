@@ -22,6 +22,8 @@ def validar_id(valor: str, nombre: str) -> None:
 
 
 class TipoTurno(str, Enum):
+    """Tipos de cobertura y estados derivados de saliente y descanso."""
+
     MANANA = "M"
     TARDE = "T"
     NOCHE = "N"
@@ -40,8 +42,10 @@ class MotivoAusencia(str, Enum):
 
 @dataclass(frozen=True)
 class Ausencia:
+    """Período inclusivo de días completos que impide asignar turnos solapados."""
+
     inicio: date
-    fin: date  # Inclusivo; bloquea también una noche iniciada el día anterior.
+    fin: date
     motivo: MotivoAusencia = MotivoAusencia.NO_DISPONIBLE
 
     def __post_init__(self) -> None:
@@ -54,6 +58,8 @@ class Ausencia:
 
 @dataclass(frozen=True)
 class Contrato:
+    """Fracción de jornada y máximos efectivos opcionales por período."""
+
     fraccion_jornada: float = 1.0
     max_horas_semanales: float | None = None
     max_horas_mensuales: float | None = None
@@ -74,6 +80,8 @@ class Contrato:
 
 @dataclass(frozen=True)
 class Preferencia:
+    """Tipo de turno o estado deseado en una fecha, con peso blando."""
+
     fecha: date
     tipo: TipoTurno
     peso: float = 1.0
@@ -86,6 +94,8 @@ class Preferencia:
 
 @dataclass(frozen=True)
 class Enfermero:
+    """Profesional identificado por un ID estable, con contrato y disponibilidad."""
+
     id: str
     nombre: str
     contrato: Contrato = field(default_factory=Contrato)
@@ -100,6 +110,8 @@ class Enfermero:
 
 @dataclass(frozen=True)
 class Turno:
+    """Intervalo de cobertura con duración, número de plazas y competencias."""
+
     id: str
     fecha: date
     tipo: TipoTurno
@@ -143,6 +155,8 @@ class Turno:
 
 @dataclass(frozen=True)
 class Restricciones:
+    """Descansos y rachas máximas, junto con pesos de preferencias y equidad."""
+
     descanso_minimo_horas: float = 12
     descanso_tras_noche_horas: float = 12
     descanso_tras_guardia_24_horas: float = 24
@@ -162,12 +176,16 @@ class Restricciones:
 
 @dataclass(frozen=True)
 class AsignacionHistorica:
+    """Turno fijo de un profesional que empezó antes del horizonte."""
+
     enfermero_id: str
     turno: Turno
 
 
 @dataclass(frozen=True)
 class ProblemaPlanificacion:
+    """Horizonte inclusivo, plantilla, demanda, reglas e historial fijo."""
+
     inicio: date
     fin: date
     enfermeros: tuple[Enfermero, ...]

@@ -1,6 +1,6 @@
-"""Núcleo independiente de la futura API y de la interfaz React."""
+"""API Python del planificador, independiente de HTTP y React."""
 
-from .genetic_algorithm import ConfiguracionAG, ResultadoAG, algoritmo_genetico
-from .models import Enfermero, ProblemaPlanificacion, Restricciones, Turno
+from .algorithm.genetic_algorithm import ConfiguracionAG, ResultadoAG, algoritmo_genetico
+from .domain.models import Enfermero, ProblemaPlanificacion, Restricciones, Turno
 
 __all__ = ["ConfiguracionAG", "ResultadoAG", "algoritmo_genetico", "Enfermero", "ProblemaPlanificacion", "Restricciones", "Turno"]

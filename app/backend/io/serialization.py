@@ -5,10 +5,10 @@ from datetime import date, time, timedelta
 import json
 from pathlib import Path
 
-from .fitness import estado_dia
-from .genetic_algorithm import ResultadoAG
-from .models import (AsignacionHistorica, Ausencia, Contrato, Enfermero, MotivoAusencia,
-                     Preferencia, ProblemaPlanificacion, Restricciones, TipoTurno, Turno)
+from ..algorithm.genetic_algorithm import ResultadoAG
+from ..domain.fitness import estado_dia
+from ..domain.models import (AsignacionHistorica, Ausencia, Contrato, Enfermero, MotivoAusencia,
+                             Preferencia, ProblemaPlanificacion, Restricciones, TipoTurno, Turno)
 
 
 def _campos(datos: dict, permitidos: set[str], contexto: str) -> None:
@@ -39,6 +39,7 @@ def _turno(datos: dict) -> Turno:
 
 
 def problema_desde_dict(datos: dict) -> ProblemaPlanificacion:
+    """Convierte un objeto JSON de entrada en un problema de planificación validado."""
     _campos(datos, set(ProblemaPlanificacion.__dataclass_fields__), "problema")
     enfermeros = []
     for entrada in datos["enfermeros"]:
@@ -63,10 +64,12 @@ def problema_desde_dict(datos: dict) -> ProblemaPlanificacion:
 
 
 def cargar_problema(ruta: str | Path) -> ProblemaPlanificacion:
+    """Lee una instancia desde un archivo JSON UTF-8, con BOM opcional."""
     return problema_desde_dict(json.loads(Path(ruta).read_text(encoding="utf-8-sig")))
 
 
 def resultado_a_dict(resultado: ResultadoAG, problema: ProblemaPlanificacion) -> dict:
+    """Construye el resultado JSON con asignaciones, calendario, diagnóstico y evolución."""
     asignaciones = []
     por_enfermero = {e.id: [] for e in problema.enfermeros}
     for puesto, (id_, turno) in enumerate(zip(resultado.cromosoma, problema.puestos)):
@@ -92,6 +95,7 @@ def resultado_a_dict(resultado: ResultadoAG, problema: ProblemaPlanificacion) ->
 
 
 def guardar_resultado(ruta: str | Path, resultado: ResultadoAG, problema: ProblemaPlanificacion) -> None:
+    """Escribe el resultado en JSON UTF-8 y crea los directorios de salida necesarios."""
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(json.dumps(resultado_a_dict(resultado, problema), ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")

@@ -4,16 +4,18 @@ from threading import Event, Lock, Thread
 from time import monotonic
 from uuid import uuid4
 
-from .genetic_algorithm import algoritmo_genetico
-from .serialization import resultado_a_dict
+from . import algoritmo_genetico
+from .io.serialization import resultado_a_dict
 
 
 class Interrupcion(Exception):
-    pass
+    """Señala la cancelación o el vencimiento del plazo de búsqueda."""
 
 
 class Trabajo:
-    def __init__(self, limite):
+    """Estado compartido entre las peticiones HTTP y el hilo de optimización."""
+
+    def __init__(self, limite: int):
         self.id = uuid4().hex
         self.cancelacion = Event()
         self.lock = Lock()
@@ -58,6 +60,7 @@ _lock = Lock()
 
 
 def iniciar(problema, config, limite, bloqueo):
+    """Arranca una búsqueda en segundo plano y devuelve su identificador."""
     trabajo = Trabajo(limite)
     with _lock:
         _registro[trabajo.id] = trabajo
@@ -73,6 +76,7 @@ def iniciar(problema, config, limite, bloqueo):
 
 
 def consultar(id_, cancelar=False):
+    """Devuelve el estado del trabajo, si existe, y permite solicitar su cancelación."""
     with _lock:
         trabajo = _registro.get(id_)
     return trabajo.consultar(cancelar) if trabajo else None

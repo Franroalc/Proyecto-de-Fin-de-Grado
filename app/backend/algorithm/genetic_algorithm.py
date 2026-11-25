@@ -1,14 +1,19 @@
 """Algoritmo genético con torneo, cruce, mutación, reparación y elitismo."""
+
+from collections.abc import Callable
 from dataclasses import dataclass
 from random import Random
 from time import perf_counter
-from .fitness import Evaluacion, calcular_fitness
-from .models import Cromosoma, ProblemaPlanificacion, validar_entero, validar_numero
-from .utils import cruce, generar_poblacion, mutacion, reparar, seleccion_torneo
+
+from ..domain.fitness import Evaluacion, calcular_fitness
+from ..domain.models import Cromosoma, ProblemaPlanificacion, validar_entero, validar_numero
+from .operators import cruce, generar_poblacion, mutacion, reparar, seleccion_torneo
 
 
 @dataclass(frozen=True)
 class ConfiguracionAG:
+    """Parámetros validados de población, operadores, parada y semilla."""
+
     tam_poblacion: int = 30
     generaciones: int = 50
     prob_cruce: float = 0.85
@@ -37,6 +42,8 @@ class ConfiguracionAG:
 
 @dataclass(frozen=True)
 class ProgresoGeneracion:
+    """Evaluación del mejor individuo de una generación, incluida la inicial."""
+
     generacion: int
     incumplimientos_duros: int
     penalizacion_blanda: float
@@ -44,6 +51,8 @@ class ProgresoGeneracion:
 
 @dataclass(frozen=True)
 class ResultadoAG:
+    """Mejor cromosoma, evaluación, evolución y metadatos de la búsqueda."""
+
     cromosoma: Cromosoma
     evaluacion: Evaluacion
     historial: tuple[ProgresoGeneracion, ...]
@@ -51,7 +60,18 @@ class ResultadoAG:
     configuracion: ConfiguracionAG
 
 
-def algoritmo_genetico(problema: ProblemaPlanificacion, config: ConfiguracionAG | None = None, *, comprobar=None, informar=None) -> ResultadoAG:
+def algoritmo_genetico(
+    problema: ProblemaPlanificacion,
+    config: ConfiguracionAG | None = None,
+    *,
+    comprobar: Callable[[], None] | None = None,
+    informar: Callable[[ProgresoGeneracion], None] | None = None,
+) -> ResultadoAG:
+    """Busca un cuadrante para el problema y devuelve el mejor individuo evaluado.
+
+    `comprobar` puede interrumpir la búsqueda mediante una excepción.
+    `informar` recibe el progreso de cada generación evaluada.
+    """
     config = config or ConfiguracionAG()
     inicio = perf_counter()
     rng = Random(config.semilla)

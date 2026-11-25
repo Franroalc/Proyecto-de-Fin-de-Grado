@@ -1,11 +1,15 @@
 """Reconstrucción de una ejecución archivada, sin volver a lanzar la búsqueda."""
-from .fitness import calcular_fitness
-from .genetic_algorithm import ProgresoGeneracion, ResultadoAG
-from .models import validar_entero, validar_numero
+
+from ..algorithm.genetic_algorithm import ConfiguracionAG, ProgresoGeneracion, ResultadoAG
+from ..domain.fitness import calcular_fitness
+from ..domain.models import ProblemaPlanificacion, validar_entero, validar_numero
 from .serialization import resultado_a_dict
 
 
-def recuperar_ejecucion(datos, problema, config):
+def recuperar_ejecucion(
+    datos: object, problema: ProblemaPlanificacion, config: ConfiguracionAG,
+) -> dict | None:
+    """Valida genes y evolución archivados y devuelve el resultado JSON si los hay."""
     if datos is None:
         return None
     if not isinstance(datos, dict) or not isinstance(datos.get("genes"), list):

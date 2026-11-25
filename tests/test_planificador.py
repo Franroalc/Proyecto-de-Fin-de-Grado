@@ -8,13 +8,13 @@ from random import Random
 import tempfile
 import unittest
 
-from app.backend.fitness import calcular_fitness, estado_dia, tramos_diarios
-from app.backend.genetic_algorithm import ConfiguracionAG, algoritmo_genetico
+from app.backend import ConfiguracionAG, algoritmo_genetico
+from app.backend.algorithm.operators import cruce, mutacion, reparar, seleccion_torneo
+from app.backend.domain.fitness import calcular_fitness, estado_dia, tramos_diarios
+from app.backend.domain.models import (AsignacionHistorica, Ausencia, Contrato, Enfermero,
+                                       Preferencia, ProblemaPlanificacion, Restricciones, TipoTurno, Turno)
+from app.backend.io.serialization import cargar_problema, problema_desde_dict, resultado_a_dict
 from app.backend.main import main
-from app.backend.models import (AsignacionHistorica, Ausencia, Contrato, Enfermero,
-                                Preferencia, ProblemaPlanificacion, Restricciones, TipoTurno, Turno)
-from app.backend.serialization import cargar_problema, problema_desde_dict, resultado_a_dict
-from app.backend.utils import cruce, mutacion, reparar, seleccion_torneo
 
 
 DIA = date(2026, 9, 14)

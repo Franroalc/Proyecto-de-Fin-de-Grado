@@ -1,22 +1,25 @@
 """Ejecutar desde la raíz: python -m app.backend --help."""
 import argparse
 from pathlib import Path
-from .genetic_algorithm import ConfiguracionAG, algoritmo_genetico
-from .serialization import cargar_problema, guardar_resultado
+
+from . import ConfiguracionAG, algoritmo_genetico
+from .io.serialization import cargar_problema, guardar_resultado
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Lee los argumentos, exporta el cuadrante y devuelve el código de salida de la CLI."""
+    defaults = ConfiguracionAG(semilla=42)
     parser = argparse.ArgumentParser(description="Planificador genético de enfermería de urgencias")
     parser.add_argument("--entrada", type=Path, default=Path(__file__).resolve().parents[2] / "examples" / "urgencias_semana.json")
     parser.add_argument("--salida", type=Path, default=Path("output/cuadrante.json"))
-    parser.add_argument("--semilla", type=int, default=42)
-    parser.add_argument("--poblacion", type=int, default=30)
-    parser.add_argument("--generaciones", type=int, default=50)
-    parser.add_argument("--elitismo", type=int, default=2)
-    parser.add_argument("--torneo", type=int, default=3)
-    parser.add_argument("--mutacion", type=float, default=0.08)
-    parser.add_argument("--cruce", type=float, default=0.85)
-    parser.add_argument("--paciencia", type=int, default=15)
+    parser.add_argument("--semilla", type=int, default=defaults.semilla)
+    parser.add_argument("--poblacion", type=int, default=defaults.tam_poblacion)
+    parser.add_argument("--generaciones", type=int, default=defaults.generaciones)
+    parser.add_argument("--elitismo", type=int, default=defaults.elitismo)
+    parser.add_argument("--torneo", type=int, default=defaults.tam_torneo)
+    parser.add_argument("--mutacion", type=float, default=defaults.prob_mutacion)
+    parser.add_argument("--cruce", type=float, default=defaults.prob_cruce)
+    parser.add_argument("--paciencia", type=int, default=defaults.paciencia)
     args = parser.parse_args(argv)
     try:
         config = ConfiguracionAG(tam_poblacion=args.poblacion, generaciones=args.generaciones,
