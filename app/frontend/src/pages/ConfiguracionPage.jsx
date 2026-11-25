@@ -14,7 +14,12 @@ export function ConfiguracionPage({ data, problem, problemChange, limite, setLim
     <h2>Optimización</h2>
     <div className="fields">
       <NumberField campo="limite_segundos" min="1" max="3600" step="1" required value={limite} onChange={setLimite}/>
-      {Object.entries(data.configuracion).map(([key, value]) =>
+      <label>Reparación<select value={data.configuracion.reparacion ?? 'adaptativa'}
+        onChange={e => update({ ...data, configuracion: { ...data.configuracion, reparacion: e.target.value } })}>
+        <option value="adaptativa">Adaptativa</option><option value="mrv">Primero las plazas con menos candidatos</option>
+        <option value="aleatoria">Orden aleatorio (fase 2)</option>
+      </select></label>
+      {Object.entries(data.configuracion).filter(([key]) => key !== 'reparacion').map(([key, value]) =>
         <NumberField key={key} campo={key} value={value}
           onChange={n => update({ ...data, configuracion: { ...data.configuracion, [key]: n } })}/>
       )}

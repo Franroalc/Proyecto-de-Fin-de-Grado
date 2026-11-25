@@ -173,6 +173,31 @@ class EstadoReparacion:
     def rollback(cambio):
         cambio.close()
 
+    def retirar_sin_conflictos(self, plaza, comprobar=None):
+        """Retira un gen de un estado cuyas únicas faltas son vacantes.
+
+        Las inserciones antiguas no se pueden deshacer fuera de orden.
+        Reconstruye solo el calendario del donante y guarda el original.
+        """
+        persona = self.genes[plaza]
+        anterior = self.personas[persona]
+        nuevo = CalendarioPersona(anterior.persona, self.problema)
+        for h in self.problema.historial:
+            if h.enfermero_id == persona:
+                nuevo.agregar(h.turno, False, ExitStack())
+        for i, gen in enumerate(self.genes):
+            if comprobar and i % 64 == 0:
+                comprobar()
+            if gen == persona and i != plaza:
+                nuevo.agregar(self.problema.puestos[i], True, ExitStack())
+        with ExitStack() as cambio:
+            _guardar(cambio, self.personas, persona, nuevo)
+            cambio.callback(self.genes.__setitem__, plaza, persona)
+            cambio.callback(setattr, self, "duras", self.duras)
+            self.genes[plaza] = None
+            self.duras += 1
+            return cambio.pop_all()
+
     def desglose_blandas(self):
         """Materializa la dispersión solo cuando se solicita una comparación."""
         reglas = self.problema.restricciones

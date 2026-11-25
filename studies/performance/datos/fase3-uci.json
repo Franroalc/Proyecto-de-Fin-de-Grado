@@ -1,0 +1,1352 @@
+[
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 42,
+    "metodo": "aleatoria",
+    "duracion_s": 0.004310599993914366,
+    "mejor_fitness": [
+      2,
+      158.74048442906573
+    ],
+    "duras": 2,
+    "duras_por_codigo": {
+      "cobertura": 2
+    },
+    "cobertura_pct": 96.61016949152543,
+    "blandas_coste": 158.74048442906573,
+    "blandas_desglose": {
+      "preferencias": 150.0,
+      "equidad_horas": 4.083044982698961,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 45.05494505494505
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 42,
+    "metodo": "adaptativa",
+    "duracion_s": 0.04575529997237027,
+    "mejor_fitness": [
+      0,
+      178.45328719723184
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 178.45328719723184,
+    "blandas_desglose": {
+      "preferencias": 171.0,
+      "equidad_horas": 2.648212226066897,
+      "equidad_noches": 3.2479815455594,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 37.362637362637365
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 42,
+    "metodo": "mrv",
+    "duracion_s": 0.03849069983698428,
+    "mejor_fitness": [
+      0,
+      175.62629757785467
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 175.62629757785467,
+    "blandas_desglose": {
+      "preferencias": 168.0,
+      "equidad_horas": 3.031141868512111,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 38.46153846153846
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 42,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 28,
+    "primera_factible_s": 0.04595840000547469,
+    "mejor_fitness": [
+      0,
+      149.57439446366783
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 149.57439446366783,
+    "blandas_desglose": {
+      "preferencias": 141.0,
+      "equidad_horas": 4.53287197231834,
+      "equidad_noches": 2.546712802768166,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 18,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 47.05882352941176,
+    "preferencias_unidades_pct": 48.35164835164834
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 42,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 66,
+    "primera_factible_s": 0.18284979998134077,
+    "mejor_fitness": [
+      0,
+      123.29181084198385
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 123.29181084198385,
+    "blandas_desglose": {
+      "preferencias": 114.0,
+      "equidad_horas": 4.066897347174164,
+      "equidad_noches": 3.5432525951557095,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 17,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 50.0,
+    "preferencias_unidades_pct": 58.241758241758234
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 43,
+    "metodo": "aleatoria",
+    "duracion_s": 0.0034178998321294785,
+    "mejor_fitness": [
+      3,
+      191.22837370242215
+    ],
+    "duras": 3,
+    "duras_por_codigo": {
+      "cobertura": 3
+    },
+    "cobertura_pct": 94.91525423728814,
+    "blandas_coste": 191.22837370242215,
+    "blandas_desglose": {
+      "preferencias": 183.0,
+      "equidad_horas": 4.422145328719723,
+      "equidad_noches": 1.9377162629757787,
+      "equidad_festivos": 1.8685121107266436
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 32.96703296703297
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 43,
+    "metodo": "adaptativa",
+    "duracion_s": 0.0060767000541090965,
+    "mejor_fitness": [
+      0,
+      187.83391003460207
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 187.83391003460207,
+    "blandas_desglose": {
+      "preferencias": 180.0,
+      "equidad_horas": 3.8892733564013846,
+      "equidad_noches": 2.0761245674740487,
+      "equidad_festivos": 1.8685121107266436
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 34.065934065934066
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 43,
+    "metodo": "mrv",
+    "duracion_s": 0.038389600114896894,
+    "mejor_fitness": [
+      0,
+      187.47866205305652
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 187.47866205305652,
+    "blandas_desglose": {
+      "preferencias": 180.0,
+      "equidad_horas": 2.5259515570934252,
+      "equidad_noches": 3.395617070357555,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 34.065934065934066
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 43,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 82,
+    "primera_factible_s": 0.13626020005904138,
+    "mejor_fitness": [
+      0,
+      124.52249134948097
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 124.52249134948097,
+    "blandas_desglose": {
+      "preferencias": 117.0,
+      "equidad_horas": 3.4809688581314875,
+      "equidad_noches": 2.546712802768166,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 17,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 50.0,
+    "preferencias_unidades_pct": 57.14285714285714
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 43,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 22,
+    "primera_factible_s": 0.0062611999455839396,
+    "mejor_fitness": [
+      0,
+      153.1107266435986
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 153.1107266435986,
+    "blandas_desglose": {
+      "preferencias": 147.0,
+      "equidad_horas": 2.477508650519031,
+      "equidad_noches": 2.0761245674740487,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 46.15384615384615
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 44,
+    "metodo": "aleatoria",
+    "duracion_s": 0.004379600053653121,
+    "mejor_fitness": [
+      3,
+      200.8166089965398
+    ],
+    "duras": 3,
+    "duras_por_codigo": {
+      "cobertura": 3
+    },
+    "cobertura_pct": 94.91525423728814,
+    "blandas_coste": 200.8166089965398,
+    "blandas_desglose": {
+      "preferencias": 192.0,
+      "equidad_horas": 4.581314878892734,
+      "equidad_noches": 2.71280276816609,
+      "equidad_festivos": 1.5224913494809686
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 25,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 26.470588235294112,
+    "preferencias_unidades_pct": 29.670329670329664
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 44,
+    "metodo": "adaptativa",
+    "duracion_s": 0.0624918001703918,
+    "mejor_fitness": [
+      0,
+      171.44290657439447
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 171.44290657439447,
+    "blandas_desglose": {
+      "preferencias": 165.0,
+      "equidad_horas": 2.6851211072664363,
+      "equidad_noches": 2.0761245674740487,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 39.56043956043956
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 44,
+    "metodo": "mrv",
+    "duracion_s": 0.049601699924096465,
+    "mejor_fitness": [
+      0,
+      225.8650519031142
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 225.8650519031142,
+    "blandas_desglose": {
+      "preferencias": 219.0,
+      "equidad_horas": 2.207612456747405,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 29,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 14.70588235294118,
+    "preferencias_unidades_pct": 19.780219780219777
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 44,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 24,
+    "primera_factible_s": 0.06322889984585345,
+    "mejor_fitness": [
+      0,
+      151.40715109573242
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 151.40715109573242,
+    "blandas_desglose": {
+      "preferencias": 144.0,
+      "equidad_horas": 2.7543252595155714,
+      "equidad_noches": 2.9711649365628605,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 19,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 44.11764705882353,
+    "preferencias_unidades_pct": 47.25274725274725
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 44,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 54,
+    "primera_factible_s": 0.15003730007447302,
+    "mejor_fitness": [
+      0,
+      133.2249134948097
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 133.2249134948097,
+    "blandas_desglose": {
+      "preferencias": 126.0,
+      "equidad_horas": 2.8304498269896197,
+      "equidad_noches": 2.71280276816609,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 19,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 44.11764705882353,
+    "preferencias_unidades_pct": 53.84615384615385
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 45,
+    "metodo": "aleatoria",
+    "duracion_s": 0.0031667000148445368,
+    "mejor_fitness": [
+      3,
+      179.3667820069204
+    ],
+    "duras": 3,
+    "duras_por_codigo": {
+      "cobertura": 3
+    },
+    "cobertura_pct": 94.91525423728814,
+    "blandas_coste": 179.3667820069204,
+    "blandas_desglose": {
+      "preferencias": 171.0,
+      "equidad_horas": 4.101499423298731,
+      "equidad_noches": 2.5836216839677046,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 37.362637362637365
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 45,
+    "metodo": "adaptativa",
+    "duracion_s": 0.05626240000128746,
+    "mejor_fitness": [
+      0,
+      210.8719723183391
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 210.8719723183391,
+    "blandas_desglose": {
+      "preferencias": 204.0,
+      "equidad_horas": 2.865051903114187,
+      "equidad_noches": 2.3252595155709344,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 28,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 17.647058823529417,
+    "preferencias_unidades_pct": 25.274725274725274
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 45,
+    "metodo": "mrv",
+    "duracion_s": 0.038860199972987175,
+    "mejor_fitness": [
+      0,
+      174.24221453287197
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 174.24221453287197,
+    "blandas_desglose": {
+      "preferencias": 168.0,
+      "equidad_horas": 2.366782006920415,
+      "equidad_noches": 2.3806228373702423,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 38.46153846153846
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 45,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 62,
+    "primera_factible_s": 0.14260520017705858,
+    "mejor_fitness": [
+      0,
+      134.18915801614764
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 134.18915801614764,
+    "blandas_desglose": {
+      "preferencias": 126.0,
+      "equidad_horas": 4.369088811995387,
+      "equidad_noches": 2.0761245674740487,
+      "equidad_festivos": 1.7439446366782008
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 19,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 44.11764705882353,
+    "preferencias_unidades_pct": 53.84615384615385
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 45,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 25,
+    "primera_factible_s": 0.07374550006352365,
+    "mejor_fitness": [
+      0,
+      160.7439446366782
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 160.7439446366782,
+    "blandas_desglose": {
+      "preferencias": 153.0,
+      "equidad_horas": 3.349480968858132,
+      "equidad_noches": 2.71280276816609,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 43.956043956043956
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 46,
+    "metodo": "aleatoria",
+    "duracion_s": 0.0030197000596672297,
+    "mejor_fitness": [
+      1,
+      160.86851211072664
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 160.86851211072664,
+    "blandas_desglose": {
+      "preferencias": 153.0,
+      "equidad_horas": 3.667820069204152,
+      "equidad_noches": 2.5190311418685125,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 22,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 35.29411764705882,
+    "preferencias_unidades_pct": 43.956043956043956
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 46,
+    "metodo": "adaptativa",
+    "duracion_s": 0.045096300076693296,
+    "mejor_fitness": [
+      0,
+      187.4625144175317
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 187.4625144175317,
+    "blandas_desglose": {
+      "preferencias": 180.0,
+      "equidad_horas": 2.996539792387543,
+      "equidad_noches": 2.9711649365628605,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 34.065934065934066
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 46,
+    "metodo": "mrv",
+    "duracion_s": 0.0404012999497354,
+    "mejor_fitness": [
+      0,
+      183.92041522491348
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 183.92041522491348,
+    "blandas_desglose": {
+      "preferencias": 177.0,
+      "equidad_horas": 3.0449826989619377,
+      "equidad_noches": 2.3806228373702423,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 35.16483516483516
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 46,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 25,
+    "primera_factible_s": 0.04611800005659461,
+    "mejor_fitness": [
+      0,
+      145.35640138408306
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 145.35640138408306,
+    "blandas_desglose": {
+      "preferencias": 138.0,
+      "equidad_horas": 2.761245674740484,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 49.45054945054945
+  },
+  {
+    "escenario": "uci_con_refuerzo",
+    "semilla": 46,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 62,
+    "primera_factible_s": 0.19481700006872416,
+    "mejor_fitness": [
+      0,
+      128.07035755478663
+    ],
+    "duras": 0,
+    "duras_por_codigo": {},
+    "cobertura_pct": 100.0,
+    "blandas_coste": 128.07035755478663,
+    "blandas_desglose": {
+      "preferencias": 117.0,
+      "equidad_horas": 6.0322952710495965,
+      "equidad_noches": 3.2941176470588234,
+      "equidad_festivos": 1.7439446366782008
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 16,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 52.94117647058824,
+    "preferencias_unidades_pct": 57.14285714285714
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 42,
+    "metodo": "aleatoria",
+    "duracion_s": 0.0037887999787926674,
+    "mejor_fitness": [
+      4,
+      158.49134948096886
+    ],
+    "duras": 4,
+    "duras_por_codigo": {
+      "cobertura": 4
+    },
+    "cobertura_pct": 93.22033898305084,
+    "blandas_coste": 158.49134948096886,
+    "blandas_desglose": {
+      "preferencias": 150.0,
+      "equidad_horas": 4.034602076124568,
+      "equidad_noches": 2.71280276816609,
+      "equidad_festivos": 1.7439446366782008
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 20,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 41.17647058823529,
+    "preferencias_unidades_pct": 45.05494505494505
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 42,
+    "metodo": "adaptativa",
+    "duracion_s": 0.04944900004193187,
+    "mejor_fitness": [
+      1,
+      195.69896193771626
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 195.69896193771626,
+    "blandas_desglose": {
+      "preferencias": 189.0,
+      "equidad_horas": 2.8027681660899653,
+      "equidad_noches": 2.2145328719723185,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 30.76923076923077
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 42,
+    "metodo": "mrv",
+    "duracion_s": 0.039606699952855706,
+    "mejor_fitness": [
+      1,
+      193.4878892733564
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 193.4878892733564,
+    "blandas_desglose": {
+      "preferencias": 186.0,
+      "equidad_horas": 2.4844290657439445,
+      "equidad_noches": 3.3217993079584773,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 31.868131868131865
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 42,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 22,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      129.64359861591694
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 129.64359861591694,
+    "blandas_desglose": {
+      "preferencias": 123.0,
+      "equidad_horas": 2.823529411764706,
+      "equidad_noches": 2.3252595155709344,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 17,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 50.0,
+    "preferencias_unidades_pct": 54.94505494505495
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 42,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 22,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      140.34602076124568
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 140.34602076124568,
+    "blandas_desglose": {
+      "preferencias": 132.0,
+      "equidad_horas": 3.121107266435986,
+      "equidad_noches": 3.5432525951557095,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 19,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 44.11764705882353,
+    "preferencias_unidades_pct": 51.64835164835164
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 43,
+    "metodo": "aleatoria",
+    "duracion_s": 0.0032961999531835318,
+    "mejor_fitness": [
+      3,
+      189.0472895040369
+    ],
+    "duras": 3,
+    "duras_por_codigo": {
+      "cobertura": 3
+    },
+    "cobertura_pct": 94.91525423728814,
+    "blandas_coste": 189.0472895040369,
+    "blandas_desglose": {
+      "preferencias": 180.0,
+      "equidad_horas": 5.194925028835064,
+      "equidad_noches": 1.983852364475202,
+      "equidad_festivos": 1.8685121107266436
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 22,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 35.29411764705882,
+    "preferencias_unidades_pct": 34.065934065934066
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 43,
+    "metodo": "adaptativa",
+    "duracion_s": 0.04272260004654527,
+    "mejor_fitness": [
+      1,
+      194.75663206459055
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 194.75663206459055,
+    "blandas_desglose": {
+      "preferencias": 186.0,
+      "equidad_horas": 5.190311418685121,
+      "equidad_noches": 1.6978085351787775,
+      "equidad_festivos": 1.8685121107266436
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 31.868131868131865
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 43,
+    "metodo": "mrv",
+    "duracion_s": 0.037750500021502376,
+    "mejor_fitness": [
+      1,
+      202.55017301038063
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 202.55017301038063,
+    "blandas_desglose": {
+      "preferencias": 195.0,
+      "equidad_horas": 3.1487889273356404,
+      "equidad_noches": 2.906574394463668,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 26,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 23.529411764705888,
+    "preferencias_unidades_pct": 28.57142857142857
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 43,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 23,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      129.76470588235293
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 129.76470588235293,
+    "blandas_desglose": {
+      "preferencias": 120.0,
+      "equidad_horas": 5.107266435986159,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 17,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 50.0,
+    "preferencias_unidades_pct": 56.043956043956044
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 43,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 21,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      153.91118800461362
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 153.91118800461362,
+    "blandas_desglose": {
+      "preferencias": 147.0,
+      "equidad_horas": 3.0934256055363325,
+      "equidad_noches": 2.260668973471742,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 46.15384615384615
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 44,
+    "metodo": "aleatoria",
+    "duracion_s": 0.0036462999414652586,
+    "mejor_fitness": [
+      5,
+      232.85467128027682
+    ],
+    "duras": 5,
+    "duras_por_codigo": {
+      "cobertura": 5
+    },
+    "cobertura_pct": 91.52542372881356,
+    "blandas_coste": 232.85467128027682,
+    "blandas_desglose": {
+      "preferencias": 225.0,
+      "equidad_horas": 4.269896193771626,
+      "equidad_noches": 2.131487889273356,
+      "equidad_festivos": 1.4532871972318337
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 28,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 17.647058823529417,
+    "preferencias_unidades_pct": 17.582417582417587
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 44,
+    "metodo": "adaptativa",
+    "duracion_s": 0.04629560001194477,
+    "mejor_fitness": [
+      1,
+      163.1741637831603
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 163.1741637831603,
+    "blandas_desglose": {
+      "preferencias": 156.0,
+      "equidad_horas": 2.283737024221453,
+      "equidad_noches": 3.395617070357555,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 42.85714285714286
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 44,
+    "metodo": "mrv",
+    "duracion_s": 0.03772829985246062,
+    "mejor_fitness": [
+      1,
+      183.59515570934255
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 183.59515570934255,
+    "blandas_desglose": {
+      "preferencias": 177.0,
+      "equidad_horas": 2.588235294117647,
+      "equidad_noches": 2.3252595155709344,
+      "equidad_festivos": 1.6816608996539792
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 35.16483516483516
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 44,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 22,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      142.22952710495963
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 142.22952710495963,
+    "blandas_desglose": {
+      "preferencias": 135.0,
+      "equidad_horas": 2.4867358708189156,
+      "equidad_noches": 3.2479815455594,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 17,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 50.0,
+    "preferencias_unidades_pct": 50.54945054945055
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 44,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 22,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      124.81776239907728
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 124.81776239907728,
+    "blandas_desglose": {
+      "preferencias": 117.0,
+      "equidad_horas": 3.4186851211072664,
+      "equidad_noches": 2.841983852364475,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 15,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 55.88235294117647,
+    "preferencias_unidades_pct": 57.14285714285714
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 45,
+    "metodo": "aleatoria",
+    "duracion_s": 0.002878400031477213,
+    "mejor_fitness": [
+      3,
+      198.84313725490196
+    ],
+    "duras": 3,
+    "duras_por_codigo": {
+      "cobertura": 3
+    },
+    "cobertura_pct": 94.91525423728814,
+    "blandas_coste": 198.84313725490196,
+    "blandas_desglose": {
+      "preferencias": 189.0,
+      "equidad_horas": 5.1833910034602075,
+      "equidad_noches": 3.1649365628604382,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 25,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 26.470588235294112,
+    "preferencias_unidades_pct": 30.76923076923077
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 45,
+    "metodo": "adaptativa",
+    "duracion_s": 0.04084739997051656,
+    "mejor_fitness": [
+      1,
+      186.01153402537486
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 186.01153402537486,
+    "blandas_desglose": {
+      "preferencias": 180.0,
+      "equidad_horas": 2.5328719723183393,
+      "equidad_noches": 1.983852364475202,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 34.065934065934066
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 45,
+    "metodo": "mrv",
+    "duracion_s": 0.03809769987128675,
+    "mejor_fitness": [
+      1,
+      193.1764705882353
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 193.1764705882353,
+    "blandas_desglose": {
+      "preferencias": 186.0,
+      "equidad_horas": 2.816608996539792,
+      "equidad_noches": 2.491349480968858,
+      "equidad_festivos": 1.8685121107266436
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 31.868131868131865
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 45,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 23,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      133.71395617070357
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 133.71395617070357,
+    "blandas_desglose": {
+      "preferencias": 126.0,
+      "equidad_horas": 4.173010380622837,
+      "equidad_noches": 1.983852364475202,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 19,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 44.11764705882353,
+    "preferencias_unidades_pct": 53.84615384615385
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 45,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 21,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      165.86274509803923
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 165.86274509803923,
+    "blandas_desglose": {
+      "preferencias": 159.0,
+      "equidad_horas": 2.193771626297578,
+      "equidad_noches": 3.174163783160323,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 23,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 32.35294117647059,
+    "preferencias_unidades_pct": 41.75824175824175
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 46,
+    "metodo": "aleatoria",
+    "duracion_s": 0.003141599940136075,
+    "mejor_fitness": [
+      3,
+      219.6251441753172
+    ],
+    "duras": 3,
+    "duras_por_codigo": {
+      "cobertura": 3
+    },
+    "cobertura_pct": 94.91525423728814,
+    "blandas_coste": 219.6251441753172,
+    "blandas_desglose": {
+      "preferencias": 213.0,
+      "equidad_horas": 2.546712802768166,
+      "equidad_noches": 2.5836216839677046,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 26,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 23.529411764705888,
+    "preferencias_unidades_pct": 21.978021978021978
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 46,
+    "metodo": "adaptativa",
+    "duracion_s": 0.04863710002973676,
+    "mejor_fitness": [
+      1,
+      180.71280276816609
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 180.71280276816609,
+    "blandas_desglose": {
+      "preferencias": 174.0,
+      "equidad_horas": 2.1176470588235294,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.494809688581315
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 24,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 29.411764705882348,
+    "preferencias_unidades_pct": 36.26373626373627
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 46,
+    "metodo": "mrv",
+    "duracion_s": 0.040994999930262566,
+    "mejor_fitness": [
+      1,
+      181.0565167243368
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 181.0565167243368,
+    "blandas_desglose": {
+      "preferencias": 174.0,
+      "equidad_horas": 2.3252595155709344,
+      "equidad_noches": 3.174163783160323,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 21,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 38.23529411764706,
+    "preferencias_unidades_pct": 36.26373626373627
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 46,
+    "metodo": "construccion",
+    "presupuesto_s": 1.0,
+    "construcciones": 21,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      145.6401384083045
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 145.6401384083045,
+    "blandas_desglose": {
+      "preferencias": 138.0,
+      "equidad_horas": 3.2387543252595155,
+      "equidad_noches": 2.6574394463667823,
+      "equidad_festivos": 1.7439446366782008
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 20,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 41.17647058823529,
+    "preferencias_unidades_pct": 49.45054945054945
+  },
+  {
+    "escenario": "uci_con_baja",
+    "semilla": 46,
+    "metodo": "genetico",
+    "presupuesto_s": 1.0,
+    "construcciones": 22,
+    "primera_factible_s": null,
+    "mejor_fitness": [
+      1,
+      118.17647058823529
+    ],
+    "duras": 1,
+    "duras_por_codigo": {
+      "cobertura": 1
+    },
+    "cobertura_pct": 98.30508474576271,
+    "blandas_coste": 118.17647058823529,
+    "blandas_desglose": {
+      "preferencias": 111.0,
+      "equidad_horas": 3.0726643598615917,
+      "equidad_noches": 2.546712802768166,
+      "equidad_festivos": 1.5570934256055367
+    },
+    "blandas_componentes_activos": 4,
+    "preferencias_incumplidas": 17,
+    "preferencias_total": 34,
+    "preferencias_cumplidas_pct": 50.0,
+    "preferencias_unidades_pct": 59.34065934065934
+  }
+]

@@ -93,7 +93,7 @@ def emitir(tipo, datos):
 def configuracion(caso):
     return ag.ConfiguracionAG(tam_poblacion=caso["poblacion"], elitismo=1,
                               generaciones=caso["generaciones"], semilla=caso["semilla"],
-                              tam_torneo=caso.get("torneo", 3))
+                              tam_torneo=caso.get("torneo", 3), reparacion=caso.get("reparacion", "adaptativa"))
 
 
 def medir_ag(problema, caso):

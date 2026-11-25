@@ -79,7 +79,10 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict) or set(data) - {"problema", "configuracion"}:
                 raise ValueError("Se espera un objeto con problema y configuracion")
             problem = problema_desde_dict(data["problema"])
-            config = ConfiguracionAG(**data.get("configuracion", {}))
+            parametros = data.get("configuracion", {})
+            if ruta == '/api/recuperar' and isinstance(parametros, dict):
+                parametros = {"reparacion": "aleatoria", **parametros}
+            config = ConfiguracionAG(**parametros)
             if (problem.fin - problem.inicio).days > 366 or len(problem.turnos) > 1500 or len(problem.enfermeros) > 200 or sum(t.cobertura_minima for t in problem.turnos) > 3000:
                 raise ValueError("El servidor local admite hasta 367 días, 1500 turnos, 200 personas y 3000 plazas")
             if config.tam_poblacion > 100 or config.generaciones > 200 or config.tam_torneo > 100:

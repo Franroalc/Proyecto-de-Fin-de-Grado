@@ -22,8 +22,11 @@ class ConfiguracionAG:
     tam_torneo: int = 3
     paciencia: int = 15
     semilla: int | None = None
+    reparacion: str = "adaptativa"
 
     def __post_init__(self) -> None:
+        if self.reparacion not in ("adaptativa", "aleatoria", "mrv"):
+            raise ValueError("reparacion debe ser adaptativa, aleatoria o mrv")
         validar_entero(self.tam_poblacion, "tam_poblacion", 2)
         validar_entero(self.generaciones, "generaciones")
         validar_entero(self.elitismo, "elitismo", 1)
@@ -76,7 +79,7 @@ def algoritmo_genetico(
     inicio = perf_counter()
     rng = Random(config.semilla)
     ids = tuple(e.id for e in problema.enfermeros)
-    poblacion = generar_poblacion(config.tam_poblacion, problema, rng, comprobar)
+    poblacion = generar_poblacion(config.tam_poblacion, problema, rng, comprobar, config.reparacion)
     progreso = []
     mejor_clave = None
     estancamiento = 0
@@ -109,6 +112,6 @@ def algoritmo_genetico(
             madre = seleccion_torneo(poblacion, evaluaciones, rng, config.tam_torneo)
             hijo = cruce(padre, madre, rng) if rng.random() < config.prob_cruce else padre
             hijo = mutacion(hijo, ids, rng, config.prob_mutacion)
-            nueva.append(reparar(hijo, problema, rng, comprobar))
+            nueva.append(reparar(hijo, problema, rng, comprobar, config.reparacion))
         poblacion = nueva
     return ResultadoAG(mejor, evaluacion, tuple(progreso), perf_counter() - inicio, config)

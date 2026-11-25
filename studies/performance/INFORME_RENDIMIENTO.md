@@ -203,3 +203,35 @@ Los tres pilotos coincidieron con la fase 1 en configuración, fitness de cada g
 Pasaron 39 pruebas de Python y cuatro recorridos de navegador. El test diferencial comprueba 4.440 estados en 120 escenarios aleatorios reproducibles (estado vacío, 18 inserciones y sus 18 reversiones por escenario). Incluye asignaciones inválidas simultáneas, historial, guardias, medianoche y cambios de semana ISO, mes y año. Exige igualdad entera del recuento duro y compara los cuatro componentes blandos a nueve decimales. La prueba de reparación de la fase 0 conserva además el cuadrante y el estado del generador aleatorio en sus 60 semillas. [Pruebas de deltas](../../tests/test_incremental.py)
 
 La batería completó 15/15 ejecuciones con cobertura completa. Cada traza de fitness y cada desglose final coincidió exactamente con la ejecución original de igual escenario y semilla. En L, sobre cinco semillas, G0 tardó 0,272 s de media frente a 72,84 s en la batería original, y G1 tardó 0,106 s frente a 26,82 s. El pico medio en L pasó de 21,44 a 23,74 MiB. Estos tiempos corresponden a la población de dos individuos del plan medido. [Batería fase 2](datos/fase2-bateria/resultados.json) · [Batería original](datos/bateria/resultados.json)
+## 12. Priorización dinámica e intercambios locales (fase 3)
+
+La estrategia `mrv` elige la plaza con menos candidatos admisibles en el cuadrante parcial. Agrupa plazas idénticas de un turno y usa la permutación de la semilla para desempatar. Tras cada inserción, solo el calendario de la persona elegida puede cambiar la admisibilidad de esa persona en otros turnos. Las candidaturas se comprueban con inserciones reversibles. Las plazas con dominio vacío pasan a reparación local. Para cubrir una vacante se intenta trasladar A desde otra plaza y asignar B al puesto original de A. Se reconstruye únicamente el calendario del donante. Una cadena fallida recupera las asignaciones y contadores previos. La búsqueda explora hasta 48 plazas donantes por vacante, con comprobaciones de cancelación.
+
+Por defecto, `adaptativa` comienza con la construcción rápida de fase 2, intenta intercambios si quedan huecos y recurre a la construcción MRV si persisten. Entre dos propuestas parciales selecciona por faltas duras y después por coste blando. La opción `aleatoria` reproduce la fase 2. La estrategia se selecciona en Configuración, con `--reparacion` en la CLI o mediante `configuracion.reparacion` en JSON. Una semilla reproduce cada estrategia a igual configuración y entorno.
+
+### Cobertura en instancias ajustadas
+
+Se evaluó una construcción por estrategia y semilla (42–46) en dos escenarios de 59 plazas. Las asignaciones ocupadas cumplieron las reglas duras.
+
+| Escenario | Fase 2, vacantes por semilla | Adaptativa | MRV desde el inicio |
+| --- | --- | --- | --- |
+| UCI con refuerzo | 2, 3, 3, 3, 1 | 0, 0, 0, 0, 0 | 0, 0, 0, 0, 0 |
+| UCI con baja | 4, 3, 5, 3, 3 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1 |
+
+En UCI con baja la plaza renal G12 del 8 de octubre de 2026 carece de candidatos compatibles por competencias y disponibilidad. Esto impone una vacante como mínimo. Ambas estrategias nuevas alcanzaron esa cota. En UCI con refuerzo la adaptativa alcanzó cobertura completa en 43 ms de media y MRV en 41 ms en esta prueba de una construcción.
+
+Con un segundo de pared por método y semilla se comparó el AG (población 4, élite 1, hasta 10 generaciones por arranque) con construcción aleatoria repetida, ambos con reparación adaptativa. Se puntuaron solo cuadrantes evaluados antes del corte. En UCI con refuerzo ambos obtuvieron 5/5 factibles. El AG obtuvo coste blando medio 128,66 y cumplió el 48,2 % de preferencias, frente a 152,04 y 41,2 % para construcción repetida. La primera solución puntuada como factible llegó a los 161 ms y 47 ms de media, respectivamente (el AG puntúa después de construir la población inicial). En UCI con baja los dos métodos terminaron con una vacante en todas las semillas. La carga del equipo afecta al número de evaluaciones que caben en un segundo. [Datos individuales](datos/fase3-uci.json) · [Experimento reproducible](comparar_reparacion.py)
+
+### Coste en la batería de escala
+
+La estrategia adaptativa completó los 15 casos con cobertura completa y cero llamadas al fitness completo desde reparación. La tabla compara el tiempo medio del AG y el coste blando final sobre las mismas cinco semillas.
+
+| Escenario | Tiempo AG fase 2 → 3 (s) | Coste blando fase 2 → 3 | Pico medio fase 3 (MiB) |
+| --- | ---: | ---: | ---: |
+| S | 0,224 → 0,228 | 101,30 → 99,41 | 21,39 |
+| M | 0,196 → 0,186 | 527,68 → 527,68 | 22,38 |
+| L | 0,378 → 0,352 | 1.235,23 → 1.235,23 | 23,66 |
+
+Se ejecutó además MRV desde el inicio con semilla 42 y los mismos presupuestos genéticos. En L, MRV tardó 11,00 s de AG con coste blando 1.261,13 y la adaptativa obtuvo 1.207,47 en menos de medio segundo. Esta medición motivó reservar el cálculo de todos los dominios para los casos con vacantes en la configuración predeterminada. [Batería adaptativa](datos/fase3-bateria/resultados.json) · [Prueba de MRV](datos/fase3-mrv/resultados.json)
+
+Pasaron 43 pruebas de Python y cuatro recorridos de navegador. Las pruebas contrastan la elección MRV y su dominio con enumeración exhaustiva del oráculo en un caso semanal, comprueban la recuperación de una plaza especializada mediante intercambio, la reversión tras un relevo imposible y la reproducibilidad. [Pruebas de fase 3](../../tests/test_mrv.py)

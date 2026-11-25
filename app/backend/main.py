@@ -20,11 +20,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mutacion", type=float, default=defaults.prob_mutacion)
     parser.add_argument("--cruce", type=float, default=defaults.prob_cruce)
     parser.add_argument("--paciencia", type=int, default=defaults.paciencia)
+    parser.add_argument("--reparacion", choices=("adaptativa", "aleatoria", "mrv"), default=defaults.reparacion)
     args = parser.parse_args(argv)
     try:
         config = ConfiguracionAG(tam_poblacion=args.poblacion, generaciones=args.generaciones,
                                 elitismo=args.elitismo, tam_torneo=args.torneo, prob_mutacion=args.mutacion,
-                                prob_cruce=args.cruce, paciencia=args.paciencia, semilla=args.semilla)
+                                prob_cruce=args.cruce, paciencia=args.paciencia, semilla=args.semilla,
+                                reparacion=args.reparacion)
         problema = cargar_problema(args.entrada)
         if args.entrada.resolve() == args.salida.resolve():
             raise ValueError("La salida debe ser distinta de la entrada")

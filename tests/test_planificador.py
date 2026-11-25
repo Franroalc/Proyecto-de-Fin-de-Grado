@@ -213,7 +213,7 @@ class AlgoritmoTests(unittest.TestCase):
 
     def test_traza_y_cuadrante_de_referencia(self):
         p = cargar_problema(Path(__file__).resolve().parents[1] / "examples/urgencias_semana.json")
-        r = algoritmo_genetico(p, ConfiguracionAG(tam_poblacion=5, generaciones=5, semilla=41))
+        r = algoritmo_genetico(p, ConfiguracionAG(tam_poblacion=5, generaciones=5, semilla=41, reparacion="aleatoria"))
         ids = (20, 70, 80, 20, 70, 40, 60, 50, 10, 40, 30, 20, 70, 30, 50, 40, 10, 60, 50, 30, 10)
         self.assertEqual(r.cromosoma, tuple(f"ENF-{i}" for i in ids))
         self.assertEqual([(g.incumplimientos_duros, g.penalizacion_blanda) for g in r.historial],
@@ -259,7 +259,7 @@ class AlgoritmoTests(unittest.TestCase):
                             carga[e.id] += t.duracion_horas
                             break
                         genes[i] = None
-                self.assertEqual(reparar(heredado, p, rng_motor), tuple(genes))
+                self.assertEqual(reparar(heredado, p, rng_motor, estrategia="aleatoria"), tuple(genes))
                 self.assertEqual(rng_motor.getstate(), rng.getstate())
 
     def test_reproducibilidad_y_elitismo(self):
