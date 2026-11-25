@@ -6,6 +6,13 @@ y en el [contrato de datos, API y CLI](../../documents/development/05_datos_api_
 
 Los formularios permiten editar plantilla, disponibilidad, coberturas, historial y configuración. El editor JSON da acceso al problema completo. Los cambios en el problema o la configuración genética retiran el resultado anterior. Usa las descargas para conservar los datos al cerrar la sesión.
 
+## Estructura del código
+
+- `src/main.jsx` monta la aplicación. `src/App.jsx` coordina la navegación y el estado entre secciones.
+- `src/pages/` contiene las pantallas de Cuadrante, Plantilla, Configuración y Datos JSON. Coberturas e Historial comparten `TurnosPage.jsx`.
+- `src/features/` agrupa el calendario y su exportación, la recuperación de escenarios, la edición de disponibilidad y los campos de turno.
+- `src/shared/` reúne los componentes reutilizables, el cliente HTTP, las utilidades JSON, las etiquetas y los estilos.
+
 ## Ejecutar
 
 Desde la raíz del repositorio:

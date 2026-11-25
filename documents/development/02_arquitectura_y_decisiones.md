@@ -8,7 +8,7 @@ La aplicación separa el modelo de planificación y la búsqueda de sus canales 
 
 ```mermaid
 flowchart TB
-    U[Usuario] --> UI[React: main.jsx]
+    U[Usuario] --> UI[React: App.jsx]
     UI --> CLIENTE[api.js: fetch]
     CLIENTE --> HTTP[server.py: HTTP local]
     CLI[main.py: CLI] --> JSON[serialization.py]
@@ -45,7 +45,9 @@ La capa `algorithm/` depende de `domain/`. Los adaptadores de `io/` utilizan el 
 | [__init__.py](../../app/backend/__init__.py) | Exportaciones públicas del paquete | Tipos principales y `algoritmo_genetico` |
 | [server.py](../../app/backend/server.py) | Rutas HTTP y distribución estática | `Handler`, `MAX_BODY`, `OPTIMIZER_LOCK` |
 | [trabajos.py](../../app/backend/trabajos.py) | Hilo de cálculo, progreso y cancelación | `Trabajo`, `iniciar`, `consultar` |
-| [main.jsx](../../app/frontend/src/main.jsx) | Estado y pantallas del navegador | `App`, `NumberField`, `download` |
+| [main.jsx](../../app/frontend/src/main.jsx) | Punto de entrada de React | Montaje de `App` |
+| [App.jsx](../../app/frontend/src/App.jsx) | Navegación, estado compartido y coordinación de la planificación | `App` |
+| [pages/](../../app/frontend/src/pages/) | Pantallas del navegador | Cuadrante, plantilla, turnos, configuración y datos JSON |
 | [api.js](../../app/frontend/src/shared/api.js) | Peticiones y errores del cliente | `api` |
 | [styles.css](../../app/frontend/src/shared/styles.css) | Presentación y adaptación de pantalla | Rejillas, tabla, estados de turno y consultas de medios |
 | [vite.config.js](../../app/frontend/vite.config.js) | Desarrollo y proxy de API | Redirección `/api` al backend |

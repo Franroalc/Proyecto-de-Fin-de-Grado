@@ -30,4 +30,4 @@ El navegador conserva temporalmente los cambios. Las descargas se generan localm
 
 ## Componentes
 
-`main.jsx` coordina los datos aplicados, el borrador, el trabajo activo y el resultado. `formularios.jsx` agrupa la edición de disponibilidad y `Turnos.jsx` gestiona coberturas e historial. `CampoConAyuda.jsx` aporta etiquetas y ayuda contextual. `calendarWeeks.js` calcula los bloques y `calendarPdf.js` genera los PDF y el ZIP mediante jsPDF y fflate. `escenarios.js` valida la envoltura del formato legado antes de enviar la ejecución al servidor.
+`App.jsx` coordina los datos aplicados, el borrador, el trabajo activo y el resultado. En `pages/`, `TurnosPage.jsx` presenta coberturas e historial con los mismos campos de turno. `features/plantilla/Disponibilidad.jsx` agrupa la edición de ausencias, preferencias y competencias. `shared/ui/CampoConAyuda.jsx` aporta etiquetas y ayuda contextual. En `features/cuadrante/`, `calendarWeeks.js` calcula los bloques y `calendarPdf.js` genera los PDF y el ZIP mediante jsPDF y fflate. `features/datos/escenarios.js` valida la envoltura del formato legado antes de enviar la ejecución al servidor.
