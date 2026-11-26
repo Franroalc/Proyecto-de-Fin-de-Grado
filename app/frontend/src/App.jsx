@@ -99,7 +99,7 @@ export function App() {
       </section>}
       <div aria-live="polite">{notice && <div className="notice">{notice}</div>}</div>
       {loading ? <p>Cargando datos del backend…</p> : !problem ? <button onClick={load}>Reintentar conexión</button> : <>
-        <div className="stats"><article><span>Equipo asistencial</span><strong>{problem.enfermeros.length}<small> profesionales</small></strong></article><article><span>Cobertura solicitada</span><strong>{problem.turnos.reduce((n, t) => n + t.cobertura_minima, 0)}<small> plazas</small></strong></article><article><span>Horizonte de planificación</span><strong className="dates">{problem.inicio} <span>→</span> {problem.fin}</strong></article></div>
+        <div className="stats"><article><span>Equipo asistencial</span><strong>{problem.enfermeros.length}<small> profesionales</small></strong></article><article><span>Cobertura solicitada</span><strong>{problem.turnos.reduce((n, t) => n + (t.cobertura_minima ?? 1), 0)}<small> plazas</small></strong></article><article><span>Horizonte de planificación</span><strong className="dates">{problem.inicio} <span>→</span> {problem.fin}</strong></article></div>
         {dirty && <div className="alert">Hay cambios JSON pendientes. Aplícalos o descártalos en Datos JSON antes de generar.</div>}
         <fieldset aria-label={tab} disabled={busy || loading || (dirty && tab !== 'Datos JSON')} className="content">
           {tab === 'Cuadrante' && <CuadrantePage result={result} weekIndex={weekIndex}
