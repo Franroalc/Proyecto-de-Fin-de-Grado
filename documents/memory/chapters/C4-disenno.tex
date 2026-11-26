@@ -109,4 +109,35 @@ Sea $P(x)$ la suma de los pesos individuales de las preferencias incumplidas den
   B(x) = w_p P(x) + \sum_m w_m D_m(x).
 \]
 Los pesos determinan cuánto influye cada magnitud al combinar horas y recuentos. Comparamos las propuestas por la clave $(H(x), B(x))$ en orden lexicográfico. Así, una reducción de $H$ prevalece sobre cualquier variación de $B$, y el coste blando decide cuando hay igualdad de incidencias duras. El resultado conserva sus cuatro términos para poder interpretarlos junto al calendario.
+
+El algoritmo~\ref{alg:fitness} resume \texttt{calcular\_fitness} y conecta la comprobación de descansos con el cálculo de las preferencias y la dispersión. Cada incidencia se registra por separado en la lista $I$, de la que se obtiene $H(x)$. Para el coste blando calculamos $P(x)$ sobre el calendario que incluye el historial y $D_m(x)$ sobre la carga relativa de las asignaciones nuevas. El objeto \texttt{Evaluacion} conserva $I$, el coste y su desglose ponderado, y expone la clave lexicográfica con la que se comparan los cromosomas.
+
+\begin{algoritmo}{Evaluación completa de un cromosoma}
+  \label{alg:fitness}
+  \begin{pseudocodigo}
+    \palabraclave{Entrada:} cromosoma $x$ e instancia de planificación. \\
+    Validar que hay un gen por plaza y que cada gen es $\bot$ o un identificador de $E$. \\
+    Inicializar la lista $I$ vacía, $P(x)\gets 0$ y los calendarios nuevos por profesional. \\
+    \palabraclave{Para cada} gen y su turno: \\
+    \> \palabraclave{Si} el gen es $\bot$, añadir a $I$ una vacante. \\
+    \> \palabraclave{Si no}, añadir el turno al calendario nuevo de la persona asignada. \\
+    \> \> Registrar, por separado, ausencia y falta de competencias si proceden. \\
+    \palabraclave{Para cada} profesional $e$: \\
+    \> Ordenar el historial y los turnos nuevos por inicio e identificador. \\
+    \> \palabraclave{Para cada} par ordenado $(i,j)$ con $j$ nuevo: \\
+    \> \> \palabraclave{Si} $a_j < b_i$, registrar un solapamiento. \\
+    \> \> \palabraclave{En otro caso, si} $a_j-b_i < d_i$, registrar un descanso insuficiente. \\
+    \> Acumular los tramos de horas por semana ISO, mes y año, incluido el historial. \\
+    \> Registrar excesos de los topes activos en períodos con horas nuevas. \\
+    \> Registrar el exceso del máximo de turnos nuevos, si hay un límite. \\
+    \> Contar rachas por días trabajados y fechas de inicio de noches. \\
+    \> Registrar cada exceso de racha que recaiga en una fecha con actividad nueva de ese tipo. \\
+    \> Añadir a $P(x)$ los pesos de preferencias incumplidas dentro del horizonte. \\
+    \> Obtener $z_{em}\gets v_{em}(x)/f_e$ para horas, noches y festivos nuevos. \\
+    Calcular $D_m(x)$ como desviación absoluta media de $z_{em}$ para cada métrica $m$. \\
+    Formar el desglose $W$ con $w_pP(x)$ y los tres términos $w_mD_m(x)$. \\
+    Obtener $H(x)\gets |I|$ y $B(x)\gets w_pP(x)+\sum_m w_m D_m(x)$. \\
+    \palabraclave{Devolver} la evaluación $(I,B(x),W)$ con clave $(H(x),B(x))$.
+  \end{pseudocodigo}
+\end{algoritmo}
 \end{document}

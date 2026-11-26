@@ -19,6 +19,34 @@ Para construir la generación cero, el algoritmo aplica la reparación a cromoso
 
 La función \path{calcular_fitness} calcula la puntuación completa y proporciona los códigos de incumplimiento y el desglose blando del mejor individuo. Puesto que dos cromosomas idénticos obtienen la misma evaluación, reutilizamos esa puntuación dentro de la generación y conservamos en la caché únicamente las evaluaciones de la élite al pasar a la siguiente. La búsqueda concluye cuando agota el número de generaciones posteriores a G0, alcanza la clave $(0, 0)$ o acumula el número configurado de generaciones sin mejora. Con la misma revisión, orden de los datos, configuración, semilla y entorno, el generador aleatorio local permite reproducir las decisiones.
 
+El algoritmo~\ref{alg:genetico} combina la evaluación del algoritmo~\ref{alg:fitness} con la reparación del algoritmo~\ref{alg:reparar}. Cada torneo elige el individuo de menor clave de una muestra sin reemplazo, acotada por el tamaño de la población. Si se omite el cruce o hay menos de dos genes, la mutación parte del primer progenitor. Durante la búsqueda, una función de control opcional puede interrumpir la ejecución y otra puede comunicar el progreso de cada generación.
+
+\begin{algoritmo}{Búsqueda genética con reparación y caché poblacional}
+  \label{alg:genetico}
+  \begin{pseudocodigo}
+    \palabraclave{Entrada:} instancia y configuración del algoritmo genético. \\
+    Inicializar el generador aleatorio local con la semilla configurada. \\
+    Formar la población $G_0$ reparando un cromosoma vacío por individuo. \\
+    Inicializar caché $C$ y traza vacías, mejor clave aún sin valor y contador $s\gets 0$. \\
+    \palabraclave{Para cada} generación $g$, desde $0$ hasta el límite configurado: \\
+    \> \palabraclave{Para cada} cromosoma $x$ de $G_g$: \\
+    \> \> \palabraclave{Si} $x$ no está en $C$, guardar $C[x]\gets\texttt{calcular\_fitness}(x)$. \\
+    \> Obtener un orden estable de índices de $G_g$ según su clave lexicográfica en $C$. \\
+    \> Tomar $x^\ast$ del primer índice y registrar su clave $K$ en la traza de $g$. \\
+    \> \palabraclave{Si} $K$ mejora estrictamente la mejor clave o es la primera, guardarla y poner $s\gets0$. \\
+    \> \palabraclave{Si no}, incrementar $s$. \\
+    \> \palabraclave{Si} se cumple el límite, $K=(0,0)$ o $s$ alcanza la paciencia, salir del bucle. \\
+    \> Copiar los primeros individuos a $G_{g+1}$ según el tamaño de la élite. \\
+    \> Conservar en $C$ únicamente las evaluaciones de esos cromosomas de élite. \\
+    \> \palabraclave{Mientras} $G_{g+1}$ no alcance el tamaño de población: \\
+    \> \> Elegir dos progenitores de $G_g$ mediante dos torneos. \\
+    \> \> Aplicar cruce de un punto con la probabilidad configurada. \\
+    \> \> Para cada gen, con la probabilidad de mutación, sortear su valor en $E\cup\{\bot\}$. \\
+    \> \> Reparar el descendiente con el modo configurado y añadirlo a $G_{g+1}$. \\
+    \palabraclave{Devolver} $x^\ast$, su evaluación, la traza, la duración y la configuración.
+  \end{pseudocodigo}
+\end{algoritmo}
+
 \subsection{Cuello de botella y reparación incremental}
 
 Los perfiles del motor de referencia mostraron que el evaluador completo acumulaba más del 98\,\% del tiempo. Cada intento de inserción volvía a evaluar el cuadrante aunque solo cambiara una plaza. Para reducir ese coste, reutilizamos los datos estáticos de turnos y plazas, conservamos el recuento de incumplimientos duros entre intentos de reparación e incorporamos una caché para evitar puntuar cromosomas idénticos en la población. Estas medidas redujeron las llamadas, pero la reparación aún necesitaba evaluar el cuadrante completo para comprobar las inserciones que no podía descartar de antemano.
@@ -30,6 +58,40 @@ Con \texttt{EstadoReparacion} sustituimos las consultas al evaluador completo de
 La estrategia \texttt{adaptativa} comienza recorriendo las plazas en orden aleatorio. Para cada una, da prioridad al gen heredado y, a continuación, a quienes tienen menos horas acumuladas en relación con su jornada. Si la primera construcción deja vacantes, intenta cubrirlas directamente y, cuando hace falta, prueba un intercambio. En ese caso, un profesional pasa a la vacante y otro ocupa su plaza de origen. La reparación confirma la cadena completa solo si reduce el número de vacantes sin introducir otros incumplimientos.
 
 Si aún quedan huecos, el algoritmo construye otra propuesta desde un cromosoma vacío mediante MRV (\textit{minimum remaining values}). Prioriza el turno con menos candidatos viables porque postergarlo puede agotar las pocas opciones disponibles. Al reservar esta heurística para cuando persisten vacantes, evitamos calcular los conjuntos de candidatos en cuadrantes ya completos. Tras cada asignación, solo actualizamos los conjuntos que pueden verse afectados. Después de aplicar los intercambios a la propuesta MRV si quedan huecos, comparamos las dos propuestas por incumplimientos duros y coste blando. La estrategia \texttt{mrv} comienza con esa heurística y la \texttt{aleatoria} se limita a recorrer las plazas en orden aleatorio. La exploración acotada puede dejar vacantes incluso si existe un cuadrante factible.
+
+El algoritmo~\ref{alg:reparar} recoge las tres estrategias. El estado comienza con una incidencia por vacante, de modo que una inserción admisible reduce $H$ en una unidad. Los candidatos se filtran por competencias y ausencias. El orden favorece el gen heredado y la menor carga de horas relativa a la jornada, con desempate aleatorio. En MRV, los dominios se comparten entre plazas de un mismo turno, se comprueban con inserciones reversibles y se desempatan por el orden barajado de las plazas. Si el dominio de una plaza está vacío al visitarla, puede intentarse cubrir más adelante mediante relevo.
+
+\begin{algoritmo}{Reparación incremental con construcción adaptativa}
+  \label{alg:reparar}
+  \begin{pseudocodigo}
+    \palabraclave{Entrada:} cromosoma heredado $x$, instancia, generador y modo de reparación. \\
+    Barajar el orden de plazas $\pi$ e inicializar el estado vacío $S$ con el historial. \\
+    \palabraclave{Si} el modo es distinto de \texttt{mrv}: \\
+    \> \palabraclave{Para cada} plaza $i$ en $\pi$: \\
+    \> \> Ordenar los candidatos compatibles por gen heredado $x_i$ y carga relativa. \\
+    \> \> \palabraclave{Para cada} candidato $e$ en ese orden: \\
+    \> \> \> Guardar $h\gets H(S)$ y aplicar la inserción de $e$ en $i$. \\
+    \> \> \> \palabraclave{Si} $H(S)<h$, aceptar y pasar a la plaza siguiente. \\
+    \> \> \> En otro caso, revertir el cambio con \texttt{rollback}. \\
+    \> \palabraclave{Si} el modo es \texttt{aleatoria} o $H(S)=0$, \palabraclave{devolver} los genes de $S$. \\
+    \> Aplicar el intento local a $S$. \\
+    \> \palabraclave{Si} $H(S)=0$, \palabraclave{devolver} los genes de $S$. \\
+    Para MRV, usar $M\gets S$ si el modo es \texttt{mrv}, o un nuevo estado vacío con historial. \\
+    \palabraclave{Mientras} queden plazas pendientes en $M$: \\
+    \> Elegir la plaza con menos candidatos viables y retirarla de las pendientes. \\
+    \> \palabraclave{Si} tiene candidatos, insertar al primero según el mismo orden de prioridad. \\
+    \> \> Actualizar su admisibilidad en los turnos pendientes que puedan verse afectados. \\
+    \palabraclave{Si} quedan vacantes en $M$, aplicar el intento local. \\
+    \palabraclave{Si} el modo es \texttt{mrv}, \palabraclave{devolver} los genes de $M$. \\
+    \palabraclave{Devolver} los genes de $S$ o $M$ según el menor par $(H,B)$, con prioridad a $S$ en empate. \\[2pt]
+    \palabraclave{Intento local} sobre un estado: \\
+    \> \palabraclave{Para cada} vacante en $\pi$, probar primero una inserción directa. \\
+    \> \> Si sigue vacía, probar un traslado a la vacante y un relevo en la plaza de origen. \\
+    \> \> Confirmar si el traslado conserva $H$ y el relevo lo reduce. Si falla, revertir la cadena.
+  \end{pseudocodigo}
+\end{algoritmo}
+
+En el intento local, la inserción directa prescinde de la prioridad del gen heredado. Si falla, se examinan hasta 48 plazas con un donante compatible y un posible relevo. Al retirar al donante se reconstruye únicamente su calendario. El recuento $H$ se compara con el que había antes de retirar al donante y los cambios de una cadena fallida se deshacen en orden inverso. Cuando hay dos propuestas que comparar, el coste blando se obtiene del estado incremental.
 
 \section{Integración con HTTP y línea de comandos}
 

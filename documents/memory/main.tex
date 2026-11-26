@@ -132,6 +132,22 @@
 % Paquetes para figuras
 \usepackage{caption}
 \usepackage{subcaption}
+% Bloques de pseudocódigo numerados por capítulo.
+\newcounter{algoritmo}[chapter]
+\renewcommand{\thealgoritmo}{\thechapter.\arabic{algoritmo}}
+\newenvironment{algoritmo}[1]{%
+  \par\addvspace{\medskipamount}\noindent
+  \begin{minipage}{\linewidth}
+    \refstepcounter{algoritmo}%
+    \textbf{Algoritmo~\thealgoritmo.} #1\par\small
+}{%
+  \end{minipage}\par\addvspace{\medskipamount}%
+}
+\newenvironment{pseudocodigo}{%
+  \begin{tabbing}
+    \hspace{1.25em}\=\hspace{1.25em}\=\hspace{1.25em}\=\hspace{1.25em}\=\kill
+}{\end{tabbing}}
+\newcommand{\palabraclave}[1]{\textbf{#1}}
 % Para las tablas
 \usepackage{tabularx}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
