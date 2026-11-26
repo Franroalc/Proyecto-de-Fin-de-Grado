@@ -15,7 +15,7 @@ La programación entera permite formular la asignación con variables binarias y
 
 Los métodos evolutivos mantienen varias propuestas simultáneamente y modifican sus asignaciones mediante operadores aleatorios. En planificación de enfermería, Abayomi-Alli et al. combinan operadores genéticos y memoria tabú en un caso hospitalario~\cite{abayomi2022}. La memoria tabú permite condicionar el recorrido de la búsqueda con información sobre decisiones anteriores. Turnia conserva los mejores individuos de cada generación y utiliza una reparación constructiva que comprueba la compatibilidad de las asignaciones heredadas. Su estado evolutivo consiste en la población actual y la traza del mejor valor por generación.
 
-Wang et al. combinan una construcción voraz acotada, programación entera y un algoritmo genético local con codificación dinámica~\cite{wang2023}. Su evaluación usa instancias ORTEC y compara métodos sobre el mismo banco de pruebas. La comparación bajo unas reglas comunes también orienta nuestra evaluación. Tomamos la población inicial como punto de partida y usamos la construcción repetida como referencia para comprobar si es posible obtener la misma mejora generando más cuadrantes desde cero.
+Wang et al. combinan una construcción voraz acotada, programación entera y un algoritmo genético local con codificación dinámica~\cite{wang2023}. Su evaluación usa instancias ORTEC y compara métodos sobre el mismo banco de pruebas. En nuestro caso, comparamos la búsqueda genética con la construcción repetida de cuadrantes desde cero para estudiar el efecto de combinar y modificar soluciones frente a invertir el presupuesto en nuevas construcciones.
 
 \section{Herramientas y transferencia al proyecto}
 

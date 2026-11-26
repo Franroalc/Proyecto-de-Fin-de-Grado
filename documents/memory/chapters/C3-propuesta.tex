@@ -35,14 +35,14 @@ En la tabla~\ref{tab:requisitos}, asociamos cada requisito a un resultado observ
 
 \section{Requisitos de calidad y delimitación}
 
-Para que el diagnóstico sirva al revisar el cuadrante, cada incumplimiento incluye un código, una explicación y, cuando corresponde, la persona o el turno afectados. Repetir la búsqueda exige conservar la entrada, la configuración y la versión del código. Por eso, ambos puntos de entrada invocan un núcleo que podemos probar de forma independiente. La validación comprueba primero los datos y sus invariantes. Una vez admitida la instancia, la búsqueda intenta construir un cuadrante factible.
+Para que el diagnóstico sirva al revisar el cuadrante, cada incumplimiento incluye un código, una explicación y, cuando corresponde, la persona o el turno afectados. La línea de comandos y la API comparten un núcleo que podemos probar de forma independiente, de modo que ambas aplican las mismas reglas. Para repetir la búsqueda conservamos la entrada, la configuración y la versión del código. El núcleo comprueba la validez de los datos antes de intentar construir un cuadrante factible.
 
-El prototipo emplea archivos JSON para conservar los datos y mantiene el trabajo en curso en el estado temporal del navegador. Acotamos el flujo a la elaboración y revisión local del cuadrante, ya que la aprobación institucional, la publicación y la integración con sistemas de personal requieren un alcance propio. Del mismo modo, partimos de ausencias ya autorizadas para calcular la disponibilidad. El saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas exigirían reglas adicionales. Las referencias de la propuesta documentan esta delimitación y los experimentos usan un perfil ficticio.
+El prototipo emplea archivos JSON para conservar los datos y mantiene el estado de edición en el navegador. Acotamos el flujo a la elaboración y revisión local del cuadrante, ya que la aprobación institucional, la publicación y la integración con sistemas de personal requieren un alcance propio. Del mismo modo, partimos de ausencias ya autorizadas para calcular la disponibilidad. El saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas exigirían reglas adicionales. Por ello, los experimentos emplean instancias ficticias y evalúan las reglas implementadas.
 
 \section{Planificación del trabajo en doce semanas}
 \label{sec:plan-trimestre}
 
-Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales y un total de 240 horas. La tabla~\ref{tab:plan-trimestre} ordena el trabajo de una persona en semanas relativas al inicio y propone un resultado verificable para cerrar cada fase.
+Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales y un total de 240 horas. La tabla~\ref{tab:plan-trimestre} distribuye la dedicación de una persona por semanas e indica el resultado esperado de cada tarea.
 
 \begin{table}[!ht]
   \centering
@@ -51,7 +51,7 @@ Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales
   \renewcommand{\arraystretch}{1.2}
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}r>{\raggedright\arraybackslash}p{.25\linewidth}Y@{}}
     \hline
-    Semanas & Horas & Paquete de trabajo & Resultado para cerrar la fase \\
+    Semanas & Horas & Paquete de trabajo & Resultado verificable \\
     \hline
     1--2   & 40 & Análisis y alcance & Reglas priorizadas, revisión bibliográfica inicial y casos de referencia. \\
     3--4   & 40 & Modelo y evaluación & Instancia JSON validada y pruebas de cobertura, contratos y fronteras temporales. \\
@@ -64,11 +64,11 @@ Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales
   \end{tabularx}
 \end{table}
 
-Situamos el modelo y el evaluador antes de los operadores porque necesitamos comprobar qué asignaciones cumplen las reglas antes de construir sobre ellas. La consola permite probar el algoritmo en paralelo con el desarrollo de la interfaz. Documentamos los requisitos y las decisiones a medida que se concretan, y reservamos la última fase para analizar los resultados, revisar las referencias y preparar la entrega.
+El modelo y el evaluador permiten comprobar qué asignaciones satisfacen las reglas antes de implementar los operadores que las generan y modifican. La consola permite verificar el algoritmo mientras se desarrolla la interfaz. El plan reserva tiempo para analizar los resultados una vez integrado el sistema y documentar cómo reproducirlos.
 
 \subsection{Riesgos y criterio de cierre}
 
 Las políticas de un centro pueden requerir reglas y datos que no estén disponibles durante el trimestre. Por ello, explicitamos los parámetros, solicitamos el historial como parte de la entrada y trabajamos con un escenario ficticio. También limitamos el presupuesto de búsqueda y medimos el comportamiento al aumentar el tamaño de las instancias, porque el número de plazas y el volumen del historial pueden elevar el tiempo de cálculo. Si se retrasa la integración, la consola permite seguir ejecutando y verificando el núcleo.
 
-Consideramos cerrado el trabajo cuando es posible reproducir un cuadrante, identificar sus vacantes, comprobar las restricciones y comparar la búsqueda con una referencia.
+Los criterios de entrega son poder reproducir un cuadrante, identificar sus vacantes, comprobar las restricciones y comparar la búsqueda genética con la construcción repetida.
 \end{document}

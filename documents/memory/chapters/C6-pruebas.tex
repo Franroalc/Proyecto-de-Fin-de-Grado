@@ -7,13 +7,13 @@
 
 Verificamos el dominio, la búsqueda, la consola y la API HTTP con 43 pruebas de Python. También comprobamos la edición, la validación y la descarga mediante cuatro recorridos de Playwright en Chromium. Los comandos figuran en el anexo~\ref{A:contratos}. Queda pendiente la evaluación con personal de planificación.
 
-Contrastamos \path{EstadoReparacion} con \path{calcular_fitness} en 4\,440 estados de 120 escenarios reproducibles, con inserciones y reversiones anidadas. Exigimos el mismo recuento de incidencias duras y comparamos los cuatro componentes blandos a nueve decimales. En una prueba de frontera verificamos el cromosoma reparado y el estado del generador aleatorio frente a la reparación histórica en 60 semillas. Las pruebas de MRV enumeran los candidatos viables con el oráculo y cubren tanto un intercambio exitoso como la restauración de los dos calendarios si el relevo falla.
+Contrastamos \path{EstadoReparacion} con \path{calcular_fitness} en 4\,440 estados de 120 escenarios reproducibles, con inserciones y reversiones anidadas. Exigimos el mismo recuento de incidencias duras y comparamos los cuatro componentes blandos a nueve decimales. En un caso que cruza el fin de año, verificamos con 60 semillas que la reparación incremental en orden aleatorio conserva el cromosoma y el estado del generador respecto a la reparación que evalúa el cuadrante completo en cada intento. Las pruebas de MRV usan \path{calcular_fitness} para enumerar los candidatos viables y comprueban también que un intercambio válido se acepta y que, si falla el relevo, se restauran los dos calendarios.
 
 \section{Metodología de la batería S, M y L}
 
 El banco utiliza tres instancias sintéticas de urgencias con competencias, ausencias, preferencias e historial. Para confirmar que cada una admite una solución, comprobamos con el evaluador completo un cuadrante testigo que proporciona el generador. A continuación, el algoritmo construye su propia población sin incorporar ese testigo.
 
-Emparejamos las ejecuciones originales y finales por instancia y semilla, de la 42 a la 46. Fijamos una élite, probabilidad de cruce $0{,}85$, mutación por gen $0{,}08$ y paciencia de 15 generaciones. Ejecutamos el plan en Windows 11 con CPython 3.14.7 sobre un AMD Ryzen 7 5700X, con un proceso de cálculo por caso. El supervisor limitó la memoria comprometida a 512\,MiB y el tiempo global a 720\,s por batería.
+Comparamos el motor original, que evaluaba el cuadrante completo en cada intento de reparación, con el motor de reparación incremental adaptativa. Emparejamos las ejecuciones por instancia y semilla, de la 42 a la 46. Fijamos una élite, probabilidad de cruce $0{,}85$, mutación por gen $0{,}08$ y paciencia de 15 generaciones. Ejecutamos el plan en Windows 11 con CPython 3.14.7 sobre un AMD Ryzen 7 5700X, con un proceso de cálculo por caso. El supervisor limitó la memoria comprometida a 512\,MiB y el tiempo global a 720\,s por batería.
 
 \begin{table}[!ht]
   \centering
@@ -39,12 +39,12 @@ En las 15 ejecuciones de cada batería obtuvimos cobertura completa sin incumpli
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Baterías original y final. Medias de cinco semillas por escenario}
+  \caption{Motor original y motor de reparación adaptativa. Medias de cinco semillas por escenario}
   \label{tab:impacto-rendimiento}
   \renewcommand{\arraystretch}{1.3}
   \begin{tabular}{@{}lccc@{}}
     \hline
-    Métrica, original \(\to\) final & S & M & L \\
+    Métrica, original \(\to\) adaptativo & S & M & L \\
     \hline
     G0 (s) & \(1{,}247 \to 0{,}036\) & \(12{,}862 \to 0{,}090\) & \(72{,}840 \to 0{,}254\) \\
     G1+ (s) & \(0{,}831 \to 0{,}022\) & \(4{,}802 \to 0{,}032\) & \(26{,}819 \to 0{,}095\) \\
@@ -56,13 +56,17 @@ En las 15 ejecuciones de cada batería obtuvimos cobertura completa sin incumpli
   \end{tabular}
 \end{table}
 
-Comprobamos que las 15 trazas de la fase 2, con reparación incremental y orden aleatorio, coincidían con las originales. La validación final reprodujo las trazas de la fase 3, que ya empleaba la estrategia adaptativa. En M y L, cada semilla conservó el coste final original, mientras que en S mejoró en tres semillas y empeoró en dos. El mayor ahorro se obtuvo al retirar las evaluaciones completas de la reparación. En L, G0 fue unas 287 veces más rápida y el pico medio de memoria aumentó 2,47\,MiB. En la batería final, el evaluador completo puntuó la población con una media de 41, 5 y 3 llamadas en S, M y L, respectivamente.
+Para comprobar el efecto de la evaluación incremental sin cambiar el orden de asignación, comparamos la variante con reparación incremental en orden aleatorio con el motor original y obtuvimos las mismas 15 trazas de puntuación por generación. Al repetir la batería con el motor optimizado, reprodujimos las trazas de la variante con reparación adaptativa. Frente al motor original, el coste final con la reparación adaptativa se mantuvo para cada semilla de M y L, mientras que en S mejoró en tres semillas y empeoró en dos.
 
-Los CSV y JSON de \path{studies/performance/datos/} conservan la comparación en \path{bateria} y \path{fase4-bateria}. El procedimiento y las fases intermedias figuran en \path{studies/performance/INFORME_RENDIMIENTO.md}.
+El mayor ahorro se obtuvo al retirar las evaluaciones completas de la reparación. En L, G0 fue unas 287 veces más rápida y el pico medio de memoria aumentó 2,47\,MiB. En el motor con reparación adaptativa, el evaluador completo siguió puntuando la población con una media de 41, 5 y 3 llamadas en S, M y L, respectivamente.
+
+En \path{studies/performance/datos/}, el directorio \path{bateria} contiene las mediciones del motor original y \path{fase4-bateria} las de la repetición con el motor de reparación adaptativa. Ambos conservan las mediciones por caso en CSV y las trazas por generación en JSON. El informe \path{studies/performance/INFORME_RENDIMIENTO.md} describe el procedimiento y reúne los ensayos con las distintas estrategias de reparación.
 
 \section{Calidad y límites de la comparación}
 
-En el ensayo semanal, al igualar el número de cuadrantes construidos, observamos que la construcción repetida alcanzó el mismo coste blando de $2{,}6875$ que el AG en las cinco semillas. En UCI con refuerzo, ambos métodos cubrieron todas las plazas en las cinco semillas con un segundo por método y semilla y reparación adaptativa. El coste blando medio fue 128,66 con el AG y 152,04 con construcción repetida. Con la baja, ambos dejaron una vacante en las cinco semillas. Los datos figuran en \path{studies/performance/datos/fase3-uci.json}.
+En la instancia semanal de urgencias, usamos como presupuesto de la construcción repetida el número de cuadrantes que generó el AG con cada semilla. Con ese presupuesto, ambos métodos alcanzaron un coste blando de $2{,}6875$ en las cinco semillas.
 
-Con el motor histórico, los dos casos de 365 días terminaron sin incumplimientos en 83,009 y 95,445\,s, con tres individuos y una generación tras G0. Dado que la batería final llega a 35 días y mide dos individuos en M y L, extrapolar a horizontes anuales o poblaciones mayores requiere nuevas mediciones. Los datos anuales se conservan en \path{studies/quality/results/escala_completa.csv}.
+Para la comparación en cuidados intensivos, ambos métodos utilizaron la misma reparación adaptativa y dispusieron de un segundo por método y semilla. En la UCI con refuerzo, los dos cubrieron todas las plazas en las cinco semillas, con un coste blando medio de 128,66 para el AG y de 152,04 para la construcción repetida. En la UCI con baja, ambos dejaron una vacante en las cinco semillas. El archivo \path{studies/performance/datos/fase3-uci.json} recoge las mediciones de los ensayos en UCI por escenario, estrategia y semilla.
+
+Con el motor que evaluaba el cuadrante completo en cada intento de reparación, los dos casos de 365 días terminaron sin incumplimientos en 83,009 y 95,445\,s, con tres individuos y una generación tras G0. El archivo \path{studies/quality/results/escala_completa.csv} conserva esas mediciones. La batería con reparación adaptativa llega a 35 días y emplea dos individuos en M y L, de modo que evaluar esa estrategia con horizontes anuales o poblaciones mayores requiere nuevas mediciones.
 \end{document}

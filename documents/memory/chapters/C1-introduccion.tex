@@ -3,7 +3,7 @@
 \chapter{Introducción}
 \label{C:introduccion}
 
-El enunciado de este proyecto plantea diseñar una herramienta de planificación de calendarios basada en algoritmos genéticos~\cite{unedPfg}. En la propuesta preliminar acotamos ese encargo a la enfermería de urgencias del Servicio Andaluz de Salud (SAS), donde la cobertura de mañanas, tardes, noches y guardias debe ajustarse a la disponibilidad y a la jornada de una misma plantilla~\cite{propuestaPfg}. De ese planteamiento nace \emph{Turnia}, un prototipo local con el que podemos describir el problema, generar un cuadrante y examinar las incidencias de la propuesta.
+El enunciado del TFG plantea diseñar una herramienta de planificación de calendarios basada en algoritmos genéticos~\cite{unedPfg}. La propuesta del TFG delimita ese problema a la enfermería de urgencias del Servicio Andaluz de Salud (SAS), donde la cobertura de mañanas, tardes, noches y guardias debe ajustarse a la disponibilidad y a la jornada de una misma plantilla~\cite{propuestaPfg}. Con ese propósito desarrollamos \emph{Turnia}, un prototipo local que permite describir la demanda y la plantilla, generar un cuadrante y examinar sus incidencias.
 
 \section{Problema y motivación}
 
@@ -25,9 +25,9 @@ Nos proponemos diseñar e implementar un prototipo que genere y evalúe cuadrant
 
 \section{Alcance y procedimiento}
 
-Trasladamos al modelo las familias de restricciones de la propuesta y dejamos las políticas del centro como datos de entrada. Así, el planificador recibe los permisos y las vacaciones como ausencias ya autorizadas, mientras que los máximos de horas se expresan como valores efectivos de cada contrato. La evaluación utiliza datos ficticios y reglas de demostración. Para usar el planificador en un centro asistencial habría que validar las reglas aplicables, incorporar las que falten y revisar la calidad del historial.
+Modelamos la cobertura, las competencias, la disponibilidad, el descanso y la jornada, y dejamos como datos de entrada los valores que dependen de la política del centro. Así, el planificador recibe los permisos y las vacaciones como ausencias ya autorizadas, mientras que los máximos de horas se expresan como valores efectivos de cada contrato. La evaluación utiliza datos ficticios y reglas de demostración. Para usar el planificador en un centro asistencial habría que validar las reglas aplicables, incorporar las que falten y revisar la calidad del historial.
 
-Organizamos el desarrollo de modo que la línea de comandos y la interfaz web utilizaran el mismo evaluador y la misma búsqueda. Esto permite comprobar los límites temporales, las respuestas HTTP y el diagnóstico de cuadrantes parciales sin depender de un único punto de entrada. En la evaluación, emparejamos por semilla las ejecuciones del motor original y el optimizado, y recurrimos a la construcción repetida como referencia para estudiar la calidad de la búsqueda. La propuesta distribuye el trabajo en doce semanas y reserva tiempo para pruebas, experimentación y revisión de la memoria.
+La línea de comandos y la interfaz web comparten el evaluador y la búsqueda, lo que permite comprobar el diagnóstico de los cuadrantes parciales en ambos puntos de entrada y verificar por separado el comportamiento de la API. Para medir el rendimiento, emparejamos por semilla las ejecuciones del motor con evaluación completa por intento de reparación y las del motor con reparación incremental adaptativa. Para estudiar la calidad de la búsqueda, usamos como referencia la construcción repetida de cuadrantes. El capítulo~\ref{C:propuesta} recoge la estimación de doce semanas, que incluye las pruebas y la evaluación.
 
 \section{Estructura de la memoria}
 
