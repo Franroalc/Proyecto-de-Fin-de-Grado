@@ -66,7 +66,9 @@ Los resultados por caso en CSV y las trazas por generación en JSON están en \p
 
 \section{Calidad y límites de la comparación}
 
-Comparamos el AG con la construcción repetida en cuatro instancias sintéticas, con las semillas 42 a 46. Ambos métodos emplearon el mismo evaluador completo y la misma reparación incremental adaptativa. Para cada semilla partieron de los mismos diez candidatos. Con dos élites y diez generaciones adicionales, el AG generó 80 hijos. La construcción repetida dedicó esas 80 construcciones a nuevas soluciones independientes. El presupuesto común de 90 candidatos permite comparar los métodos, aunque el trabajo por reparación y el número de evaluaciones completas pueden variar. El primer cuadrante factible se registra al cierre del lote en que se detecta.
+\subsection{Comparación a igual número de candidatos}
+
+Comparamos el AG con la construcción repetida en cuatro instancias sintéticas, con las semillas 42 a 46. Ambos métodos emplearon el mismo evaluador completo y la misma reparación incremental adaptativa. Para cada semilla partieron de los mismos diez candidatos. Con dos élites y diez generaciones adicionales, el AG generó 80 hijos. La construcción repetida invirtió el presupuesto restante en reparar 80 cromosomas vacíos. La comparación iguala los 90 candidatos nuevos por método. El trabajo dentro de una reparación y el número de evaluaciones completas pueden variar. Se contabiliza primero el número de incumplimientos duros \(H\) y, en caso de empate, el coste blando \(B\).
 
 \begin{table}[htbp]
   \centering
@@ -86,11 +88,41 @@ Comparamos el AG con la construcción repetida en cuatro instancias sintéticas,
   \end{tabular}
 \end{table}
 
-En la semana de equidad, 12 profesionales con las mismas competencias cubrieron 42 plazas. Ambos métodos fueron factibles desde el lote inicial. El AG redujo el coste blando en las cinco comparaciones. La mayor parte de la mejora media correspondió a las preferencias. En la UCI con refuerzo, 17 profesionales cubrieron 59 plazas, entre ellas una guardia renal de 24 horas. Ambos métodos encontraron un cuadrante factible en el lote inicial en las cinco semillas, de modo que el experimento no acredita una ventaja del AG en factibilidad ni en el número de candidatos hasta detectarla. La ventaja observada correspondió al coste blando final.
+En la semana de equidad, 12 profesionales con las mismas competencias cubrieron 42 plazas. Ambos métodos fueron factibles desde el lote inicial. El AG redujo el coste blando en las cinco comparaciones. La penalización media por preferencias disminuyó de 38,80 a 23,60. La suma de los componentes de equidad pasó de 8,28 a 8,67. En la UCI con refuerzo, 17 profesionales cubrieron 59 plazas, entre ellas una guardia renal de 24 horas. Ambos métodos detectaron factibilidad en el lote inicial en las cinco semillas. El AG redujo el coste blando final en las cinco comparaciones.
 
 En la variante con baja, los tres profesionales cualificados para la guardia renal del jueves estaban ausentes. Por ello, cualquier cuadrante incumple al menos una restricción dura. Los dos métodos alcanzaron ese mínimo en las cinco semillas y el evaluador identificó siempre la misma plaza vacante. El modelo da el mismo peso duro a cada vacante, por lo que este resultado acredita la localización del déficit estructural.
 
-La instancia de frontera abarca el final de octubre y un cambio de semana ISO. Además de comparar los métodos, evaluamos un cuadrante testigo y sustituciones dirigidas. Estas comprobaron el descanso tras una noche anterior al horizonte, el tope mensual de octubre y el reparto de una noche de domingo en dos horas de la semana que termina y seis de la siguiente. Los dos métodos obtuvieron cobertura completa y el mismo coste blando. Las ejecuciones, sus diagnósticos y las medidas de dispersión se conservan en \path{studies/quality/results/}.
+La instancia de frontera abarca el final de octubre y un cambio de semana ISO. Diez comprobaciones dirigidas incluyen asignaciones justo en el mínimo de descanso de 24 horas, en el tope mensual de 32 horas y en el semanal de 24 horas. Una hora por encima de cada tope activa la incidencia del período correspondiente. La enumeración de las 108 asignaciones completas compatibles con las competencias encontró 21 cuadrantes factibles. Los dos métodos alcanzaron en las cinco semillas el mínimo exacto de coste blando, \(B=0{,}375\).
 
-La prueba de escala aplicó el AG adaptativo a calendarios de 7, 30 y 365 días con 12, 24 y 36 profesionales y 6, 9 y 12 plazas diarias, respectivamente. Cada instancia se ejecutó con tres semillas, tres individuos iniciales, una élite y una generación adicional. Las nueve ejecuciones cubrieron todas las plazas. Los tiempos medianos de pared, incluido el arranque del proceso, fueron 0,22, 0,28 y 2,85\,s. El calendario anual cubrió 4\,380 plazas y obtuvo costes blandos entre 44,41 y 49,68. La serie incrementa simultáneamente el horizonte, la plantilla y las plazas diarias. Por tanto, mide el comportamiento con las cargas elegidas y deja abierta la cuestión de cómo influye cada factor por separado.
+\subsection{Comparación a igual tiempo de pared}
+
+Repetimos las pruebas de equidad y UCI con refuerzo con 15 semillas nuevas (101 a 115), orden alternado de los métodos y datos precalculados antes del cronómetro. Registramos la mejor puntuación disponible a tres plazos por instancia. El AG publica al cierre de cada generación. La construcción repetida publica al cierre del lote inicial y, a partir de ahí, tras cada candidato. En un corte solo se admiten resultados publicados dentro del plazo. Los tres cortes de una semilla proceden de la misma ejecución. El nuevo conjunto de semillas permite comprobar la repetibilidad dentro de las dos instancias.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Resultados disponibles y factibles al vencer cada plazo. El coste medio se calcula sobre los factibles}
+  \label{tab:calidad-tiempo}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \hline
+    & & \multicolumn{2}{c}{Factibles} & \multicolumn{2}{c}{Coste blando medio} \\
+    Instancia & Plazo (s) & AG & Repetida & AG & Repetida \\
+    \hline
+    Equidad           & 0,05 & 15/15 & 15/15 & 50,76 & 51,11 \\
+    Equidad           & 0,15 & 15/15 & 15/15 & 38,44 & 47,75 \\
+    Equidad           & 0,30 & 15/15 & 15/15 & 29,53 & 46,82 \\
+    UCI con refuerzo  & 0,50 & 13/15 & 15/15 & 149,16 & 153,09 \\
+    UCI con refuerzo  & 1,50 & 15/15 & 15/15 & 116,34 & 140,07 \\
+    UCI con refuerzo  & 3,00 & 15/15 & 15/15 & 93,08 & 138,55 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+A 0,50\,s en UCI, la construcción repetida disponía de un cuadrante factible en las 15 semillas. El AG aún no había publicado la población inicial en dos ejecuciones. En los 13 pares comparables, el genético ganó tres, empató nueve y perdió uno. A 3\,s, ambos métodos fueron factibles en todas las semillas y el AG obtuvo menor coste blando en las 15. En equidad, a 0,30\,s, el AG ganó 14 de las 15 comparaciones. A esos plazos el AG también produjo más candidatos con puntuación. La prueba por número de candidatos controla esa diferencia de volumen, mientras que la prueba a tiempo fijo mide el resultado que cada método entrega dentro del plazo. Los tiempos dependen del equipo y de la granularidad con que cada método publica sus resultados.
+
+\subsection{Escala y densidad de demanda}
+
+La serie principal de escala aplicó el AG adaptativo a calendarios de 7, 30 y 365 días con 12, 24 y 36 profesionales y 6, 9 y 12 plazas diarias, respectivamente. Cada instancia se ejecutó con tres semillas, tres individuos iniciales, una élite y una generación adicional. Las nueve ejecuciones cubrieron todas las plazas. Los tiempos medianos de pared, incluido el arranque del proceso, fueron 0,22, 0,28 y 2,86\,s. El calendario anual cubrió 4\,380 plazas y obtuvo costes blandos entre 44,41 y 49,68.
+
+Para separar la densidad de demanda del horizonte, mantuvimos los 30 días, los 24 profesionales, las ausencias, las dos plazas especializadas de triaje por día y la configuración de búsqueda. Aumentar de 9 a 15 plazas diarias elevó el tiempo mediano de 0,28 a 11,60\,s. Los tres cuadrantes obtenidos dejaron entre 23 y 25 de las 450 plazas vacantes, con una cobertura entre el 94,44 y el 94,89\,\%. La factibilidad del caso denso queda abierta. La variación muestra que el coste de generar un cuadrante depende también de cuánto se ajusta la demanda a la disponibilidad de la plantilla. Los resultados por semilla y sus resúmenes se conservan en \path{studies/quality/results/}.
 \end{document}
