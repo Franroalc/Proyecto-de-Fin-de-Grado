@@ -66,11 +66,31 @@ Los resultados por caso en CSV y las trazas por generación en JSON están en \p
 
 \section{Calidad y límites de la comparación}
 
-El presupuesto reducido de la batería permitió medir el cambio de motor con el mismo tamaño de población y el mismo límite de generaciones para cada par de ejecuciones. En particular, con dos individuos en M y L, el ahorro en G0 se observa con pocas construcciones y la comparación en orden aleatorio confirma que la puntuación por generación se conserva. Este diseño informa sobre el coste de construir y evaluar una población pequeña. Para saber qué calidad puede alcanzar la búsqueda en el tiempo liberado hacen falta ensayos con poblaciones mayores, más generaciones y varias instancias por tamaño.
+Comparamos el AG con la construcción repetida en cuatro instancias sintéticas, con las semillas 42 a 46. Ambos métodos emplearon el mismo evaluador completo y la misma reparación incremental adaptativa. Para cada semilla partieron de los mismos diez candidatos. Con dos élites y diez generaciones adicionales, el AG generó 80 hijos. La construcción repetida dedicó esas 80 construcciones a nuevas soluciones independientes. El presupuesto común de 90 candidatos permite comparar los métodos, aunque el trabajo por reparación y el número de evaluaciones completas pueden variar. El primer cuadrante factible se registra al cierre del lote en que se detecta.
 
-La comparación con la construcción repetida ayuda a valorar qué aporta la exploración genética. En la instancia semanal de urgencias, igualamos el número de cuadrantes construidos por semilla y ambos métodos alcanzaron el mismo coste blando de $2{,}6875$ en las cinco semillas. En la UCI con refuerzo, al compartir la reparación adaptativa y disponer de un segundo por método y semilla, los dos métodos cubrieron todas las plazas en las cinco semillas. El menor coste blando medio del AG, 128,66 frente a 152,04, apunta a una ventaja de la exploración genética en esa instancia y con ese plazo.
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Factibilidad y coste blando medio con 90 candidatos por método}
+  \label{tab:calidad-busqueda}
+  \begin{tabular}{@{}lrrrr@{}}
+    \hline
+    & \multicolumn{2}{c}{Factibles} & \multicolumn{2}{c}{Coste blando medio} \\
+    Instancia & AG & Repetida & AG & Repetida \\
+    \hline
+    Equidad & 5/5 & 5/5 & 32,27 & 47,08 \\
+    UCI con refuerzo & 5/5 & 5/5 & 108,63 & 140,12 \\
+    UCI con baja & 0/5 & 0/5 & 106,72 & 137,54 \\
+    Frontera temporal & 5/5 & 5/5 & 0,38 & 0,38 \\
+    \hline
+  \end{tabular}
+\end{table}
 
-En la UCI con baja, ambos métodos dejaron una vacante en las cinco semillas. La plaza sin cubrir carecía de profesionales que reunieran las competencias exigidas y estuvieran disponibles, por lo que una búsqueda más larga tampoco podría cubrirla con los mismos datos. Este caso ilustra por qué conviene distinguir un déficit de plantilla de una vacante que todavía podría resolverse con más búsqueda. El archivo \path{studies/performance/datos/fase3-uci.json} conserva las mediciones individuales. Para evaluar presupuestos mayores conviene incluir también casos exigentes que sigan siendo factibles, además de escenarios en los que, como aquí, se pueda justificar un déficit mínimo.
+En la semana de equidad, 12 profesionales con las mismas competencias cubrieron 42 plazas. Ambos métodos fueron factibles desde el lote inicial. El AG redujo el coste blando en las cinco comparaciones. La mayor parte de la mejora media correspondió a las preferencias. En la UCI con refuerzo, 17 profesionales cubrieron 59 plazas, entre ellas una guardia renal de 24 horas. Ambos métodos encontraron un cuadrante factible en el lote inicial en las cinco semillas, de modo que el experimento no acredita una ventaja del AG en factibilidad ni en el número de candidatos hasta detectarla. La ventaja observada correspondió al coste blando final.
 
-Los dos casos de 365 días terminaron sin incumplimientos en 83,009 y 95,445\,s con el motor de evaluación completa, tres individuos y una generación tras G0. Las mediciones se conservan en \path{studies/quality/results/escala_completa.csv}. Puesto que la batería adaptativa llega a 35 días, estos resultados anuales sirven como referencia para diseñar una nueva comparación. Evaluar el comportamiento en un centro exigiría incorporar además plantillas y patrones de ausencia representativos.
+En la variante con baja, los tres profesionales cualificados para la guardia renal del jueves estaban ausentes. Por ello, cualquier cuadrante incumple al menos una restricción dura. Los dos métodos alcanzaron ese mínimo en las cinco semillas y el evaluador identificó siempre la misma plaza vacante. El modelo da el mismo peso duro a cada vacante, por lo que este resultado acredita la localización del déficit estructural.
+
+La instancia de frontera abarca el final de octubre y un cambio de semana ISO. Además de comparar los métodos, evaluamos un cuadrante testigo y sustituciones dirigidas. Estas comprobaron el descanso tras una noche anterior al horizonte, el tope mensual de octubre y el reparto de una noche de domingo en dos horas de la semana que termina y seis de la siguiente. Los dos métodos obtuvieron cobertura completa y el mismo coste blando. Las ejecuciones, sus diagnósticos y las medidas de dispersión se conservan en \path{studies/quality/results/}.
+
+La prueba de escala aplicó el AG adaptativo a calendarios de 7, 30 y 365 días con 12, 24 y 36 profesionales y 6, 9 y 12 plazas diarias, respectivamente. Cada instancia se ejecutó con tres semillas, tres individuos iniciales, una élite y una generación adicional. Las nueve ejecuciones cubrieron todas las plazas. Los tiempos medianos de pared, incluido el arranque del proceso, fueron 0,22, 0,28 y 2,85\,s. El calendario anual cubrió 4\,380 plazas y obtuvo costes blandos entre 44,41 y 49,68. La serie incrementa simultáneamente el horizonte, la plantilla y las plazas diarias. Por tanto, mide el comportamiento con las cargas elegidas y deja abierta la cuestión de cómo influye cada factor por separado.
 \end{document}
