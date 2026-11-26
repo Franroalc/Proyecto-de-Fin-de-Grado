@@ -1,0 +1,1619 @@
+{
+  "python": "3.14.7",
+  "sistema": "Windows-11-10.0.26200-SP0",
+  "semillas": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "configuracion": {
+    "tam_poblacion": 10,
+    "generaciones": 10,
+    "prob_cruce": 0.85,
+    "prob_mutacion": 0.08,
+    "elitismo": 2,
+    "tam_torneo": 3,
+    "paciencia": 11,
+    "semilla": null,
+    "reparacion": "adaptativa"
+  },
+  "instancias": {
+    "equidad": {
+      "dias": 7,
+      "personas": 12,
+      "plazas": 42,
+      "dominios_vacios": {}
+    },
+    "uci_con_refuerzo": {
+      "dias": 7,
+      "personas": 17,
+      "plazas": 59,
+      "dominios_vacios": {}
+    },
+    "uci_con_baja": {
+      "dias": 7,
+      "personas": 17,
+      "plazas": 59,
+      "dominios_vacios": {
+        "2026-10-08-renal-G12": {
+          "competencias": [
+            "hemofiltracion",
+            "uci"
+          ],
+          "profesionales_cualificados_ausentes": [
+            "ENF-04",
+            "ENF-07",
+            "ENF-08"
+          ]
+        }
+      }
+    },
+    "frontera_temporal": {
+      "dias": 4,
+      "personas": 4,
+      "plazas": 4,
+      "dominios_vacios": {},
+      "comprobaciones": {
+        "testigo": {
+          "asignaciones": {
+            "cierre-octubre": "C",
+            "noche-domingo": "B",
+            "lunes-tarde": "D",
+            "martes-manana": "A"
+          },
+          "codigos": []
+        },
+        "descanso_arrastrado": {
+          "asignaciones": {
+            "cierre-octubre": "A",
+            "noche-domingo": "B",
+            "lunes-tarde": "D",
+            "martes-manana": "A"
+          },
+          "codigos": [
+            "descanso"
+          ]
+        },
+        "tope_octubre": {
+          "asignaciones": {
+            "cierre-octubre": "B",
+            "noche-domingo": "C",
+            "lunes-tarde": "D",
+            "martes-manana": "A"
+          },
+          "codigos": [
+            "horas_mes"
+          ]
+        },
+        "tope_semana_del_domingo": {
+          "asignaciones": {
+            "cierre-octubre": "B",
+            "noche-domingo": "B",
+            "lunes-tarde": "D",
+            "martes-manana": "A"
+          },
+          "codigos": [
+            "horas_semana",
+            "horas_mes"
+          ]
+        },
+        "descanso_tras_noche_de_domingo": {
+          "asignaciones": {
+            "cierre-octubre": "C",
+            "noche-domingo": "B",
+            "lunes-tarde": "B",
+            "martes-manana": "A"
+          },
+          "codigos": [
+            "descanso"
+          ]
+        },
+        "saldo_nueva_semana_y_nuevo_mes": {
+          "asignaciones": {
+            "cierre-octubre": "C",
+            "noche-domingo": "B",
+            "lunes-tarde": "D",
+            "martes-manana": "B"
+          },
+          "codigos": []
+        }
+      }
+    }
+  },
+  "resumen": [
+    {
+      "escenario": "equidad",
+      "metodo": "genetico",
+      "n": 5,
+      "tasa_factibilidad": 1,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0,
+        "maximo": 0
+      },
+      "coste_blando": {
+        "media": 32.266666666666666,
+        "desviacion_muestral": 4.944428838926685,
+        "minimo": 24.25,
+        "maximo": 36.111111111111114
+      },
+      "preferencias": {
+        "media": 23.6,
+        "desviacion_muestral": 4.774934554525329,
+        "minimo": 16.0,
+        "maximo": 28.0
+      },
+      "equidad_horas": {
+        "media": 4.533333333333333,
+        "desviacion_muestral": 0.7302967433402213,
+        "minimo": 4.0,
+        "maximo": 5.333333333333333
+      },
+      "equidad_noches": {
+        "media": 2.666666666666667,
+        "desviacion_muestral": 0.5925202502139318,
+        "minimo": 2.0833333333333335,
+        "maximo": 3.4722222222222228
+      },
+      "equidad_festivos": {
+        "media": 1.4666666666666666,
+        "desviacion_muestral": 0.29814239699997197,
+        "minimo": 1.3333333333333333,
+        "maximo": 2.0
+      },
+      "cobertura": {
+        "media": 1.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 1.0,
+        "maximo": 1.0
+      },
+      "segundos": {
+        "media": 0.1530506799928844,
+        "desviacion_muestral": 0.00232755257895987,
+        "minimo": 0.15065049985423684,
+        "maximo": 0.15637760004028678
+      }
+    },
+    {
+      "escenario": "equidad",
+      "metodo": "construccion",
+      "n": 5,
+      "tasa_factibilidad": 1,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0,
+        "maximo": 0
+      },
+      "coste_blando": {
+        "media": 47.083333333333336,
+        "desviacion_muestral": 4.151314309207046,
+        "minimo": 43.416666666666664,
+        "maximo": 52.80555555555556
+      },
+      "preferencias": {
+        "media": 38.8,
+        "desviacion_muestral": 3.898717737923586,
+        "minimo": 36.0,
+        "maximo": 44.0
+      },
+      "equidad_horas": {
+        "media": 4.133333333333334,
+        "desviacion_muestral": 0.2981423969999721,
+        "minimo": 4.0,
+        "maximo": 4.666666666666667
+      },
+      "equidad_noches": {
+        "media": 3.0833333333333335,
+        "desviacion_muestral": 0.6469897054917845,
+        "minimo": 2.0833333333333335,
+        "maximo": 3.6111111111111116
+      },
+      "equidad_festivos": {
+        "media": 1.0666666666666667,
+        "desviacion_muestral": 0.3651483716701107,
+        "minimo": 0.6666666666666666,
+        "maximo": 1.3333333333333333
+      },
+      "cobertura": {
+        "media": 1.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 1.0,
+        "maximo": 1.0
+      },
+      "segundos": {
+        "media": 0.19451635992154478,
+        "desviacion_muestral": 0.0023040682562740287,
+        "minimo": 0.1912018998991698,
+        "maximo": 0.19676489988341928
+      }
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "metodo": "genetico",
+      "n": 5,
+      "tasa_factibilidad": 1,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0,
+        "maximo": 0
+      },
+      "coste_blando": {
+        "media": 108.62814302191465,
+        "desviacion_muestral": 7.460449755296601,
+        "minimo": 96.8558246828143,
+        "maximo": 117.4232987312572
+      },
+      "preferencias": {
+        "media": 100.2,
+        "desviacion_muestral": 6.572670690061994,
+        "minimo": 90.0,
+        "maximo": 108.0
+      },
+      "equidad_horas": {
+        "media": 4.321568627450981,
+        "desviacion_muestral": 1.2883734543985506,
+        "minimo": 2.7197231833910034,
+        "maximo": 5.695501730103807
+      },
+      "equidad_noches": {
+        "media": 2.57439446366782,
+        "desviacion_muestral": 0.45090811433893857,
+        "minimo": 2.1222606689734715,
+        "maximo": 3.229527104959631
+      },
+      "equidad_festivos": {
+        "media": 1.5321799307958477,
+        "desviacion_muestral": 0.08356240192732776,
+        "minimo": 1.494809688581315,
+        "maximo": 1.6816608996539792
+      },
+      "cobertura": {
+        "media": 1.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 1.0,
+        "maximo": 1.0
+      },
+      "segundos": {
+        "media": 1.650972759956494,
+        "desviacion_muestral": 0.2436874352738456,
+        "minimo": 1.3206054999027401,
+        "maximo": 1.9055667999200523
+      }
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "metodo": "construccion",
+      "n": 5,
+      "tasa_factibilidad": 1,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0,
+        "maximo": 0
+      },
+      "coste_blando": {
+        "media": 140.11926182237602,
+        "desviacion_muestral": 8.165136177755972,
+        "minimo": 129.14532871972318,
+        "maximo": 149.18569780853517
+      },
+      "preferencias": {
+        "media": 133.8,
+        "desviacion_muestral": 8.105553651663778,
+        "minimo": 123.0,
+        "maximo": 144.0
+      },
+      "equidad_horas": {
+        "media": 2.50242214532872,
+        "desviacion_muestral": 0.6084576099177115,
+        "minimo": 2.0415224913494816,
+        "maximo": 3.501730103806229
+      },
+      "equidad_noches": {
+        "media": 2.284659746251442,
+        "desviacion_muestral": 0.6411955484413628,
+        "minimo": 1.5870818915801614,
+        "maximo": 3.1003460207612457
+      },
+      "equidad_festivos": {
+        "media": 1.532179930795848,
+        "desviacion_muestral": 0.03411420773388594,
+        "minimo": 1.494809688581315,
+        "maximo": 1.5570934256055367
+      },
+      "cobertura": {
+        "media": 1.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 1.0,
+        "maximo": 1.0
+      },
+      "segundos": {
+        "media": 3.5175339600536972,
+        "desviacion_muestral": 0.2630072309765164,
+        "minimo": 3.197734599933028,
+        "maximo": 3.7744382000528276
+      }
+    },
+    {
+      "escenario": "uci_con_baja",
+      "metodo": "genetico",
+      "n": 5,
+      "tasa_factibilidad": 0,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 1,
+        "desviacion_muestral": 0.0,
+        "minimo": 1,
+        "maximo": 1
+      },
+      "coste_blando": {
+        "media": 106.72433679354094,
+        "desviacion_muestral": 9.629156993065955,
+        "minimo": 97.22952710495963,
+        "maximo": 120.02652825836216
+      },
+      "preferencias": {
+        "media": 98.4,
+        "desviacion_muestral": 9.343446901438462,
+        "minimo": 90.0,
+        "maximo": 111.0
+      },
+      "equidad_horas": {
+        "media": 4.1623990772779695,
+        "desviacion_muestral": 0.500168857821677,
+        "minimo": 3.5501730103806226,
+        "maximo": 4.692041522491349
+      },
+      "equidad_noches": {
+        "media": 2.5301038062283734,
+        "desviacion_muestral": 0.2562444099869495,
+        "minimo": 2.1222606689734715,
+        "maximo": 2.7773933102652824
+      },
+      "equidad_festivos": {
+        "media": 1.6318339100346022,
+        "desviacion_muestral": 0.06822841546777139,
+        "minimo": 1.5570934256055367,
+        "maximo": 1.6816608996539792
+      },
+      "cobertura": {
+        "media": 0.9830508474576272,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.9830508474576272,
+        "maximo": 0.9830508474576272
+      },
+      "segundos": {
+        "media": 3.7155220599845054,
+        "desviacion_muestral": 0.04139588148728759,
+        "minimo": 3.665756299858913,
+        "maximo": 3.7780207998584956
+      }
+    },
+    {
+      "escenario": "uci_con_baja",
+      "metodo": "construccion",
+      "n": 5,
+      "tasa_factibilidad": 0,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 1,
+        "desviacion_muestral": 0.0,
+        "minimo": 1,
+        "maximo": 1
+      },
+      "coste_blando": {
+        "media": 137.5356401384083,
+        "desviacion_muestral": 5.579939314397754,
+        "minimo": 130.25951557093427,
+        "maximo": 143.5997693194925
+      },
+      "preferencias": {
+        "media": 130.2,
+        "desviacion_muestral": 5.449770637375485,
+        "minimo": 123.0,
+        "maximo": 135.0
+      },
+      "equidad_horas": {
+        "media": 3.0915801614763554,
+        "desviacion_muestral": 0.5376375329119452,
+        "minimo": 2.366782006920415,
+        "maximo": 3.8823529411764706
+      },
+      "equidad_noches": {
+        "media": 2.686966551326413,
+        "desviacion_muestral": 0.44575210487150574,
+        "minimo": 1.983852364475202,
+        "maximo": 3.1003460207612457
+      },
+      "equidad_festivos": {
+        "media": 1.5570934256055364,
+        "desviacion_muestral": 0.07628168749151765,
+        "minimo": 1.494809688581315,
+        "maximo": 1.6816608996539792
+      },
+      "cobertura": {
+        "media": 0.9830508474576272,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.9830508474576272,
+        "maximo": 0.9830508474576272
+      },
+      "segundos": {
+        "media": 3.908858279976994,
+        "desviacion_muestral": 0.013357996963274613,
+        "minimo": 3.890026699984446,
+        "maximo": 3.9215301000513136
+      }
+    },
+    {
+      "escenario": "frontera_temporal",
+      "metodo": "genetico",
+      "n": 5,
+      "tasa_factibilidad": 1,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0,
+        "maximo": 0
+      },
+      "coste_blando": {
+        "media": 0.375,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.375,
+        "maximo": 0.375
+      },
+      "preferencias": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      },
+      "equidad_horas": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      },
+      "equidad_noches": {
+        "media": 0.375,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.375,
+        "maximo": 0.375
+      },
+      "equidad_festivos": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      },
+      "cobertura": {
+        "media": 1.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 1.0,
+        "maximo": 1.0
+      },
+      "segundos": {
+        "media": 0.0168818399310112,
+        "desviacion_muestral": 0.00032805882302186485,
+        "minimo": 0.016557799885049462,
+        "maximo": 0.017313200049102306
+      }
+    },
+    {
+      "escenario": "frontera_temporal",
+      "metodo": "construccion",
+      "n": 5,
+      "tasa_factibilidad": 1,
+      "tasa_alcanza_cota": 1,
+      "duras": {
+        "media": 0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0,
+        "maximo": 0
+      },
+      "coste_blando": {
+        "media": 0.375,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.375,
+        "maximo": 0.375
+      },
+      "preferencias": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      },
+      "equidad_horas": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      },
+      "equidad_noches": {
+        "media": 0.375,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.375,
+        "maximo": 0.375
+      },
+      "equidad_festivos": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      },
+      "cobertura": {
+        "media": 1.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 1.0,
+        "maximo": 1.0
+      },
+      "segundos": {
+        "media": 0.022944639995694162,
+        "desviacion_muestral": 0.0033711697192156907,
+        "minimo": 0.02131409989669919,
+        "maximo": 0.028970299987122416
+      }
+    }
+  ],
+  "ejecuciones": [
+    {
+      "escenario": "equidad",
+      "semilla": 42,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 56.111111111111114,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.020598000148311257,
+      "segundos": 0.15637760004028678,
+      "duras": 0,
+      "coste_blando": 35.47222222222222,
+      "preferencias": 26.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 3.4722222222222228,
+      "equidad_festivos": 2.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 42,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 56.111111111111114,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.02001159987412393,
+      "segundos": 0.19676489988341928,
+      "duras": 0,
+      "coste_blando": 52.80555555555556,
+      "preferencias": 44.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 3.4722222222222228,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 43,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 44.94444444444444,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.021681100130081177,
+      "segundos": 0.15284400014206767,
+      "duras": 0,
+      "coste_blando": 36.111111111111114,
+      "preferencias": 28.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 2.7777777777777777,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 43,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 44.94444444444444,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.021294499980285764,
+      "segundos": 0.19438659981824458,
+      "duras": 0,
+      "coste_blando": 44.94444444444444,
+      "preferencias": 36.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 3.6111111111111116,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 44,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 44.111111111111114,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.020040000090375543,
+      "segundos": 0.15118420007638633,
+      "duras": 0,
+      "coste_blando": 34.75,
+      "preferencias": 26.0,
+      "equidad_horas": 5.333333333333333,
+      "equidad_noches": 2.0833333333333335,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 44,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 44.111111111111114,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.020069299964234233,
+      "segundos": 0.1966077999677509,
+      "duras": 0,
+      "coste_blando": 44.111111111111114,
+      "preferencias": 36.0,
+      "equidad_horas": 4.666666666666667,
+      "equidad_noches": 2.7777777777777777,
+      "equidad_festivos": 0.6666666666666666,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 45,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 52.111111111111114,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.022802500054240227,
+      "segundos": 0.15065049985423684,
+      "duras": 0,
+      "coste_blando": 24.25,
+      "preferencias": 16.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 2.916666666666667,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 45,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 52.111111111111114,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.02260530018247664,
+      "segundos": 0.1936206000391394,
+      "duras": 0,
+      "coste_blando": 43.416666666666664,
+      "preferencias": 36.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 2.0833333333333335,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 46,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 52.77777777777778,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.02188869984820485,
+      "segundos": 0.15419709985144436,
+      "duras": 0,
+      "coste_blando": 30.75,
+      "preferencias": 22.0,
+      "equidad_horas": 5.333333333333333,
+      "equidad_noches": 2.0833333333333335,
+      "equidad_festivos": 1.3333333333333333,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 46,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 52.77777777777778,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.022040299838408828,
+      "segundos": 0.1912018998991698,
+      "duras": 0,
+      "coste_blando": 50.13888888888889,
+      "preferencias": 42.0,
+      "equidad_horas": 4.0,
+      "equidad_noches": 3.4722222222222228,
+      "equidad_festivos": 0.6666666666666666,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 42,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 149.84313725490196,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.41915359999984503,
+      "segundos": 1.9055667999200523,
+      "duras": 0,
+      "coste_blando": 96.8558246828143,
+      "preferencias": 90.0,
+      "equidad_horas": 3.2387543252595155,
+      "equidad_noches": 2.1222606689734715,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 42,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 149.84313725490196,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.42453849990852177,
+      "segundos": 3.6210588000249118,
+      "duras": 0,
+      "coste_blando": 144.80968858131487,
+      "preferencias": 138.0,
+      "equidad_horas": 2.657439446366782,
+      "equidad_noches": 2.6574394463667823,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 43,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 157.03114186851212,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.37463700002990663,
+      "segundos": 1.5914002999197692,
+      "duras": 0,
+      "coste_blando": 111.18569780853518,
+      "preferencias": 102.0,
+      "equidad_horas": 5.254901960784315,
+      "equidad_noches": 2.43598615916955,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 43,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 157.03114186851212,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.37616179999895394,
+      "segundos": 3.2771316000726074,
+      "duras": 0,
+      "coste_blando": 134.35870818915802,
+      "preferencias": 129.0,
+      "equidad_horas": 2.1038062283737022,
+      "equidad_noches": 1.6978085351787775,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 44,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 146.44636678200692,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.4593714000657201,
+      "segundos": 1.5591690998990089,
+      "duras": 0,
+      "coste_blando": 109.01384083044982,
+      "preferencias": 99.0,
+      "equidad_horas": 5.695501730103807,
+      "equidad_noches": 2.823529411764706,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 44,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 146.44636678200692,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.45525930006988347,
+      "segundos": 3.7744382000528276,
+      "duras": 0,
+      "coste_blando": 143.0968858131488,
+      "preferencias": 135.0,
+      "equidad_horas": 3.501730103806229,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 45,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 145.1741637831603,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.31294550001621246,
+      "segundos": 1.3206054999027401,
+      "duras": 0,
+      "coste_blando": 108.66205305651673,
+      "preferencias": 102.0,
+      "equidad_horas": 2.7197231833910034,
+      "equidad_noches": 2.260668973471742,
+      "equidad_festivos": 1.6816608996539792,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 45,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 145.1741637831603,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.2957772999070585,
+      "segundos": 3.197734599933028,
+      "duras": 0,
+      "coste_blando": 129.14532871972318,
+      "preferencias": 123.0,
+      "equidad_horas": 2.207612456747405,
+      "equidad_noches": 2.3806228373702423,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 46,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 153.79584775086505,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.44227520003914833,
+      "segundos": 1.8781221001408994,
+      "duras": 0,
+      "coste_blando": 117.4232987312572,
+      "preferencias": 108.0,
+      "equidad_horas": 4.698961937716263,
+      "equidad_noches": 3.229527104959631,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 46,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 153.79584775086505,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.4275551000609994,
+      "segundos": 3.717306600185111,
+      "duras": 0,
+      "coste_blando": 149.18569780853517,
+      "preferencias": 144.0,
+      "equidad_horas": 2.0415224913494816,
+      "equidad_noches": 1.5870818915801614,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 42,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 157.14186851211073,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.6957575001288205,
+      "duras": 1,
+      "coste_blando": 97.22952710495963,
+      "preferencias": 90.0,
+      "equidad_horas": 3.5501730103806226,
+      "equidad_noches": 2.1222606689734715,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 42,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 157.14186851211073,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.890026699984446,
+      "duras": 1,
+      "coste_blando": 130.25951557093427,
+      "preferencias": 123.0,
+      "equidad_horas": 3.0519031141868513,
+      "equidad_noches": 2.71280276816609,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 43,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 175.6078431372549,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.713727799942717,
+      "duras": 1,
+      "coste_blando": 112.95386389850057,
+      "preferencias": 105.0,
+      "equidad_horas": 3.78085351787774,
+      "equidad_noches": 2.491349480968858,
+      "equidad_festivos": 1.6816608996539792,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 43,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 175.6078431372549,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.910733299795538,
+      "duras": 1,
+      "coste_blando": 140.84544405997693,
+      "preferencias": 135.0,
+      "equidad_horas": 2.366782006920415,
+      "equidad_noches": 1.983852364475202,
+      "equidad_festivos": 1.494809688581315,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 44,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 167.20991926182236,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.665756299858913,
+      "duras": 1,
+      "coste_blando": 104.4083044982699,
+      "preferencias": 96.0,
+      "equidad_horas": 4.179930795847751,
+      "equidad_noches": 2.546712802768166,
+      "equidad_festivos": 1.6816608996539792,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 44,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 167.20991926182236,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.920640300028026,
+      "duras": 1,
+      "coste_blando": 143.5997693194925,
+      "preferencias": 135.0,
+      "equidad_horas": 3.8823529411764706,
+      "equidad_noches": 3.035755478662053,
+      "equidad_festivos": 1.6816608996539792,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 45,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 159.57439446366783,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.72434790013358,
+      "duras": 1,
+      "coste_blando": 120.02652825836216,
+      "preferencias": 111.0,
+      "equidad_horas": 4.692041522491349,
+      "equidad_noches": 2.7773933102652824,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 45,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 159.57439446366783,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.9215301000513136,
+      "duras": 1,
+      "coste_blando": 133.19492502883506,
+      "preferencias": 126.0,
+      "equidad_horas": 3.035755478662053,
+      "equidad_noches": 2.602076124567474,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 46,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 166.42560553633217,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.7780207998584956,
+      "duras": 1,
+      "coste_blando": 99.00346020761246,
+      "preferencias": 90.0,
+      "equidad_horas": 4.608996539792387,
+      "equidad_noches": 2.71280276816609,
+      "equidad_festivos": 1.6816608996539792,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "uci_con_baja",
+      "semilla": 46,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 1,
+      "coste_blando_g0": 166.42560553633217,
+      "cota_inferior_duras": 1,
+      "alcanza_minimo": true,
+      "primer_lote_factible": null,
+      "candidatos_al_detectar_factible": null,
+      "segundos_al_detectar_factible": null,
+      "segundos": 3.901361000025645,
+      "duras": 1,
+      "coste_blando": 139.77854671280278,
+      "preferencias": 132.0,
+      "equidad_horas": 3.1211072664359865,
+      "equidad_noches": 3.1003460207612457,
+      "equidad_festivos": 1.5570934256055367,
+      "vacantes": 1,
+      "cobertura": 0.9830508474576272,
+      "vacantes_forzadas": [
+        "2026-10-08-renal-G12"
+      ],
+      "diagnostico": [
+        {
+          "codigo": "cobertura",
+          "detalle": "Plaza requerida sin cubrir",
+          "enfermero_id": null,
+          "turno_id": "2026-10-08-renal-G12"
+        }
+      ]
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 42,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.002297900151461363,
+      "segundos": 0.016600699862465262,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 42,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.0024531998205929995,
+      "segundos": 0.028970299987122416,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 43,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.0023906000424176455,
+      "segundos": 0.017119199968874454,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 43,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.0024272999726235867,
+      "segundos": 0.021319299936294556,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 44,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.002281300025060773,
+      "segundos": 0.016818299889564514,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 44,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.002441100077703595,
+      "segundos": 0.021644400199875236,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 45,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.00202669994905591,
+      "segundos": 0.017313200049102306,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 45,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.002366000087931752,
+      "segundos": 0.02131409989669919,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 46,
+      "metodo": "genetico",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.0022601999808102846,
+      "segundos": 0.016557799885049462,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    },
+    {
+      "escenario": "frontera_temporal",
+      "semilla": 46,
+      "metodo": "construccion",
+      "candidatos": 90,
+      "duras_g0": 0,
+      "coste_blando_g0": 0.375,
+      "cota_inferior_duras": 0,
+      "alcanza_minimo": true,
+      "primer_lote_factible": 0,
+      "candidatos_al_detectar_factible": 10,
+      "segundos_al_detectar_factible": 0.002323100110515952,
+      "segundos": 0.021475099958479404,
+      "duras": 0,
+      "coste_blando": 0.375,
+      "preferencias": 0.0,
+      "equidad_horas": 0.0,
+      "equidad_noches": 0.375,
+      "equidad_festivos": 0.0,
+      "vacantes": 0,
+      "cobertura": 1.0,
+      "vacantes_forzadas": [],
+      "diagnostico": []
+    }
+  ]
+}

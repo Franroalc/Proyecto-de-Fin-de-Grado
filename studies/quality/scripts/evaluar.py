@@ -1,36 +1,111 @@
-"""Ejecutar desde la raíz con python -m studies.quality.scripts.evaluar."""
+"""Compara evolución genética y construcciones independientes a igual presupuesto."""
 import argparse
-import csv
-import sys
+from dataclasses import asdict, replace
+from pathlib import Path
+import platform
 from random import Random
+from statistics import mean
 from time import perf_counter
 
 from app.backend import ConfiguracionAG, algoritmo_genetico
 from app.backend.algorithm.operators import generar_poblacion
 from app.backend.domain.fitness import calcular_fitness
-from .escenarios import escenarios, escenarios_exigentes
+from .escenarios import comprobar_frontera, escenarios
+from .metricas import RESULTADOS, diagnostico, estadistica, exportar, puntuar
+
+
+SEMILLAS = tuple(range(42, 47))
+CONFIG = ConfiguracionAG(tam_poblacion=10, generaciones=10, elitismo=2,
+                         paciencia=11, reparacion="adaptativa")
+METRICAS = ("duras", "coste_blando", "preferencias", "equidad_horas", "equidad_noches",
+            "equidad_festivos", "cobertura", "segundos")
+
+
+def genetico(problema, config):
+    inicio = perf_counter()
+    hitos = []
+
+    def informar(progreso):
+        hitos.append(((progreso.incumplimientos_duros, progreso.penalizacion_blanda),
+                      perf_counter() - inicio))
+
+    resultado = algoritmo_genetico(problema, config, informar=informar)
+    return resultado.evaluacion, hitos, resultado.duracion_segundos
+
+
+def repetida(problema, config, lotes):
+    inicio = perf_counter()
+    rng = Random(config.semilla)
+    mejor = None
+    hitos = []
+    for lote in lotes:
+        candidatos = generar_poblacion(lote, problema, rng, estrategia=config.reparacion)
+        mejor_lote = min((calcular_fitness(c, problema) for c in candidatos), key=lambda e: e.clave)
+        if mejor is None or mejor_lote.clave < mejor.clave:
+            mejor = mejor_lote
+        hitos.append((mejor.clave, perf_counter() - inicio))
+    return mejor, hitos, perf_counter() - inicio
+
+
+def comparar(nombre, problema, semilla, minimo, vacantes_forzadas):
+    config = replace(CONFIG, semilla=semilla)
+    ag = genetico(problema, config)
+    lotes = [config.tam_poblacion] + [config.tam_poblacion - config.elitismo] * (len(ag[1]) - 1)
+    construccion = repetida(problema, config, lotes)
+    if ag[1][0][0] != construccion[1][0][0]:
+        raise RuntimeError("Los métodos deben partir de la misma población")
+    for metodo, (evaluacion, hitos, segundos) in (("genetico", ag), ("construccion", construccion)):
+        primer_lote = next((i for i, (clave, _) in enumerate(hitos) if clave[0] == 0), None)
+        fila = {"escenario": nombre, "semilla": semilla, "metodo": metodo,
+                "candidatos": sum(lotes), "duras_g0": hitos[0][0][0],
+                "coste_blando_g0": hitos[0][0][1], "cota_inferior_duras": minimo,
+                "alcanza_minimo": evaluacion.clave[0] == minimo,
+                "primer_lote_factible": primer_lote,
+                "candidatos_al_detectar_factible": None if primer_lote is None else sum(lotes[:primer_lote + 1]),
+                "segundos_al_detectar_factible": None if primer_lote is None else hitos[primer_lote][1],
+                "segundos": segundos, **puntuar(evaluacion, len(problema.puestos))}
+        yield {**fila, "vacantes_forzadas": vacantes_forzadas, "diagnostico": diagnostico(evaluacion)}
+
+
+def resumir(filas):
+    grupos = {}
+    for fila in filas:
+        grupos.setdefault((fila["escenario"], fila["metodo"]), []).append(fila)
+    return [
+        {"escenario": nombre, "metodo": metodo, "n": len(grupo),
+         "tasa_factibilidad": mean(f["duras"] == 0 for f in grupo),
+         "tasa_alcanza_cota": mean(f["alcanza_minimo"] for f in grupo),
+         **{campo: estadistica([f[campo] for f in grupo]) for campo in METRICAS}}
+        for (nombre, metodo), grupo in grupos.items()
+    ]
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Comparar dos métodos de planificación semanal")
-    parser.add_argument("--exigentes", action="store_true",
-                        help="evaluar la serie de urgencias y UCI con múltiples puestos por turno")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--salida", type=Path, default=RESULTADOS)
     args = parser.parse_args()
-    salida = csv.writer(sys.stdout, lineterminator="\n")
-    salida.writerow(("escenario", "semilla", "metodo", "construcciones", "duras", "coste_blando", "segundos"))
-    for nombre, problema in (escenarios_exigentes() if args.exigentes else escenarios()):
-        for semilla in range(42, 47):
-            config = ConfiguracionAG(tam_poblacion=10, generaciones=10, semilla=semilla)
-            resultado = algoritmo_genetico(problema, config)
-            generaciones = resultado.historial[-1].generacion
-            presupuesto = config.tam_poblacion + generaciones * (config.tam_poblacion - config.elitismo)
-            salida.writerow((nombre, semilla, "genetico", presupuesto,
-                             *resultado.evaluacion.clave, round(resultado.duracion_segundos, 4)))
-            inicio = perf_counter()
-            candidatos = generar_poblacion(presupuesto, problema, Random(semilla))
-            mejor = min(calcular_fitness(c, problema).clave for c in candidatos)
-            salida.writerow((nombre, semilla, "construccion", presupuesto,
-                             *mejor, round(perf_counter() - inicio, 4)))
+    filas = []
+    instancias = {}
+    for nombre, problema in escenarios():
+        forzadas = [t.id for t in problema.puestos if not problema.candidatos_por_turno[t.id]]
+        dominio_vacio = {
+            t.id: {"competencias": sorted(t.competencias_requeridas),
+                   "profesionales_cualificados_ausentes": [
+                       e.id for e in problema.enfermeros if t.competencias_requeridas <= e.competencias]}
+            for t in problema.turnos if t.id in forzadas}
+        instancias[nombre] = {"dias": (problema.fin - problema.inicio).days + 1,
+                              "personas": len(problema.enfermeros), "plazas": len(problema.puestos),
+                              "dominios_vacios": dominio_vacio}
+        if nombre == "frontera_temporal":
+            instancias[nombre]["comprobaciones"] = comprobar_frontera(problema)
+        for semilla in SEMILLAS:
+            filas.extend(comparar(nombre, problema, semilla, len(forzadas), forzadas))
+    exportar(args.salida, "comparacion",
+             [{k: v for k, v in fila.items() if k not in ("diagnostico", "vacantes_forzadas")}
+              for fila in filas],
+             {"python": platform.python_version(), "sistema": platform.platform(),
+              "semillas": SEMILLAS, "configuracion": asdict(CONFIG), "instancias": instancias,
+              "resumen": resumir(filas), "ejecuciones": filas})
 
 
 if __name__ == "__main__":

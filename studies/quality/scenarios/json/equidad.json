@@ -1,0 +1,47 @@
+{
+  "inicio": "2026-10-05",
+  "fin": "2026-10-11",
+  "enfermeros": [
+    {"id":"E1","nombre":"Profesional 1","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-05","tipo":"M","peso":2},{"fecha":"2026-10-10","tipo":"D","peso":1}]},
+    {"id":"E2","nombre":"Profesional 2","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-06","tipo":"T","peso":2},{"fecha":"2026-10-11","tipo":"D","peso":1}]},
+    {"id":"E3","nombre":"Profesional 3","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-07","tipo":"N","peso":2},{"fecha":"2026-10-10","tipo":"D","peso":1}]},
+    {"id":"E4","nombre":"Profesional 4","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-08","tipo":"M","peso":2},{"fecha":"2026-10-11","tipo":"D","peso":1}]},
+    {"id":"E5","nombre":"Profesional 5","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-09","tipo":"T","peso":2},{"fecha":"2026-10-10","tipo":"D","peso":1}]},
+    {"id":"E6","nombre":"Profesional 6","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-10","tipo":"N","peso":2},{"fecha":"2026-10-11","tipo":"D","peso":1}]},
+    {"id":"E7","nombre":"Profesional 7","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-11","tipo":"M","peso":2},{"fecha":"2026-10-10","tipo":"D","peso":1}]},
+    {"id":"E8","nombre":"Profesional 8","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-05","tipo":"T","peso":2},{"fecha":"2026-10-11","tipo":"D","peso":1}]},
+    {"id":"E9","nombre":"Profesional 9","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-06","tipo":"N","peso":2},{"fecha":"2026-10-10","tipo":"D","peso":1}]},
+    {"id":"E10","nombre":"Profesional 10","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-07","tipo":"M","peso":2},{"fecha":"2026-10-11","tipo":"D","peso":1}]},
+    {"id":"E11","nombre":"Profesional 11","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-08","tipo":"T","peso":2},{"fecha":"2026-10-10","tipo":"D","peso":1}]},
+    {"id":"E12","nombre":"Profesional 12","contrato":{"max_horas_semanales":40},"competencias":["urgencias"],"preferencias":[{"fecha":"2026-10-09","tipo":"N","peso":2},{"fecha":"2026-10-11","tipo":"D","peso":1}]}
+  ],
+  "turnos": [
+    {"id":"2026-10-05-M","fecha":"2026-10-05","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-05-T","fecha":"2026-10-05","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-05-N","fecha":"2026-10-05","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-06-M","fecha":"2026-10-06","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-06-T","fecha":"2026-10-06","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-06-N","fecha":"2026-10-06","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-07-M","fecha":"2026-10-07","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-07-T","fecha":"2026-10-07","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-07-N","fecha":"2026-10-07","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-08-M","fecha":"2026-10-08","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-08-T","fecha":"2026-10-08","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-08-N","fecha":"2026-10-08","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-09-M","fecha":"2026-10-09","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-09-T","fecha":"2026-10-09","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-09-N","fecha":"2026-10-09","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":false},
+    {"id":"2026-10-10-M","fecha":"2026-10-10","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":true},
+    {"id":"2026-10-10-T","fecha":"2026-10-10","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":true},
+    {"id":"2026-10-10-N","fecha":"2026-10-10","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":true},
+    {"id":"2026-10-11-M","fecha":"2026-10-11","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":true},
+    {"id":"2026-10-11-T","fecha":"2026-10-11","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":true},
+    {"id":"2026-10-11-N","fecha":"2026-10-11","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["urgencias"],"cobertura_minima":2,"festivo":true}
+  ],
+  "restricciones": {
+    "peso_equidad_noches": 5,
+    "peso_equidad_festivos": 4,
+    "peso_preferencias": 2,
+    "descanso_tras_noche_horas": 24
+  }
+}

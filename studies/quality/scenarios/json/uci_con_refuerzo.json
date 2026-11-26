@@ -619,11 +619,11 @@
       "festivo": false
     },
     {
-      "id": "2026-10-06-renal-G12",
+      "id": "2026-10-06-renal-G24",
       "fecha": "2026-10-06",
-      "tipo": "G12",
+      "tipo": "G24",
       "hora_inicio": "08:00",
-      "duracion_horas": 12,
+      "duracion_horas": 24,
       "cobertura_minima": 1,
       "competencias_requeridas": [
         "uci",

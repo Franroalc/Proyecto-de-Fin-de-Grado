@@ -1,36 +1,35 @@
-"""Variantes sintéticas de la semana de demostración."""
-from collections.abc import Iterator
-from copy import deepcopy
-import json
+"""Instancias de calidad y comprobaciones dirigidas de la frontera temporal."""
 from pathlib import Path
 
-from app.backend.domain.models import ProblemaPlanificacion
-from app.backend.io.serialization import cargar_problema, problema_desde_dict
+from app.backend.domain.fitness import calcular_fitness
+from app.backend.io.serialization import cargar_problema
 
 
-def escenarios_exigentes() -> Iterator[tuple[str, ProblemaPlanificacion]]:
-    """Carga los tres problemas archivados de urgencias y UCI."""
-    carpeta = Path(__file__).resolve().parents[1] / "scenarios" / "json"
-    for nombre in ("urgencias_fin_de_semana", "uci_con_refuerzo", "uci_con_baja"):
-        yield nombre, cargar_problema(carpeta / f"{nombre}.json")
+INSTANCIAS = Path(__file__).resolve().parents[1] / "scenarios" / "json"
+NOMBRES = ("equidad", "uci_con_refuerzo", "uci_con_baja", "frontera_temporal")
 
 
-def escenarios() -> Iterator[tuple[str, ProblemaPlanificacion]]:
-    """Genera la semana base y sus variantes con triaje y plantilla insuficiente."""
-    ruta = Path(__file__).resolve().parents[3] / "examples" / "urgencias_semana.json"
-    base = json.loads(ruta.read_text(encoding="utf-8"))
-    yield "base", problema_desde_dict(base)
+def escenarios():
+    for nombre in NOMBRES:
+        yield nombre, cargar_problema(INSTANCIAS / f"{nombre}.json")
 
-    especial = deepcopy(base)
-    for persona in especial["enfermeros"][:4]:
-        persona["competencias"].append("triaje")
-    for turno in especial["turnos"]:
-        if turno["tipo"] == "M":
-            turno["competencias_requeridas"].append("triaje")
-            turno["cobertura_minima"] = 2
-        turno["festivo"] = turno["fecha"] == especial["fin"]
-    yield "triaje_y_festivo", problema_desde_dict(especial)
 
-    escaso = deepcopy(especial)
-    escaso["enfermeros"] = escaso["enfermeros"][:3]
-    yield "plantilla_insuficiente", problema_desde_dict(escaso)
+def comprobar_frontera(problema):
+    """Compara un testigo con asignaciones dirigidas que ejercitan cada límite."""
+    casos = {
+        "testigo": (("C", "B", "D", "A"), []),
+        "descanso_arrastrado": (("A", "B", "D", "A"), ["descanso"]),
+        "tope_octubre": (("B", "C", "D", "A"), ["horas_mes"]),
+        "tope_semana_del_domingo": (("B", "B", "D", "A"), ["horas_semana", "horas_mes"]),
+        "descanso_tras_noche_de_domingo": (("C", "B", "B", "A"), ["descanso"]),
+        "saldo_nueva_semana_y_nuevo_mes": (("C", "B", "D", "B"), []),
+    }
+    pruebas = {}
+    for nombre, (cromosoma, esperados) in casos.items():
+        evaluacion = calcular_fitness(cromosoma, problema)
+        observados = [fallo.codigo for fallo in evaluacion.incumplimientos]
+        if observados != esperados:
+            raise ValueError(f"{nombre}: se esperaba {esperados}, se obtuvo {observados}")
+        pruebas[nombre] = {"asignaciones": dict(zip(
+            (turno.id for turno in problema.puestos), cromosoma)), "codigos": observados}
+    return pruebas

@@ -1,0 +1,26 @@
+{
+  "inicio": "2026-10-31",
+  "fin": "2026-11-03",
+  "enfermeros": [
+    {"id":"A","nombre":"Alba","competencias":["triaje"],"contrato":{"max_horas_mensuales":32}},
+    {"id":"B","nombre":"Bruno","competencias":["triaje"],"contrato":{"max_horas_mensuales":30,"max_horas_semanales":24}},
+    {"id":"C","nombre":"Celia","competencias":["triaje"]},
+    {"id":"D","nombre":"Dario","competencias":[]}
+  ],
+  "restricciones": {
+    "descanso_tras_noche_horas": 24
+  },
+  "turnos": [
+    {"id":"cierre-octubre","fecha":"2026-10-31","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":["triaje"]},
+    {"id":"noche-domingo","fecha":"2026-11-01","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":["triaje"]},
+    {"id":"lunes-tarde","fecha":"2026-11-02","tipo":"T","hora_inicio":"14:00","duracion_horas":8,"competencias_requeridas":[]},
+    {"id":"martes-manana","fecha":"2026-11-03","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":["triaje"]}
+  ],
+  "historial": [
+    {"enfermero_id":"A","turno":{"id":"noche-previa","fecha":"2026-10-30","tipo":"N","hora_inicio":"22:00","duracion_horas":8,"competencias_requeridas":[]}},
+    {"enfermero_id":"B","turno":{"id":"previo-1","fecha":"2026-10-20","tipo":"M","hora_inicio":"06:00","duracion_horas":6,"competencias_requeridas":[]}},
+    {"enfermero_id":"B","turno":{"id":"previo-2","fecha":"2026-10-22","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":[]}},
+    {"enfermero_id":"B","turno":{"id":"previo-3","fecha":"2026-10-26","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":[]}},
+    {"enfermero_id":"B","turno":{"id":"previo-4","fecha":"2026-10-28","tipo":"M","hora_inicio":"06:00","duracion_horas":8,"competencias_requeridas":[]}}
+  ]
+}

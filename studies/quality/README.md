@@ -1,37 +1,43 @@
-# Evaluación semanal comparada
+# Calidad de los cuadrantes de Turnia
 
-Los CSV de esta carpeta conservan mediciones históricas. Los comandos en la revisión actual usan la estrategia adaptativa. El estudio de la optimización del motor se describe en el [informe de rendimiento](../performance/INFORME_RENDIMIENTO.md).
+Desde la raíz del repositorio:
 
-Desde la raíz, ejecutar `python -m studies.quality.scripts.evaluar`. El programa emite un CSV con las mediciones individuales. Los dos métodos usan las semillas 42 a 46. La población es de 10 individuos, con dos élites y un máximo de 10 generaciones tras G0. Para cada semilla, el script usa para la construcción repetida el número de cuadrantes que construyó el AG. En la serie archivada se registraron 90 construcciones por ejecución.
+```powershell
+python -m studies.quality.scripts.evaluar
+python -m studies.quality.scripts.medir_escala
+```
 
-El escenario base usa el ejemplo original. El segundo requiere dos profesionales con competencia de triaje cada mañana y marca el domingo como festivo. El tercero conserva esa demanda con solo tres profesionales.
+Los dos comandos escriben CSV y JSON en `results/`. Con `--salida RUTA` se puede repetir el estudio en otro directorio. Las cuatro instancias comparativas se pueden importar en Turnia o usar con `python -m app.backend --entrada RUTA --semilla 42`. Las instancias de escala se generan en código. La batería anterior, con sus instancias y CSV, se conserva en Git en la revisión `5f6d31f`.
 
-La construcción repetida mejora el coste del genético en las cinco comparaciones del ejemplo base. En triaje ambos cubren todas las plazas, con tres victorias para la construcción, una para el genético y un empate. Con plantilla insuficiente el genético obtiene 12 incumplimientos en las cinco semillas y la construcción obtiene 12 en cuatro y 13 en una. Los resultados se comparan primero por incumplimientos y después por coste blando. La evidencia se limita a estas variantes semanales y este presupuesto.
+| Caso | Diseño | Qué se mide |
+| --- | --- | --- |
+| Equidad | 42 plazas, 12 profesionales intercambiables, preferencias de turno y libranza y dos festivos sintéticos | Calidad blanda una vez cubierta toda la demanda |
+| UCI con refuerzo | 59 plazas, 17 profesionales, soporte avanzado y tres guardias renales, una de 24 h | Cobertura y coste de coordinar guardias, noches y relevo bajo descansos obligatorios |
+| UCI con baja | Mismo caso con la baja del único especialista disponible el jueves | Distancia a la cota inferior y diagnóstico de la plaza sin candidato |
+| Frontera temporal | 31 de octubre a 3 de noviembre, cuatro plazas y dos profesionales con historial | Descanso al entrar en el horizonte, cómputo de horas por mes y reparto de una noche entre semanas ISO |
+| Escala | 7, 30 y 365 días con 12, 24 y 36 profesionales, respectivamente, y 6, 9 y 12 plazas diarias | Cobertura y coste en horizontes crecientes, con demanda creciente |
 
-Las instancias se conservan en [scenarios/json/](scenarios/json/) y se pueden abrir con «Importar JSON» en Turnia o pasar a la CLI con `--entrada`. Los resultados CSV se guardan en [results/](results/). Los parámetros de cada serie se configuran al ejecutar la medición.
+## Comparación de métodos
 
-## Semanas exigentes de urgencias y UCI
+Ambos métodos usan `calcular_fitness`, reparación incremental adaptativa, cinco semillas (42–46) y los mismos diez candidatos iniciales por semilla. El AG conserva dos élites y puede generar ocho hijos en cada una de las diez generaciones posteriores. La construcción repetida obtiene cada candidato a partir de un cromosoma vacío y continúa la secuencia aleatoria tras la población inicial. Recibe exactamente el mismo número de candidatos nuevos que construye el AG, hasta 90. Los métodos pueden realizar distinto trabajo dentro de cada reparación y el AG puede reutilizar evaluaciones. El presupuesto iguala candidatos, y los tiempos de pared se miden por separado, con el AG primero.
 
-Ejecutar `python -m studies.quality.scripts.evaluar --exigentes` para comparar las tres semanas con las mismas semillas y presupuesto que la serie base. Para obtener un cuadrante individual, ejecutar, por ejemplo, `python -m app.backend --entrada studies/quality/scenarios/json/uci_con_refuerzo.json --semilla 42`.
+La clave de evaluación ordena primero los incumplimientos duros (`H`) y después el coste blando ponderado (`B`). El CSV registra cada ejecución, el mejor resultado inicial y final, y el momento en que se detecta el primer lote factible. Los tiempos de detección son cotas superiores al tiempo hasta el candidato exacto porque se observan al cierre de cada lote. El JSON añade tasas, media, desviación muestral y rango por método e instancia, y el detalle de incidencias del mejor cuadrante. La cobertura se calcula como la proporción de plazas ocupadas.
 
-| Instancia | Plantilla | Plazas semanales | Horas de cobertura | Demanda |
-| --- | ---: | ---: | ---: | --- |
-| [Urgencias con pico de fin de semana](scenarios/json/urgencias_fin_de_semana.json) | 18 | 55 | 415 | Triaje por la mañana y por la tarde, además de atención general las 24 horas. De viernes a domingo se añade una plaza de tarde y otra de noche. |
-| [UCI con refuerzo renal](scenarios/json/uci_con_refuerzo.json) | 17 | 59 | 470 | Cada mañana, tarde y noche exige una plaza de soporte avanzado además de las generales. Martes, jueves y sábado hay una guardia adicional de hemofiltración de 08:00 a 20:00. |
-| [UCI con baja sobrevenida](scenarios/json/uci_con_baja.json) | 17 | 59 | 470 | Misma demanda y plantilla. La única diferencia es la baja del jueves de Diego, el único profesional de hemofiltración disponible ese día en la variante anterior. |
+En la UCI con baja, el dominio de la guardia renal del jueves está vacío. Dejar únicamente esa plaza sin cubrir certifica el mínimo `H=1`. La cobertura del resto se comprueba con el evaluador completo. El modelo cuenta todas las vacantes como incumplimientos duros y el experimento no incorpora pesos de prioridad clínica.
 
-Las restricciones duras incluyen competencias por plaza, ausencias, topes de horas y turnos según contrato, 12 horas de descanso entre turnos y 24 tras una noche. Dos profesionales llegan al lunes tras la noche del domingo anterior. Las restricciones blandas ponderan peticiones de turno y de libranza, además del reparto de horas, noches y festivos ajustado a la fracción de jornada. El domingo de urgencias y el miércoles de UCI se tratan como festivos sintéticos.
+La frontera temporal incluye comprobaciones dirigidas con un cuadrante testigo y cambios que provocan incumplimientos de descanso y de jornada. En particular, la noche del domingo aporta dos horas a la semana que termina y seis a la siguiente. Las comprobaciones se guardan en el JSON y se ejecutan antes de buscar en esa instancia.
 
-En las dos primeras instancias se puede buscar el menor coste blando entre cuadrantes con cero incumplimientos. En la tercera, cubrir la guardia renal del jueves obligaría a vulnerar una ausencia o una competencia. Un cuadrante que deja solo esa plaza vacante y respeta todas las demás reglas alcanza el mínimo de un incumplimiento duro.
+| Instancia | Factibles AG / repetida | Coste blando medio AG / repetida |
+| --- | ---: | ---: |
+| Equidad | 5/5 · 5/5 | 32,27 · 47,08 |
+| UCI con refuerzo | 5/5 · 5/5 | 108,63 · 140,12 |
+| UCI con baja | 0/5 · 0/5 | 106,72 · 137,54 |
+| Frontera temporal | 5/5 · 5/5 | 0,38 · 0,38 |
 
-En las [30 ejecuciones registradas](results/semanas_exigentes.csv), ambos métodos cubrieron urgencias en las cinco semillas y el genético obtuvo menor coste blando en cada comparación. En la UCI con refuerzo, el genético encontró cinco cuadrantes factibles y la construcción repetida encontró uno. Con la baja, alcanzaron el mínimo de un incumplimiento en cinco y cuatro semillas, respectivamente.
+En la UCI con refuerzo, los dos métodos detectaron factibilidad en el lote inicial en las cinco semillas. La mejora del AG apareció en el coste blando final. Con la baja, ambos métodos alcanzaron `H=1` en las cinco semillas y señalaron la guardia renal del jueves como única vacante.
 
-## Escala con demanda diaria constante
+## Escala
 
-Ejecutar `python -m studies.quality.scripts.medir_escala` desde la raíz. Se cruzan 7, 30 y 365 días con 8 y 32 profesionales. Cada horizonte solicita tres plazas al día. Aumentar la plantilla mantiene fija la demanda y cambia la disponibilidad por plaza. Las mañanas de cada séptimo día se sustituyen por guardias de 12 horas con competencia de triaje. Hay festivos sintéticos e historial de una noche previa.
+Se mide el AG adaptativo con tres semillas (42–44), tres individuos iniciales, una élite y hasta una generación adicional. Cada caso ocupa un proceso independiente con 300 s de plazo. La escala incluye triaje, ausencias repartidas, noches previas y topes semanales, mensuales y anuales. El CSV distingue tiempo de cálculo y tiempo de pared del proceso. Una ejecución que alcanza el límite queda sin métricas de calidad. La duración y el tamaño de la plantilla cambian juntos, y el coste blando de cada horizonte depende de sus propios repartos.
 
-El comando actual usa semilla 42, población de tres individuos, una generación tras G0, una élite y un límite de 300 segundos por caso. Las mediciones históricas usaron la misma configuración genética con el motor de su revisión. Los tiempos incluyen el arranque del proceso y excluyen la preparación de los datos. Son observaciones individuales con presupuesto pequeño. El coste blando depende de la plantilla y del horizonte.
-
-En la primera serie (`results/escala.csv`) ambos casos anuales agotaron el límite de 20 segundos. La segunda serie (`results/escala_completa.csv`) utiliza un límite de 300 segundos. Una fila con estado «limite» solo registra la interrupción del cálculo.
-
-Un perfil histórico con `cProfile` sobre 30 días y 32 personas registró 916 llamadas a `calcular_fitness`, con 1,36 segundos acumulados de 1,40 segundos del algoritmo. Las cinco llamadas a `reparar` acumularon 1,39 segundos e incluyen las evaluaciones completas que se realizaban dentro de la reparación. Los CSV de escala se midieron sin el perfilador.
+Las nueve ejecuciones cubrieron toda la demanda. Los tiempos medianos de pared fueron 0,22 s para 42 plazas, 0,28 s para 270 y 2,85 s para 4.380. En el anual, el coste blando osciló entre 44,41 y 49,68. En el diseño se interrumpió un piloto de mayor densidad (18 plazas diarias en el caso anual). La serie publicada mide 12 plazas diarias en ese horizonte. Los resultados describen esa carga y este presupuesto.

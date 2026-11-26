@@ -1,46 +1,78 @@
-"""Ejecutar con python -m studies.quality.scripts.medir_escala."""
-import csv
+"""Mide la escalabilidad del motor adaptativo con un plazo por ejecución."""
+import argparse
+from dataclasses import asdict, replace
 from multiprocessing import get_context
-import sys
+from pathlib import Path
+import platform
 from time import perf_counter
 
 from app.backend import ConfiguracionAG, algoritmo_genetico
-from .escala import instancia
+from .escala import CASOS, instancia
+from .metricas import RESULTADOS, exportar, puntuar
 
 
-def ejecutar(problema, conexion):
-    resultado = algoritmo_genetico(problema, ConfiguracionAG(
-        tam_poblacion=3, elitismo=1, generaciones=1, semilla=42))
-    conexion.send(resultado.evaluacion.clave)
-    conexion.close()
+CONFIG = ConfiguracionAG(tam_poblacion=3, elitismo=1, generaciones=1, reparacion="adaptativa")
+SEMILLAS = (42, 43, 44)
 
 
-def medir(dias: int, personas: int, limite: float) -> tuple:
-    """Devuelve la fila de métricas del caso ejecutado en un proceso con plazo."""
+def ejecutar(dias, personas, cobertura, semilla, conexion):
+    with conexion:
+        problema = instancia(dias, personas, cobertura)
+        resultado = algoritmo_genetico(problema, replace(CONFIG, semilla=semilla))
+        examen = puntuar(resultado.evaluacion, len(problema.puestos))
+        conexion.send({"segundos_motor": resultado.duracion_segundos, **examen})
+
+
+def medir(dias, personas, cobertura, semilla, limite):
     contexto = get_context("spawn")
-    problema = instancia(dias, personas)
     lectura, escritura = contexto.Pipe(duplex=False)
-    proceso = contexto.Process(target=ejecutar, args=(problema, escritura))
-    inicio = perf_counter()
-    proceso.start()
-    escritura.close()
-    proceso.join(limite)
-    if proceso.is_alive():
-        proceso.terminate()
-        proceso.join()
-        estado, clave = "limite", ("", "")
-    elif proceso.exitcode != 0:
-        raise RuntimeError(f"Error en escenario {dias}/{personas}")
-    else:
-        estado, clave = "completo", lectura.recv()
-    lectura.close()
-    proceso.close()
-    return dias, personas, len(problema.puestos), estado, round(perf_counter()-inicio, 3), *clave
+    proceso = contexto.Process(target=ejecutar, args=(dias, personas, cobertura, semilla, escritura))
+    with lectura, escritura:
+        inicio = perf_counter()
+        proceso.start()
+        try:
+            escritura.close()
+            if lectura.poll(max(0, limite - (perf_counter() - inicio))):
+                try:
+                    datos = lectura.recv()
+                except EOFError as exc:
+                    raise RuntimeError(
+                        f"Sin resultado para {dias} días, {personas} personas, semilla {semilla}") from exc
+                estado = "completo"
+            else:
+                proceso.terminate()
+                datos = {}
+                estado = "limite"
+            proceso.join()
+            if estado == "completo" and proceso.exitcode != 0:
+                raise RuntimeError(f"Falló el proceso para {dias} días, {personas} personas, semilla {semilla}")
+        finally:
+            if proceso.is_alive():
+                proceso.terminate()
+                proceso.join()
+            proceso.close()
+    plazas_dia = 3 * cobertura
+    return {"dias": dias, "personas": personas, "semilla": semilla, "plazas_dia": plazas_dia,
+            "plazas": dias * plazas_dia, "estado": estado,
+            "segundos_pared": perf_counter() - inicio, **datos}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--salida", type=Path, default=RESULTADOS)
+    args = parser.parse_args()
+    limite = 300
+    filas = []
+    for dias, personas, cobertura in CASOS:
+        for semilla in SEMILLAS:
+            fila = medir(dias, personas, cobertura, semilla, limite)
+            filas.append(fila)
+            print(f"{dias} días, semilla {semilla}: {fila['estado']} en {fila['segundos_pared']:.2f} s",
+                  flush=True)
+    exportar(args.salida, "escala", filas, {"python": platform.python_version(), "sistema": platform.platform(),
+                                           "limite_segundos_pared": limite, "semillas": SEMILLAS,
+                                           "configuracion": asdict(CONFIG), "ejecuciones": filas})
 
 
 if __name__ == "__main__":
-    salida = csv.writer(sys.stdout, lineterminator="\n")
-    salida.writerow(("dias", "personas", "plazas", "estado", "segundos", "duras", "coste_blando"))
-    for dias in (7, 30, 365):
-        for plantilla in (8, 32):
-            salida.writerow(medir(dias, plantilla, 300))
+    main()
