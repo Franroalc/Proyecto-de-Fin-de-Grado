@@ -42,8 +42,8 @@
 \usepackage{enumitem}
 \setstretch{1.15}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
-\setlist{topsep=4pt,partopsep=0pt,itemsep=2pt,parsep=0pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlist{topsep=6pt,partopsep=0pt,itemsep=3pt,parsep=0pt}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
@@ -152,9 +152,9 @@
 \renewcommand{\floatpagefraction}{.75}
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
 
 % El pseudocódigo mantiene un interlineado compacto dentro del flotante.
 \newenvironment{pseudocodigo}{%
@@ -197,9 +197,9 @@
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
   {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{8pt}{\huge}
-\titlespacing*{\chapter}{0pt}{0pt}{16pt}
-\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .3ex}{1ex}
-\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .3ex}{.8ex}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titlespacing*{\section}{0pt}{2.8ex plus .6ex minus .3ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .5ex minus .3ex}{1ex}
 
 % Para crear subsubsubsection
 \setcounter{secnumdepth}{4}
@@ -283,8 +283,9 @@
 \hypersetup{pageanchor=true}
 \pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
 
-% Descomentar el encabezado al incorporar el texto de agradecimientos.
-% \section*{Agradecimientos}
+\chapter*{Agradecimientos}
+\thispagestyle{empty}
+% Escribir aquí los agradecimientos.
 
 \chapter*{Resumen} % El * indica que no queremos que añada la palabra "Capitulo"
 
@@ -298,6 +299,7 @@ Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optim
 \setcounter{tocdepth}{1}
 \begingroup
   \setstretch{1}\small
+  \setlength{\parskip}{5pt}
   \tableofcontents
   \indiceauxiliar{\listtablename}{lot}
   \indiceauxiliar{\listfigurename}{lof}
