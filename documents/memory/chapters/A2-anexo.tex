@@ -86,4 +86,21 @@ python -m studies.performance.medir @argumentosBenchmark
 \end{lstlisting}
 
 El banco ejecuta el motor de la copia local del repositorio. El JSON registra la configuración efectiva, el entorno, las huellas de los módulos medidos y la traza por generación. El CSV contiene las mediciones por caso. En \path{studies/performance/datos/bateria} se conservan los resultados de referencia del motor que evaluaba el cuadrante completo en cada intento de reparación. El tiempo de ejecución depende de la máquina y su carga.
+
+\section{Reproducción de los experimentos de calidad}
+\label{A:reproduccion-calidad}
+
+Desde la raíz del repositorio, ejecutar los tres módulos con Python 3.11 o posterior. Los programas llaman directamente al motor local y sus parámetros y semillas están definidos en el código. La opción \path{--salida} guarda la nueva ejecución en un directorio aparte y preserva los resultados de referencia de \path{studies/quality/results/}. Para comparar tiempos, ejecutar los comandos en serie y registrar la versión de Python, el equipo y la carga durante la medición.
+
+\begin{lstlisting}[style=consola,caption={Ejecución de la batería de calidad}]
+python -m studies.quality.scripts.evaluar --salida output/calidad
+python -m studies.quality.scripts.medir_tiempo --salida output/calidad
+python -m studies.quality.scripts.medir_escala --salida output/calidad
+\end{lstlisting}
+
+\begin{description}
+  \item[Igual número de candidatos.] \path{evaluar} carga las cuatro instancias de \path{studies/quality/scenarios/json/} y compara ambos métodos con las semillas 42 a 46 y hasta 90 candidatos por método y semilla. En \path{comparacion.csv} se puede comprobar el presupuesto de cada par y su puntuación. \path{comparacion.json} añade el resumen por método, el diagnóstico de la única vacante en la UCI con baja y las comprobaciones de la frontera temporal, incluido el óptimo de coste blando de $0{,}375$.
+  \item[Igual tiempo de pared.] \path{medir_tiempo} repite equidad y UCI con refuerzo con las semillas 101 a 115. Los cortes son 50, 150 y 300\,ms para equidad, y 0,5, 1,5 y 3\,s para UCI. Los archivos \path{tiempo_pared.csv} y \path{tiempo_pared.json} permiten comprobar cuántos resultados estaban disponibles, cuántos eran factibles y cómo se compararon sus puntuaciones en cada corte. Estos recuentos pueden variar con la velocidad y la carga del equipo.
+  \item[Escala.] \path{medir_escala} genera casos de 42, 270, 450 y 4\,380 plazas, con las semillas 42 a 44 y un límite de 300\,s por ejecución. Los archivos \path{escala.csv} y \path{escala.json} permiten comprobar el estado, la cobertura, el coste blando y los tiempos. La serie de referencia cubrió por completo los casos de 42, 270 y 4\,380 plazas. En el caso mensual de 450 plazas quedaron entre 23 y 25 vacantes por semilla.
+\end{description}
 \end{document}
