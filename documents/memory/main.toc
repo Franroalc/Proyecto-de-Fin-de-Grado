@@ -1,8 +1,6 @@
 \babel@toc {spanish}{}\relax 
-\babel@toc {english}{}\relax 
-\babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Índice de tablas}{VI}{chapter*.7}%
-\contentsline {chapter}{\'{I}ndice de figuras}{VII}{chapter*.8}%
+\contentsline {section}{Índice de tablas}{IV}{chapter*.3}%
+\contentsline {section}{\'{I}ndice de figuras}{IV}{chapter*.3}%
 \contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Problema y motivación}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Objetivos}{1}{section.1.2}%
@@ -16,34 +14,41 @@
 \contentsline {section}{\numberline {3.1}Flujo de planificación}{5}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Requisitos funcionales}{5}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Requisitos de calidad y delimitación}{5}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Diseño}{7}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Arquitectura}{7}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Modelo de dominio}{7}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Intervalos, medianoche e historial}{8}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Representación y evaluación}{9}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Condiciones de factibilidad}{9}{subsection.4.4.1}%
+\contentsline {section}{\numberline {3.4}Planificación del trabajo en doce semanas}{6}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Riesgos y criterio de cierre}{7}{subsection.3.4.1}%
+\contentsline {chapter}{\numberline {4}Diseño}{8}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Arquitectura}{8}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Modelo de dominio}{8}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Intervalos, medianoche e historial}{9}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Representación y evaluación}{10}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Condiciones de factibilidad}{10}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Preferencias y reparto}{10}{subsection.4.4.2}%
-\contentsline {chapter}{\numberline {5}Desarrollo}{11}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Implementación del núcleo}{11}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Algoritmo genético}{11}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Reparación de descendientes}{11}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Coste de la búsqueda}{12}{subsection.5.2.2}%
-\contentsline {section}{\numberline {5.3}Integración con HTTP y línea de comandos}{13}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Interfaz web}{13}{section.5.4}%
-\contentsline {chapter}{\numberline {6}Pruebas y evaluación}{14}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Verificación automatizada}{14}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Protocolo del experimento semanal}{15}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Resultados}{15}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Interpretación y límites}{16}{section.6.4}%
-\contentsline {chapter}{\numberline {7}Conclusiones y trabajo futuro}{17}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Resultados del proyecto}{17}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Trabajo futuro}{17}{section.7.2}%
-\contentsline {chapter}{Bibliograf\'{\i }a}{18}{chapter*.18}%
-\contentsline {chapter}{\numberline {A}Manual de instalación y uso}{19}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Instalación local}{19}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Preparar, generar y guardar}{19}{section.Alph1.2}%
-\contentsline {section}{\numberline {A.3}Ejecución sin navegador}{20}{section.Alph1.3}%
-\contentsline {chapter}{\numberline {B}Contratos de datos y reproducción}{21}{appendix.Alph2}%
-\contentsline {section}{\numberline {B.1}Formato de entrada}{21}{section.Alph2.1}%
-\contentsline {section}{\numberline {B.2}Contrato HTTP y salida}{21}{section.Alph2.2}%
-\contentsline {section}{\numberline {B.3}Reproducción del experimento}{23}{section.Alph2.3}%
+\contentsline {chapter}{\numberline {5}Desarrollo}{12}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Metodología de desarrollo}{12}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Implementación del núcleo}{12}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Algoritmo genético}{12}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Cuello de botella y reparación incremental}{13}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Prioridad por escasez e intercambios}{14}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}Integración con HTTP y línea de comandos}{14}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Interfaz web}{15}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Uso de la inteligencia artificial como herramienta de apoyo}{16}{section.5.6}%
+\contentsline {chapter}{\numberline {6}Pruebas y evaluación}{17}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Verificación automatizada}{17}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Metodología de la batería S, M y L}{17}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Resultados antes y después de optimizar}{17}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Calidad y límites de la comparación}{19}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Comparación a igual número de candidatos}{19}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Comparación a igual tiempo de pared}{20}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Escala y densidad de demanda}{20}{subsection.6.4.3}%
+\contentsline {chapter}{\numberline {7}Conclusiones y trabajo futuro}{22}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Conclusiones}{22}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Trabajo futuro}{23}{section.7.2}%
+\contentsline {chapter}{Bibliograf\'{\i }a}{24}{chapter*.17}%
+\contentsline {chapter}{\numberline {A}Manual de instalación y uso}{25}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Instalación local}{25}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Preparar, generar y guardar}{25}{section.Alph1.2}%
+\contentsline {section}{\numberline {A.3}Ejecución sin navegador}{26}{section.Alph1.3}%
+\contentsline {chapter}{\numberline {B}Contratos de datos y reproducción}{27}{appendix.Alph2}%
+\contentsline {section}{\numberline {B.1}Formato de entrada}{27}{section.Alph2.1}%
+\contentsline {section}{\numberline {B.2}Contrato HTTP y salida}{27}{section.Alph2.2}%
+\contentsline {section}{\numberline {B.3}Reproducción de la verificación y la batería}{28}{section.Alph2.3}%

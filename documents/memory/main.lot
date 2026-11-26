@@ -1,20 +1,20 @@
 \babel@toc {spanish}{}\relax 
-\babel@toc {english}{}\relax 
-\babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Métodos estudiados y su relación con el diseño de Turnia}}{4}{table.caption.9}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Métodos estudiados y su relación con el diseño de Turnia}}{4}{table.caption.4}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Requisitos funcionales y criterios de aceptación}}{6}{table.caption.10}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Requisitos funcionales y criterios de aceptación}}{6}{table.caption.5}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Plan de trabajo estimado para un trimestre}}{7}{table.caption.6}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Entidades y datos que intervienen en la evaluación}}{8}{table.caption.12}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Cobertura funcional de las comprobaciones realizadas}}{14}{table.caption.14}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Mejor coste blando inicial y final en la instancia semanal}}{15}{table.caption.15}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Cuadrante de referencia con semilla 42 y datos ficticios}}{16}{table.caption.17}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Entidades y datos que intervienen en la evaluación}}{9}{table.caption.8}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Instancias y configuración de la batería}}{18}{table.caption.13}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Motor original y motor de reparación adaptativa. Medias de cinco semillas por escenario}}{18}{table.caption.14}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Factibilidad y coste blando medio con 90 candidatos por método}}{19}{table.caption.15}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Resultados disponibles y factibles al vencer cada plazo. El coste medio se calcula sobre los factibles}}{20}{table.caption.16}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{\ignorespaces Campos principales de la instancia}}{21}{table.caption.19}%
-\contentsline {table}{\numberline {B.2}{\ignorespaces Operaciones de la API local}}{22}{table.caption.20}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Campos principales de la instancia}}{27}{table.caption.18}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Operaciones de la API local}}{28}{table.caption.19}%
