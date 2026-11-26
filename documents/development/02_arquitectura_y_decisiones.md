@@ -23,7 +23,8 @@ flowchart TB
     JSON --> MODELO[models.py]
     AG --> OPS[operators.py]
     AG --> EVAL
-    OPS --> EVAL
+    OPS --> INC[incremental.py]
+    INC --> MODELO
     EVAL --> MODELO
     JSON --> RESULTADO[JSON y calendario]
 ```
@@ -34,10 +35,11 @@ La capa `algorithm/` depende de `domain/`. Los adaptadores de `io/` utilizan el 
 
 | Archivo | Responsabilidad | Elementos principales |
 | --- | --- | --- |
-| [models.py](../../app/backend/domain/models.py) | Datos e invariantes del dominio | `Contrato`, `Enfermero`, `Turno`, `ProblemaPlanificacion` |
+| [models.py](../../app/backend/domain/models.py) | Datos, invariantes y propiedades precalculadas de la instancia | `Contrato`, `Enfermero`, `Turno`, `ProblemaPlanificacion` |
 | [fitness.py](../../app/backend/domain/fitness.py) | Evaluación y representación diaria | `calcular_fitness`, `tramos_diarios`, `estado_dia` |
 | [operators.py](../../app/backend/algorithm/operators.py) | Operadores de búsqueda | `seleccion_torneo`, `cruce`, `mutacion`, `reparar`, `generar_poblacion` |
-| [genetic_algorithm.py](../../app/backend/algorithm/genetic_algorithm.py) | Coordinación evolutiva y resultados | `ConfiguracionAG`, `ProgresoGeneracion`, `ResultadoAG`, `algoritmo_genetico` |
+| [incremental.py](../../app/backend/algorithm/incremental.py) | Calendarios parciales, evaluación por cambios y reversión | `EstadoReparacion`, `CalendarioPersona` |
+| [genetic_algorithm.py](../../app/backend/algorithm/genetic_algorithm.py) | Evolución, caché de evaluaciones y resultados | `ConfiguracionAG`, `ProgresoGeneracion`, `ResultadoAG`, `algoritmo_genetico` |
 | [serialization.py](../../app/backend/io/serialization.py) | Frontera JSON y archivos | `problema_desde_dict`, `cargar_problema`, `resultado_a_dict`, `guardar_resultado` |
 | [recuperacion.py](../../app/backend/io/recuperacion.py) | Lectura de resultados archivados | `recuperar_ejecucion` |
 | [main.py](../../app/backend/main.py) | Argumentos y códigos de salida CLI | `main` |
@@ -112,6 +114,4 @@ Validar la estructura, comprobar una propuesta y encontrar una propuesta factibl
 
 Como análisis del diseño, una representación binaria persona-turno podría facilitar una formulación exacta, pero necesitaría restricciones explícitas sobre cobertura y multiplicidad. La representación por plazas actual incorpora el número solicitado de asignaciones en la propia longitud del individuo.
 
-Un evaluador incremental reduciría recomputaciones, a cambio de mantener acumuladores coherentes al modificar genes. Una cola de espera permitiría admitir varias solicitudes pendientes y exigiría definir prioridades y caducidad. Una base de datos permitiría conservar escenarios, pero exigiría definir versiones, integridad y políticas de acceso.
-
-Estas alternativas no se han comparado experimentalmente en esta revisión. Deben presentarse como posibles evoluciones y compensaciones del diseño, no como tecnologías descartadas tras un estudio que no se ha realizado.
+La reparación mantiene acumuladores incrementales por profesional y sus pruebas contrastan cada cambio con el evaluador completo. La [guía del algoritmo](04_algoritmo_genetico.md) detalla ese recorrido. Una cola de espera para solicitudes pendientes requeriría definir prioridades y caducidad. Una base de datos de escenarios exigiría definir versiones e integridad.

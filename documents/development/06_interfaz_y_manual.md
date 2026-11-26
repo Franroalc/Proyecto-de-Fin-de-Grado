@@ -7,8 +7,10 @@
 | Plantilla | Editar nombres, jornadas y límites. Añadir competencias, ausencias y preferencias. Para eliminar una persona con historial, retirar antes sus asignaciones. |
 | Coberturas | Cambiar el horizonte y gestionar turnos, horas, plazas, competencias y festivos. El cambio de horizonte conserva las fechas de los turnos existentes. |
 | Historial | Gestionar asignaciones previas vinculadas a profesionales de la plantilla. |
-| Configuración | Ajustar políticas del centro, parámetros del algoritmo y tiempo máximo de búsqueda. |
+| Configuración | Ajustar políticas del centro, parámetros del algoritmo, estrategia de reparación y tiempo máximo de búsqueda. |
 | Datos JSON | Importar y exportar la instancia, editar el borrador, validar y aplicar, descartar cambios o cargar el ejemplo. |
+
+En «Configuración», el selector «Reparación» permite usar la estrategia adaptativa, priorizar las plazas con menos candidatos o recorrerlas en orden aleatorio. La [guía del algoritmo](04_algoritmo_genetico.md) describe cada opción.
 
 Los campos numéricos tienen ayudas contextuales. Tras editar el JSON, usar «Validar y aplicar» o «Descartar cambios JSON» antes de generar. Editar los datos aplicados o la configuración genética retira el cuadrante anterior.
 

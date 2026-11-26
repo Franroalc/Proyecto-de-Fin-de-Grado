@@ -88,7 +88,7 @@ Para comprobar la compilación, desde `app/frontend`:
 npm run build
 ```
 
-Las pruebas necesitan crear archivos temporales y abrir un puerto local efímero. La compilación necesita lanzar esbuild como subproceso. Si un entorno restringido bloquea estas operaciones, su fallo debe distinguirse de un defecto del programa, tal como se registra en [Pruebas y evaluación](07_pruebas_y_evaluacion.md).
+La suite Python necesita archivos temporales y un puerto local efímero para probar HTTP. Vite lanza esbuild como subproceso. Consulta las [pruebas de equivalencia y los comandos de benchmark](07_pruebas_y_evaluacion.md).
 
 Para comprobar la interfaz en Chromium, seguir los pasos de [validación de la interfaz](10_validacion_interfaz.md).
 
@@ -121,9 +121,9 @@ La salida no sustituye a la entrada: no contiene todos los datos necesarios para
 
 1. Definir qué regla se pretende representar y si es dura o blanda. Especificar fechas, períodos, historial y casos frontera antes del código.
 2. Añadir el dato al modelo y validar su dominio. Determinar si el adaptador JSON lo admite por los campos de la dataclass o necesita una conversión explícita.
-3. Implementar el cálculo en el evaluador con un código de incumplimiento estable o un término de coste documentado.
-4. Revisar cómo afecta a la reparación. El criterio de aceptar únicamente una reducción del recuento duro puede no funcionar con obligaciones que requieren varias asignaciones simultáneas.
-5. Añadir pruebas con resultados esperados independientes: frontera exacta, infracción, historial y combinación con reglas existentes.
+3. Implementar la regla en `calcular_fitness` con un código de incumplimiento estable o un término de coste documentado.
+4. Revisar `EstadoReparacion` y la clasificación estática de candidatos si la regla afecta a la reparación. El criterio de reducción estricta del recuento duro puede requerir otro operador para obligaciones que dependen de varias asignaciones simultáneas.
+5. Cubrir las fronteras con resultados esperados independientes y contrastar inserciones y reversiones con el evaluador completo.
 6. Actualizar instancia de ejemplo, formularios o editor JSON, contrato y trazabilidad documental.
 
 Los formularios de políticas se construyen desde las claves presentes en el problema cargado. Añadir un campo con valor por defecto al backend no garantiza que aparezca al editar una instancia antigua que lo omite.
@@ -140,7 +140,7 @@ Una mejora local después de reparar podría reducir coste blando, pero necesita
 | --- | --- | --- |
 | Validación del dominio | Acordar políticas e historial con el centro | Casos revisados por responsables y reglas trazables |
 | Evidencia experimental | Más instancias, semillas y comparación con inicialización | Calidad, variabilidad y tiempo registrados |
-| Rendimiento | Perfilado, índices y evaluación incremental | Igual evaluación en casos de referencia y reducción de tiempo medida |
+| Rendimiento | Recalibrar la búsqueda con un presupuesto de pared fijo | Tiempo hasta el primer factible, cobertura y coste al cierre |
 | Persistencia | Guardar escenarios, revisiones y resultados | Recuperación reproducible y coherencia de referencias |
 | Experiencia de uso | Formularios de ausencias, historial y preferencias | Recorridos completos verificados con usuarios |
 | Ejecuciones largas | Cola, estado de trabajo y cancelación | Operación recuperable sin bloquear la interacción |

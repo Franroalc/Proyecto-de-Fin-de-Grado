@@ -5,79 +5,58 @@
 
 \section{Metodología de desarrollo}
 
-La metodología se apoya en incrementos que pueden verificarse por separado. El primero reúne las entradas, las reglas y los casos mínimos de cobertura, descanso y ausencia. El segundo incorpora la búsqueda sobre ese evaluador y la línea de comandos para repetir ejecuciones con semilla fija. El tercero expone el mismo cálculo mediante HTTP y lo conecta a la interfaz. Esta secuencia permite comprobar reglas y operadores antes de depender del navegador. Los hitos propuestos para el trimestre se recogen en la tabla~\ref{tab:plan-trimestre}.
+Organizamos el desarrollo en incrementos que pudiéramos verificar por separado. Primero modelamos los datos y comprobamos las reglas con casos de cobertura, descanso y ausencia. Sobre ese evaluador incorporamos la búsqueda y la línea de comandos, que permite repetir las ejecuciones con semilla fija. Por último, conectamos la interfaz al mismo núcleo mediante HTTP. Este orden nos permitió probar las reglas y los operadores antes de integrarlos con el navegador, de acuerdo con los hitos de la tabla~\ref{tab:plan-trimestre}.
 
-El repositorio reúne el código, las pruebas, la instancia ficticia y una salida de referencia. Durante la evaluación, los cambios en reglas se pueden contrastar primero con casos pequeños y después con la ejecución semanal. El parámetro de semilla permite reproducir las decisiones de búsqueda. El resultado JSON permite revisar las asignaciones y el diagnóstico sin abrir la interfaz.
+El repositorio conserva el código, las pruebas, la instancia ficticia y una salida de referencia. Cuando cambia una regla, los casos pequeños permiten aislar su efecto antes de comprobar la ejecución semanal. La semilla fija ayuda a reproducir las decisiones de la búsqueda y el resultado JSON permite inspeccionar las asignaciones y el diagnóstico desde la consola.
 
 \section{Implementación del núcleo}
 
-El núcleo se implementó en Python con la biblioteca estándar. El modelo usa clases de datos, tipos enumerados y fechas civiles. La adaptación del prototipo inicial sustituyó los días numéricos y el modelo de personal médico por entidades de enfermería con contratos y fechas reales. Esta transición permitió representar intervalos que cruzan medianoche y conservar asignaciones históricas como entrada. El módulo de dominio valida invariantes como la unicidad de identificadores y la duración de las guardias. El adaptador JSON valida formas y campos y convierte los valores al modelo.
-
-La evaluación agrupa las asignaciones por profesional y ordena sus intervalos. Para detectar solapamientos, también revisa pares no adyacentes cuyo intervalo todavía puede entrar en conflicto. Esta decisión cubre el caso de una guardia larga que contiene varios turnos. El evaluador conserva incidencias estructuradas y desglosa el coste blando. El mismo código sirve para valorar un individuo, decidir durante la reparación y generar el diagnóstico que se entrega al usuario.
+Implementamos el núcleo con la biblioteca estándar de Python. Los adaptadores JSON convierten fechas, horas, tipos y conjuntos para que las entidades del dominio puedan validar identificadores, contratos y turnos. Como las plazas de cobertura y los candidatos por competencias y ausencias dependen de la instancia, los calculamos una sola vez cuando se consultan por primera vez. El mismo criterio se aplica al inicio, el fin, la clasificación nocturna y los tramos horarios de cada turno. Así, la evaluación y la reparación reutilizan esos datos mientras exploran asignaciones distintas.
 
 \section{Algoritmo genético}
 
-La población inicial se obtiene reparando cromosomas vacíos. Cada construcción recorre las plazas en un orden aleatorio, lo que diversifica las propuestas aunque todas partan de la misma demanda. El algoritmo puntúa la población inicial como generación cero. En cada iteración conserva una élite y selecciona progenitores por torneo. El torneo extrae candidatos sin reemplazo y escoge el de menor clave de evaluación. El cruce de un punto combina el prefijo de un progenitor con el sufijo del otro. Cuando hay cero o un gen, el cruce devuelve el primer progenitor. La mutación visita cada gen con una probabilidad configurada y puede sustituirlo por un identificador o una vacante.
+Para construir la generación cero, el algoritmo aplica la reparación a cromosomas vacíos y registra el mejor individuo según la clave de incumplimientos duros y coste blando. En cada iteración conserva una élite y selecciona los progenitores por torneo. El cruce de un punto combina el prefijo de un individuo con el sufijo de otro, mientras que la mutación puede sustituir cada gen por un identificador o una vacante. Antes de incorporar los descendientes a la población, la reparación reconstruye las asignaciones para recuperar la cobertura que hayan podido perder.
 
-\subsection{Reparación de descendientes}
+La función \path{calcular_fitness} calcula la puntuación completa y proporciona los códigos de incumplimiento y el desglose blando del mejor individuo. Puesto que dos cromosomas idénticos obtienen la misma evaluación, reutilizamos esa puntuación dentro de la generación y conservamos en la caché únicamente las evaluaciones de la élite al pasar a la siguiente. La búsqueda concluye cuando agota el número de generaciones posteriores a G0, alcanza la clave $(0, 0)$ o acumula el número configurado de generaciones sin mejora. Con la misma revisión, orden de los datos, configuración, semilla y entorno, el generador aleatorio local permite reproducir las decisiones.
 
-La reparación reconstruye cada descendiente desde un cromosoma vacío. Para una plaza filtra las personas por competencias y ausencia, y ordena las candidaturas dando prioridad al gen heredado y, a continuación, a la menor carga relativa acumulada en esa construcción. Los empates se deshacen con el orden aleatorio de los candidatos.
+\subsection{Cuello de botella y reparación incremental}
 
-La incorporación de una persona elimina una incidencia de cobertura. El algoritmo conserva el cambio si disminuye el total de incidencias duras frente al estado anterior a la asignación. Si añadir la persona crea otra incidencia, el recuento deja de mejorar y el candidato se descarta. Si agota los candidatos, la plaza conserva la vacante. La construcción avanza de forma voraz. Una decisión temprana puede bloquear una plaza posterior, y cada nuevo descendiente explora otras decisiones mediante la herencia, la mutación y el orden de reconstrucción.
+Los perfiles originales mostraron que el evaluador completo acumulaba más del 98\,\% del tiempo. La reparación volvía a recorrer el cuadrante para comprobar cada candidato, aunque el intento solo cambiaba una plaza. En la primera fase reutilizamos los datos de turnos y plazas y redujimos llamadas al conservar el recuento de incidencias duras durante la reparación y las evaluaciones en la caché poblacional. En la segunda trasladamos las comprobaciones de inserción a un estado incremental. Los perfiles y ensayos emparejados se recogen en \path{studies/performance/INFORME_RENDIMIENTO.md}.
 
-\begin{lstlisting}[caption={Esquema de inicialización, evolución y parada},label={lst:genetico}]
-poblacion = construir_poblacion_desde_cromosomas_vacios()
-para generacion de 0 a limite:
-    evaluar y ordenar poblacion por (incidencias, coste)
-    registrar la clave del mejor y actualizar estancamiento
-    si se agota el limite, se alcanza (0, 0)
-       o se agota la paciencia:
-        devolver el mejor con su evaluacion y evolucion
-    siguiente = copiar los individuos de elite
-    mientras siguiente tenga plazas:
-        seleccionar dos progenitores por torneo
-        aplicar cruce segun su probabilidad
-        mutar y reparar el descendiente
-        incorporar el descendiente a siguiente
-    poblacion = siguiente
-\end{lstlisting}
+La reparación empieza con todas las plazas vacías y un calendario por profesional inicializado con el historial. Al probar una inserción, actualiza únicamente los intervalos, acumulados, rachas y preferencias afectados. Cubrir la plaza elimina una incidencia, por lo que aceptamos el cambio solo si disminuye el recuento duro. Si el intento introduce otra infracción y deja de mejorar ese recuento, el estado restaura los cambios en orden inverso. El mismo mecanismo permite deshacer intentos anidados.
 
-El listado~\ref{lst:genetico} muestra las condiciones de parada. La paciencia cuenta generaciones consecutivas sin una mejora estricta. El elitismo mantiene la mejor clave cuando se pasa a la siguiente generación. La ejecución emplea un generador seudoaleatorio local inicializado con la semilla configurada. Con datos en el mismo orden, parámetros, código y entorno se reproducen las decisiones y la evolución. La duración se mide con un reloj de rendimiento y depende del equipo y de su carga.
+\subsection{Prioridad por escasez e intercambios}
 
-\subsection{Coste de la búsqueda}
+La estrategia \texttt{adaptativa} comienza recorriendo las plazas en orden aleatorio. Para cada una, da prioridad al gen heredado y, a continuación, a quienes tienen menos horas acumuladas en relación con su jornada. Si la primera construcción deja vacantes, intenta cubrirlas directamente y, cuando hace falta, prueba un intercambio. En ese caso, un profesional pasa a la vacante y otro ocupa su plaza de origen. La reparación confirma la cadena completa solo si reduce el número de vacantes sin introducir otros incumplimientos.
 
-Una reconstrucción compara el estado base y hasta \(n\) candidatos por plaza. Si \(C_{\mathrm{eval}}\) es el coste de evaluar un individuo completo, \(P\) el tamaño de población, \(G\) el máximo de generaciones y \(q\) el número de individuos de élite, una cota orientativa para el término de reparación es
-\[
-  O\bigl((P+G(P-q))\,L(n+1)\,C_{\mathrm{eval}}\bigr).
-\]
-La expresión describe las llamadas repetidas al evaluador. A ellas se añaden los costes de selección, filtrado, ordenación y evaluación de la población. El evaluador depende del volumen de historial y puede recorrer pares de intervalos por profesional. Los ensayos del capítulo~\ref{C:pruebas} complementan la comparación semanal con mediciones mensuales y anuales y un perfil del coste de evaluación.
+Si aún quedan huecos, el algoritmo construye otra propuesta desde un cromosoma vacío mediante MRV (\textit{minimum remaining values}). Prioriza el turno con menos candidatos viables porque postergarlo puede agotar las pocas opciones disponibles. Tras cada asignación actualiza los dominios pendientes afectados y, después de intentar los intercambios, compara ambas propuestas por incidencias y coste. La estrategia \texttt{mrv} empieza directamente por esa vía y la \texttt{aleatoria} termina al completar la primera construcción. Como la exploración es acotada, las tres estrategias pueden dejar vacantes aun cuando exista un cuadrante factible.
 
 \section{Integración con HTTP y línea de comandos}
 
-La línea de comandos carga la instancia desde disco y escribe la propuesta en un archivo. La API conserva una operación síncrona para clientes directos. La interfaz utiliza trabajos asíncronos: recibe un identificador y consulta su estado cada 500 milisegundos para mostrar la generación y los incumplimientos del mejor individuo. Ambas modalidades comparten un bloqueo que admite una sola búsqueda activa.
+La línea de comandos lee la instancia de disco y guarda el resultado en un archivo. La API ofrece una operación síncrona para clientes directos, mientras que la interfaz utiliza trabajos asíncronos para poder mostrar el avance y admitir la cancelación. Recibe un identificador y consulta el estado cada 500 milisegundos para mostrar la generación y los incumplimientos del mejor individuo. Las dos modalidades de la API comparten un bloqueo que admite una sola búsqueda activa.
 
-El trabajo comprueba periódicamente si existe una solicitud de cancelación o si se agotó el tiempo. El límite es configurable de 1 a 3600 segundos y su valor inicial es 300. Ambos tipos de interrupción liberan el optimizador y terminan sin entregar un cuadrante parcial. Los trabajos se conservan temporalmente en memoria del servidor.
+Durante el cálculo, el trabajo comprueba si la persona usuaria ha solicitado cancelarlo o si se ha agotado el plazo. El límite admite valores de 1 a 3600 segundos y es de 300 por defecto. Ante cualquiera de esas interrupciones, el trabajo libera el optimizador y termina sin entregar un cuadrante parcial. El servidor conserva temporalmente en memoria el estado de los trabajos.
 
-Una propuesta incompleta se serializa con su estado y sus incidencias, tanto en la API como en la consola. Los errores de entrada reciben un tratamiento propio, porque la aplicación solo puede interpretar un resultado parcial después de construir una instancia válida. El anexo~\ref{A:contratos} recoge rutas, códigos y campos.
+Si la búsqueda termina con una propuesta incompleta, tanto la API como la consola incluyen su estado y las incidencias en la salida. Los errores de entrada siguen otro recorrido, porque solo podemos interpretar un cuadrante parcial después de construir una instancia válida. El anexo~\ref{A:contratos} recoge las rutas, los códigos y los campos.
 
 \section{Interfaz web}
 
-La interfaz se desarrolla con React y se empaqueta con Vite. Los formularios cubren plantilla, contratos, competencias, ausencias, preferencias, turnos, historial y configuración. Los campos incluyen ayuda contextual. El editor JSON ofrece acceso directo a la instancia y permite aplicar el borrador tras validarlo en la API. Un borrador pendiente bloquea la generación. Los cambios en el problema aplicado o en la configuración genética retiran el resultado anterior.
+La interfaz usa React y se empaqueta con Vite. Los formularios y la ayuda contextual facilitan la edición de plantilla, contratos, competencias, ausencias, preferencias, turnos, historial y configuración. Para editar la instancia completa, el editor JSON mantiene un borrador que la API valida antes de aplicarlo. Mientras el borrador está pendiente, la interfaz impide generar el cuadrante. Si cambian los datos aplicados o la configuración genética, retira la propuesta anterior para que no se confunda con el resultado de la nueva entrada.
 
-El cuadrante muestra filas por profesional y columnas por fecha, con bloques de hasta siete días desde el inicio del horizonte. Si hay varios bloques, la persona usuaria puede elegir cuál mostrar. Las celdas combinan texto y color. El diagnóstico, el coste y la evolución corresponden a toda la planificación. El navegador genera un PDF para un solo bloque o un ZIP con un PDF por bloque para horizontes más largos.
+Agrupamos el calendario en bloques de hasta siete días desde el inicio del horizonte para facilitar su consulta. Cada bloque muestra una fila por profesional y una columna por fecha, con texto y color en las celdas. Cuando hay varios bloques, la interfaz permite elegir cuál se muestra, mientras que el diagnóstico, el coste y la evolución abarcan toda la planificación. El navegador genera un PDF para un solo bloque o un ZIP con un PDF por bloque para horizontes más largos.
 
-La interfaz exporta por separado la entrada y el resultado en JSON. También admite importar archivos del formato de escenario legado, con la configuración y el límite de búsqueda. Si el archivo incluye una ejecución, el servidor reevalúa las asignaciones y verifica la coherencia con la evolución archivada para reconstruir el resultado sin repetir la búsqueda.
+La interfaz exporta por separado la entrada y el resultado en JSON. También importa archivos del formato de escenario legado con la configuración y el límite de búsqueda. Si el archivo incluye una ejecución, el servidor vuelve a evaluar las asignaciones y comprueba su coherencia con la evolución archivada. Así reconstruye el resultado sin repetir la búsqueda.
 
 \section{Uso de la inteligencia artificial como herramienta de apoyo}
 \label{sec:uso-ia}
 
-Durante el desarrollo de Turnia se utilizó inteligencia artificial generativa como herramienta de apoyo, principalmente mediante Codex. El autor mantuvo la responsabilidad sobre el diseño, las decisiones de implementación, la validación de los resultados y la redacción final de la memoria.
+Durante el desarrollo de Turnia utilicé herramientas de inteligencia artificial generativa, principalmente Codex. Mantuve la responsabilidad sobre el diseño, las decisiones de implementación, la validación de los resultados y la redacción final de la memoria.
 
-\paragraph{Productividad en el desarrollo.} Codex ayudó a completar código repetitivo, preparar borradores de pruebas unitarias, proponer refactorizaciones y depurar errores concretos. El apoyo redujo el trabajo mecánico de estas tareas y facilitó la exploración de correcciones. La integración de las propuestas quedó sujeta a la revisión del código y a la comprobación de su comportamiento mediante pruebas.
+\textbf{Programación y pruebas.} Utilicé Codex para completar código repetitivo, esbozar pruebas unitarias, explorar refactorizaciones y depurar errores concretos. Antes de incorporar una propuesta, revisé el código y comprobé su comportamiento mediante pruebas.
 
-\paragraph{Desbloqueo técnico y arquitectura.} La herramienta sirvió para contrastar enfoques algorítmicos y resolver dudas puntuales sobre bibliotecas. Las sugerencias se valoraron según su encaje con las restricciones de planificación, la arquitectura y el coste de búsqueda. La revisión de consultas SQL complejas es otro ejemplo de asistencia técnica, ajeno a la implementación de Turnia, cuyo intercambio de datos se realiza mediante archivos JSON.
+\textbf{Decisiones técnicas.} Recurrí a la herramienta para contrastar enfoques algorítmicos y aclarar dudas sobre bibliotecas. Valoré cada sugerencia según su encaje con las restricciones de planificación, la arquitectura y el coste de la búsqueda.
 
-\paragraph{Revisión de estilo y redacción.} La asistencia se aplicó a borradores de la memoria redactados previamente por el autor para mejorar la claridad, corregir la gramática y ajustar el tono académico. La revisión final preservó el sentido técnico y la interpretación de los resultados.
+\textbf{Revisión de la memoria.} Empleé la asistencia para revisar borradores que había preparado, corregir problemas de gramática y mejorar la claridad. En la revisión final comprobé que los cambios respetaran el sentido técnico y la interpretación de los resultados.
 
-La aportación de la IA fue cualitativa. El proyecto carece de una medición específica del tiempo ahorrado, por lo que esta valoración se limita a las tareas en las que se utilizó la herramienta.
+Mi valoración de esta aportación es cualitativa, ya que no medí el tiempo ahorrado.
 \end{document}

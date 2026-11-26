@@ -1,6 +1,8 @@
 # Evaluación semanal comparada
 
-Desde la raíz, ejecutar `python -m studies.quality.scripts.evaluar`. El programa emite un CSV con las mediciones individuales. Las semillas 42 a 46 se reutilizan en los dos métodos. La población de 10 y las 10 generaciones con dos élites producen 90 construcciones por ejecución en esta serie. Este presupuesto es menor que el del estudio semanal de la memoria. Los tiempos dependen del equipo.
+Los CSV de esta carpeta conservan mediciones históricas. Los comandos en la revisión actual usan la estrategia adaptativa. El estudio de la optimización del motor se describe en el [informe de rendimiento](../performance/INFORME_RENDIMIENTO.md).
+
+Desde la raíz, ejecutar `python -m studies.quality.scripts.evaluar`. El programa emite un CSV con las mediciones individuales. Los dos métodos usan las semillas 42 a 46. La población es de 10 individuos, con dos élites y un máximo de 10 generaciones tras G0. Para cada semilla, el script usa para la construcción repetida el número de cuadrantes que construyó el AG. En la serie archivada se registraron 90 construcciones por ejecución.
 
 El escenario base usa el ejemplo original. El segundo requiere dos profesionales con competencia de triaje cada mañana y marca el domingo como festivo. El tercero conserva esa demanda con solo tres profesionales.
 
@@ -28,8 +30,8 @@ En las [30 ejecuciones registradas](results/semanas_exigentes.csv), ambos métod
 
 Ejecutar `python -m studies.quality.scripts.medir_escala` desde la raíz. Se cruzan 7, 30 y 365 días con 8 y 32 profesionales. Cada horizonte solicita tres plazas al día. Aumentar la plantilla mantiene fija la demanda y cambia la disponibilidad por plaza. Las mañanas de cada séptimo día se sustituyen por guardias de 12 horas con competencia de triaje. Hay festivos sintéticos e historial de una noche previa.
 
-Esta medición usa semilla 42, población de tres individuos, una generación y una élite. Los tiempos incluyen el arranque del proceso y excluyen la preparación de los datos. Son observaciones individuales con presupuesto pequeño. El coste blando depende de la plantilla y del horizonte.
+El comando actual usa semilla 42, población de tres individuos, una generación tras G0, una élite y un límite de 300 segundos por caso. Las mediciones históricas usaron la misma configuración genética con el motor de su revisión. Los tiempos incluyen el arranque del proceso y excluyen la preparación de los datos. Son observaciones individuales con presupuesto pequeño. El coste blando depende de la plantilla y del horizonte.
 
 En la primera serie (`results/escala.csv`) ambos casos anuales agotaron el límite de 20 segundos. La segunda serie (`results/escala_completa.csv`) utiliza un límite de 300 segundos. Una fila con estado «limite» solo registra la interrupción del cálculo.
 
-Un perfil independiente con cProfile sobre 30 días y 32 personas registró 916 llamadas a calcular_fitness con 1,36 segundos acumulados de 1,40 segundos del algoritmo. Las cinco llamadas a reparar acumularon 1,39 segundos e incluyen las evaluaciones que realizan internamente. Las mediciones del CSV se realizaron sin instrumentar el algoritmo.
+Un perfil histórico con `cProfile` sobre 30 días y 32 personas registró 916 llamadas a `calcular_fitness`, con 1,36 segundos acumulados de 1,40 segundos del algoritmo. Las cinco llamadas a `reparar` acumularon 1,39 segundos e incluyen las evaluaciones completas que se realizaban dentro de la reparación. Los CSV de escala se midieron sin el perfilador.

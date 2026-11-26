@@ -1,165 +1,104 @@
-# 04. Implementación del algoritmo genético
+# 04. Algoritmo genético y reparación
 
-[Índice](README.md) · [Datos, API y CLI](05_datos_api_y_cli.md)
+[Índice](README.md) · [Modelo](03_modelo_y_restricciones.md) · [Pruebas](07_pruebas_y_evaluacion.md)
 
-Fuentes: [genetic_algorithm.py](../../app/backend/algorithm/genetic_algorithm.py), [operators.py](../../app/backend/algorithm/operators.py) y [fitness.py](../../app/backend/domain/fitness.py).
+## Representación y precalculados
 
-## 1. Enfoque y representación
+Un cromosoma es una tupla con un ID de profesional o `None` por plaza de
+cobertura. `ProblemaPlanificacion.puestos` repite cada turno tantas veces como
+indica su cobertura, en el orden de entrada. Si el primer turno tiene dos plazas y el segundo solo una,
+`("E01", None, "E03")` asigna a `E01` al primero, deja su segunda plaza
+vacante y asigna a `E03` al segundo.
 
-La implementación combina búsqueda poblacional con reconstrucción constructiva de individuos. Cada cromosoma tiene un gen por plaza requerida. Los operadores genéticos exploran asignaciones y la reparación intenta conservar aquellas compatibles con las restricciones duras, completando las demás cuando puede.
+| Propiedad calculada en el primer acceso | Uso |
+| --- | --- |
+| `ProblemaPlanificacion.puestos` | Índice estable del cromosoma, compartido por reparación, evaluación y salida. |
+| `ProblemaPlanificacion.candidatos_por_turno` | Profesionales con las competencias requeridas y sin ausencias que intersecten el turno. Cada plaza del mismo turno comparte los candidatos. |
+| `Turno.inicio`, `fin`, `es_noche`, `tramos` | Intervalo civil, clasificación nocturna y horas por fecha, reutilizados con independencia del candidato. |
 
-Las propuestas pueden contener vacantes. Esto permite representar una planificación parcial y conservar información útil incluso cuando la búsqueda no obtiene cobertura completa. No se fuerza una asignación inválida para aparentar que todas las plazas están cubiertas.
+El filtro estático deja para la reparación las comprobaciones que dependen de
+las asignaciones, como descanso, topes y rachas. El modelo también define
+`rangos_solapamiento`. Los recorridos actuales de reparación y evaluación
+comprueban los intervalos con sus propias estructuras. [Modelo y propiedades](../../app/backend/domain/models.py)
 
-El orden de genes se obtiene del orden de `problema.turnos` y de sus coberturas. No se ordenan cronológicamente antes de aplicar el cruce. Si la entrada está ordenada por fecha, un segmento suele corresponder a un bloque temporal, pero esto es una propiedad de los datos, no una garantía del operador.
+## Ciclo evolutivo
 
-## 2. Configuración y validación
+1. `generar_poblacion` llama a `reparar` sobre un cromosoma vacío para cada
+   individuo. La puntuación de esta población constituye G0.
+2. `algoritmo_genetico` ordena por la clave lexicográfica
+   `(incumplimientos_duros, penalizacion_blanda)` y registra la mejor clave.
+3. Si continúa, copia la élite. Para cada nueva plaza de población selecciona
+   dos progenitores por torneos independientes sin reemplazo dentro de cada
+   muestra. El torneo usa hasta el tamaño de población.
+4. Aplica cruce de un punto con la probabilidad configurada. Con menos de dos
+   genes o sin cruce conserva el primer progenitor. La mutación sortea por
+   gen si lo sustituye por un ID de la plantilla o una vacante.
+5. Repara el descendiente, completa la población y vuelve a puntuar. Para al
+   alcanzar el máximo de generaciones posteriores a G0, la clave `(0, 0)`
+   o `paciencia` generaciones consecutivas sin mejora estricta.
 
-| Campo | Valor por defecto | Condición del núcleo |
-| --- | --- | --- |
-| `tam_poblacion` | 30 | Entero >= 2 |
-| `generaciones` | 50 | Entero >= 0 |
-| `prob_cruce` | 0.85 | Número finito entre 0 y 1 |
-| `prob_mutacion` | 0.08 | Número finito entre 0 y 1 |
-| `elitismo` | 2 | Entero >= 1 y menor que la población |
-| `tam_torneo` | 3 | Entero >= 1 |
-| `paciencia` | 15 | Entero >= 1 |
-| `semilla` | `None` | Entero o `None` |
+La caché de `Evaluacion` vive en una ejecución y usa la tupla del cromosoma
+como clave. Comparte evaluaciones de duplicados al puntuar una generación y
+solo conserva las de los cromosomas que pasan como élite a la siguiente.
+En cada fallo de caché se llama a `calcular_fitness`, el evaluador de referencia
+que produce la clave y el diagnóstico completo. El resultado devuelve la
+evaluación de la población final correspondiente al mejor cromosoma. [Bucle evolutivo](../../app/backend/algorithm/genetic_algorithm.py)
 
-La CLI y el ejemplo HTTP utilizan semilla 42 por defecto; el constructor `ConfiguracionAG()` no. El servidor añade máximos de población, generaciones y torneo, descritos en el contrato HTTP. Esos máximos no se aplican a llamadas directas al núcleo.
+| Parámetros de `ConfiguracionAG` | Valores por defecto |
+| --- | --- |
+| `tam_poblacion`, `generaciones`, `elitismo`, `tam_torneo` | 30, 50, 2, 3 |
+| `prob_cruce`, `prob_mutacion`, `paciencia` | 0,85, 0,08, 15 |
+| `semilla`, `reparacion` | `None`, `adaptativa` |
 
-Con `generaciones = 0` se construye y evalúa la población inicial. No se ejecutan cruces posteriores, pero la inicialización ya incluye reparación, comprobación de restricciones y balance de carga.
+Con la misma entrada y orden, configuración, revisión y entorno, un
+`Random` local con semilla fija permite repetir las decisiones de búsqueda.
+El tiempo depende del equipo y su carga.
 
-## 3. Inicialización constructiva aleatoria
+## Evaluación incremental y reversión
 
-`generar_poblacion` crea un cromosoma vacío y llama repetidamente a `reparar`. No genera primero una matriz aleatoria sin restricciones. La diversidad aparece al barajar el orden de plazas y el orden inicial de los candidatos.
+`EstadoReparacion` arranca con las plazas vacías y un calendario por
+profesional inicializado con el historial fijo. `apply` prueba un ID en una
+plaza vacía. Actualiza los intervalos y descansos, horas por período, límites
+de turnos, rachas, preferencias afectadas y totales de carga de esa persona.
+Eliminar una vacante resta una infracción dura. La inserción se confirma si
+el total duro disminuye, lo que mantiene las vacantes como únicas
+infracciones del estado aceptado. `rollback` restaura los cambios en orden
+inverso y los intentos anidados pueden deshacerse juntos.
 
-Cada individuo se construye de forma independiente con el mismo objeto generador aleatorio. No se eliminan duplicados de la población. Una instancia muy restringida puede producir numerosos individuos iguales; aumentar el tamaño poblacional no garantiza aumentar la diversidad efectiva.
+Los índices ordenados acotan los intervalos que pueden entrar en conflicto.
+Cerca de un tope de horas, el acumulador reproduce el orden de suma de
+`calcular_fitness`. La dispersión de horas, noches y festivos se materializa
+cuando se pide el coste blando para comparar reparaciones. El oráculo completo
+sigue siendo la referencia de las [pruebas de equivalencia](07_pruebas_y_evaluacion.md).
+[Implementación incremental](../../app/backend/algorithm/incremental.py)
 
-## 4. Selección por torneo
+## Estrategias de reparación
 
-`seleccion_torneo` elige sin reemplazo `min(k, tamaño de población)` índices y devuelve el individuo de menor clave. La muestra es local a cada torneo: los dos progenitores pueden ser la misma persona de la población en dos torneos distintos.
+| Valor | Construcción y rescate |
+| --- | --- |
+| `aleatoria` | Recorre las plazas en orden barajado y devuelve la construcción incremental. |
+| `mrv` | Construye priorizando las plazas con menos candidatos viables y prueba intercambios para las vacantes. |
+| `adaptativa` | Construye en orden aleatorio. Si hay vacantes, prueba inserciones directas e intercambios. Si persisten, construye otro cuadrante desde vacío con MRV y el mismo rescate. Devuelve el menor por clave lexicográfica, con preferencia por la primera construcción en empate. |
 
-Si `k` supera la población, participa toda ella. En caso de empate se conserva el primero según el orden de los índices muestreados. Un torneo mayor tiende a favorecer individuos con mejor evaluación, pero sus efectos concretos sobre diversidad y convergencia deben medirse.
+Para una plaza, el orden de candidatos favorece el gen heredado, después la
+menor carga de horas dividida por la fracción de jornada y, en empate, el
+orden barajado. Una asignación heredada está sujeta a las mismas comprobaciones
+que cualquiera de sus alternativas.
 
-## 5. Cruce de un punto
+- **MRV (mínimo número de valores restantes).** Agrupa plazas por turno y
+  calcula cuántos candidatos son viables en el estado parcial. Elige el
+  grupo con el menor dominio y desempata con el orden barajado de la plaza.
+  Al asignar a alguien, vuelve a comprobar su viabilidad en los grupos
+  pendientes para los que era candidato estático.
+- **Intercambio local.** Intenta primero cubrir la vacante directamente.
+  Si sigue abierta, prueba mover a un profesional de otra plaza a la
+  vacante y cubrir su origen con un relevo distinto. Reconstruye solo el
+  calendario del donante al retirar su asignación. Confirma la cadena si
+  disminuye el recuento duro y revierte los cambios en otro caso. Examina
+  hasta 48 plazas de origen elegibles por vacante.
 
-Para longitud `L >= 2` se escoge un punto entero entre 1 y `L - 1`. El hijo combina el prefijo del primer progenitor con el sufijo del segundo:
-
-```text
-padre: (A, B, C | D, E)
-madre: (F, G, H | I, J)
-hijo:  (A, B, C | I, J)
-```
-
-El operador devuelve un solo descendiente. Para cero o un gen devuelve el primer progenitor. Se comprueba que ambos tengan la misma longitud. Aunque los progenitores sean factibles, combinar fragmentos puede producir solapamientos, exceso horario o rachas; la reparación posterior atiende esos conflictos.
-
-Con probabilidad `1 - prob_cruce` se utiliza directamente el primer progenitor como punto de partida. Aun así, se aplica mutación y reparación.
-
-## 6. Mutación
-
-Cada posición tiene probabilidad independiente `prob_mutacion` de recibir un elemento aleatorio de `ids + (None,)`. La elección puede coincidir con el valor previo, por lo que la probabilidad de modificación efectiva es menor o igual que la probabilidad configurada. Incluir `None` permite introducir vacantes que después se intentan reconstruir.
-
-El operador devuelve una nueva tupla y no cambia el progenitor. La mutación aislada no comprueba ausencias, competencias ni descansos; esas reglas se aplican en la reparación. Con probabilidad cero aún puede cambiar el descendiente durante la reconstrucción, según los conflictos y el orden procesado.
-
-## 7. Reparación constructiva
-
-La reparación es una parte central del comportamiento del sistema:
-
-```text
-solucion = todas las plazas vacantes
-orden = índices de plazas barajados
-carga de cada profesional = 0
-para cada plaza i en orden:
-    candidatos = personas con competencias y sin ausencia en ese turno
-    barajar candidatos
-    ordenar por:
-        1. preferencia por el gen original de esa plaza
-        2. horas ya colocadas / fracción de jornada
-    base = número de incumplimientos de solucion
-    para cada candidato:
-        asignar temporalmente candidato a i
-        si el número de incumplimientos es menor que base:
-            acumular la duración del turno en su carga
-            aceptar y pasar a la siguiente plaza
-        en otro caso:
-            volver a dejar i vacante
-devolver solucion como tupla
-```
-
-Se empieza desde cero, no se modifica el individuo recibido en el mismo lugar. El gen original tiene prioridad cuando está entre los candidatos, aunque otro profesional tenga menos carga. La carga utilizada es la de las asignaciones ya aceptadas en esta reconstrucción, sin historial.
-
-La ordenación de candidatos es estable. Como se barajan previamente, los empates en preferencia por el gen y carga relativa se resuelven con diversidad aleatoria.
-
-### Por qué protege la factibilidad de las asignaciones aceptadas
-
-La solución vacía contiene faltas de cobertura. Añadir una persona elimina exactamente una de ellas. La aceptación exige que el recuento total disminuya: una nueva infracción compensaría esa reducción y haría rechazar al candidato. Con las reglas actuales y el historial tratado como fijo, la reconstrucción conserva como único tipo de incumplimiento las vacantes pendientes.
-
-Esta propiedad depende de las reglas presentes. Si se añade una regla no monótona —por ejemplo, una obligación que desaparece únicamente al completar un bloque de varios turnos— habrá que revisar el criterio de aceptación y su argumento. La reparación no debe describirse como correcta para cualquier conjunto futuro de restricciones.
-
-### Limitaciones de la reparación
-
-No hay retroceso sobre decisiones aceptadas, intercambio local entre personas ni búsqueda exhaustiva de candidatos combinados. Si una asignación temprana bloquea otra plaza, la pasada puede dejar un hueco aun existiendo una distribución completa. Otro orden, otra mutación o una generación posterior pueden resolverlo, sin garantía.
-
-La reparación no minimiza directamente el coste blando al probar candidatos: el criterio de aceptación solo compara incumplimientos duros. El balance de horas influye en su orden, mientras que preferencias y equidad completa actúan principalmente a través de la selección de individuos.
-
-## 8. Bucle evolutivo y parada
-
-```text
-crear Random(semilla)
-construir población inicial
-mejor_clave = sin valor
-estancamiento = 0
-para g desde 0 hasta generaciones, inclusive:
-    evaluar cada individuo
-    ordenar por (incumplimientos, coste blando)
-    registrar el mejor de esta generación
-    si hay mejora estricta: actualizar mejor_clave y reiniciar estancamiento
-    si no: incrementar estancamiento
-    si g es el máximo, la clave es (0, 0) o se agota paciencia: terminar
-    copiar los individuos de élite
-    hasta completar la nueva población:
-        seleccionar dos progenitores por torneo
-        cruzar según probabilidad
-        mutar y reparar
-        añadir el descendiente
-    sustituir la población
-devolver mejor, evaluación, historial, duración y configuración
-```
-
-La generación 0 aparece en la evolución. Si la última generación es 24, existen 25 registros. `generaciones_ejecutadas` exporta el último índice, no la longitud del historial.
-
-El elitismo conserva al menos un individuo; por eso la mejor clave no debería empeorar entre generaciones. La prueba de reproducibilidad comprueba esta monotonía en la instancia de ejemplo. Los empates no reinician la paciencia. Una solución factible con coste positivo no termina por factibilidad sola: puede seguir buscando mejoras blandas.
-
-La salida no contiene un campo explícito de motivo de parada. En un análisis puede inferirse comparando configuración y evolución, teniendo en cuenta que varias condiciones podrían cumplirse a la vez. No debe presentarse esa inferencia como un dato exportado por el programa.
-
-La ejecución web añade comprobaciones cooperativas de cancelación y tiempo durante la búsqueda. El trabajo publica la mejor clave de cada generación disponible. Una interrupción entrega el estado terminal y libera el bloqueo, sin devolver un cuadrante parcial. El límite de tiempo es un ajuste del trabajo HTTP, independiente de los criterios de parada de la configuración genética.
-
-## 9. Aleatoriedad y reproducibilidad
-
-`Random(config.semilla)` se crea dentro de cada ejecución y se pasa a todos los operadores. No se usa el generador global ni se siembra desde otros módulos. Con los mismos datos en el mismo orden, configuración, código y entorno, la secuencia de decisiones es reproducible.
-
-`perf_counter()` mide la inicialización y el bucle hasta construir el resultado. Excluye la lectura del archivo, la serialización posterior, el transporte HTTP y el renderizado. El tiempo varía con la máquina y su carga aunque el cromosoma se reproduzca.
-
-## 10. Coste computacional: análisis del código
-
-Sean `L` las plazas, `n` las personas, `A` las asignaciones nuevas e históricas consideradas, `P` la población y `G` las generaciones. Sea `C_eval` el coste de una evaluación completa.
-
-La comprobación temporal contiene recorridos de parejas por profesional: su cota conservadora incluye `sum(A_e²)`, además de ordenaciones, acumulación de horas, preferencias y ausencias. Las salidas tempranas pueden reducir el trabajo real. `C_eval` también depende del historial y las listas de preferencias; no depende únicamente de `L`.
-
-Una reparación calcula la evaluación base para cada plaza y puede probar hasta `n` candidatos por plaza. Una cota orientativa de llamadas es `L(n + 1)` evaluaciones completas. El coste de candidatos y ordenación se añade a esa cantidad.
-
-El número de reparaciones es `P` para inicializar, más hasta `G(P - elitismo)` descendientes. Por tanto, un término dominante conservador es:
-
-\[
-O\big((P+G(P-elitismo))\,L(n+1)\,C_{eval}\big).
-\]
-
-La población requiere aproximadamente `O(PL)` espacio para cromosomas, además de evaluaciones y datos del problema. La evolución guarda un registro por generación, no todas las poblaciones.
-
-Este análisis explica el posible cuello de botella de la evaluación repetida; no es un benchmark ni garantiza tiempos mensuales o anuales. Los máximos HTTP limitan entradas, pero no prueban que todas las instancias admitidas terminen en un plazo práctico.
-
-## 11. Qué demuestra y qué no demuestra el algoritmo
-
-El evaluador permite comprobar una propuesta respecto a las reglas presentes. La búsqueda devuelve la mejor encontrada en su recorrido y conserva su diagnóstico. No proporciona una cota del óptimo, una demostración de inviabilidad, una enumeración de soluciones ni una garantía de convergencia global con presupuesto finito.
-
-Para valorar la aportación evolutiva hay que comparar contra la propia inicialización constructiva y repetir con varias semillas. Un resultado final factible no basta para atribuir la factibilidad a generaciones de cruce y mutación: la población inicial puede ser ya factible, como sucede en la ejecución documentada.
+Por ejemplo, si `E01` tiene una competencia indispensable para una plaza
+vacante y ocupa un turno general, el intercambio puede mover a `E01` a la
+vacante y asignar `E02` al turno general si ambos movimientos son viables.
+La exploración es voraz y acotada, por lo que puede devolver vacantes en una
+instancia factible. [Operadores de reparación](../../app/backend/algorithm/operators.py)

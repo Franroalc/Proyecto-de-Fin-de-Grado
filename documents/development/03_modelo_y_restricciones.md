@@ -39,7 +39,7 @@ classDiagram
     }
 ```
 
-`puestos`, `Turno.inicio` y `Turno.fin` son propiedades calculadas. La relación del historial con una persona se almacena mediante su identificador, no como una referencia directa al objeto `Enfermero`.
+El historial vincula cada turno previo al ID del profesional. Las plazas y los candidatos estáticos se calculan al primer acceso, igual que los intervalos y tramos de cada turno. La [guía del algoritmo](04_algoritmo_genetico.md) describe cómo se reutilizan.
 
 ### Persona y contrato
 
@@ -91,7 +91,7 @@ Ejemplo: con dos plazas M y una N, `("ENF-10", "ENF-20", null)` asigna dos perso
 
 Cada turno se interpreta como un intervalo semiabierto `[inicio, fin)`. Acabar a las 00:00 no significa trabajar el día que empieza en ese instante. Del mismo modo, un turno que termina exactamente al inicio de una ausencia no la intersecta.
 
-`tramos_diarios` divide el intervalo por medianoches. Una noche de 22:00 a 08:00 aporta dos horas al día inicial y ocho al siguiente. Cada tramo se acumula en la semana ISO `(año ISO, semana ISO)`, mes natural `(año, mes)` y año natural correspondiente. El año ISO de una semana no siempre coincide con el año natural del día; la implementación utiliza `isocalendar()[:2]` para evitar confundirlos.
+`Turno.tramos` divide el intervalo por medianoches. `tramos_diarios` expone esos tramos al evaluador. Una noche de 22:00 a 08:00 aporta dos horas al día inicial y ocho al siguiente. Cada tramo se acumula en la semana ISO `(año ISO, semana ISO)`, mes natural `(año, mes)` y año natural correspondiente. El año ISO de una semana no siempre coincide con el año natural del día; la implementación utiliza `isocalendar()[:2]` para evitar confundirlos.
 
 El horizonte limita la fecha de comienzo de los turnos nuevos. Un turno del último día puede finalizar fuera del horizonte y se computa completo, también para horas y días trabajados. El calendario exportado solo tiene columnas para las fechas del horizonte.
 
@@ -144,7 +144,7 @@ Los días consecutivos se calculan sobre el conjunto de fechas con cualquier can
 2. Si no comienza ninguno y un turno anterior cruza estrictamente la medianoche inicial, devuelve `["S"]`.
 3. En otro caso devuelve `["D"]`.
 
-Por tanto, S y D son estados derivados, no decisiones del cromosoma. S no equivale a un día completamente libre. Si comienza un nuevo turno en una fecha que también contiene horas de un turno previo, el estado devuelve los nuevos tipos y no añade S. Las ausencias no se imprimen como un tipo distinto: deben consultarse en la entrada.
+S y D son estados derivados del trabajo. Un nuevo comienzo tiene prioridad sobre la continuidad de un turno previo. Al evaluar preferencias se usan los turnos nuevos y el historial. El calendario exportado se construye solo con los turnos nuevos, por lo que un saliente exclusivamente histórico no aparece en esa vista. Las ausencias se consultan en la entrada.
 
 ## 6. Restricciones blandas y función objetivo
 

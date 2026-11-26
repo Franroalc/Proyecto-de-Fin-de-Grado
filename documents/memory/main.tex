@@ -109,6 +109,18 @@
 	xleftmargin=1.5cm,
 }
 \lstset{style=mystyle}
+\lstdefinestyle{consola}{
+  style=mystyle,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  breakatwhitespace=true,
+  aboveskip=.45\baselineskip,
+  belowskip=.45\baselineskip,
+  belowcaptionskip=0pt,
+  numbers=none,
+  xleftmargin=0pt
+}
 
 
 
@@ -204,7 +216,6 @@
     \vfill
     {\bfseries\Huge \textcolor{black}{\PFGtitulo} \par}
     \vfill
-\end{center}
 
 \vspace*{1.5cm}
 {\Large \textcolor{black}{\PFGautor} \par}
@@ -213,6 +224,7 @@
   \Large \textcolor{black}{Codirigido por: \PFGcodirector} \par
 \fi
 {\Large \textcolor{black}{Curso \PFGcursoacademico, convocatoria \PFGconvocatoria} \par}
+\end{center}
 
 \newpage
 
@@ -256,9 +268,9 @@
 
 \chapter*{Resumen} % El * indica que no queremos que añada la palabra "Capitulo"
 
-Este Proyecto Fin de Grado presenta Turnia, un prototipo local que genera cuadrantes de enfermería de urgencias en el contexto del Servicio Andaluz de Salud. El modelo representa coberturas, competencias, ausencias, contratos e historial. Trabaja con intervalos de tiempo para comprobar descansos y distribuir entre fechas las horas de las noches y guardias. Un algoritmo genético con reparación constructiva prioriza las restricciones obligatorias y, a igualdad de incumplimientos, minimiza un coste de preferencias y reparto de horas, noches y festivos. El núcleo en Python se utiliza desde una línea de comandos y una interfaz web en React que permite seguir y cancelar la búsqueda, consultar el cuadrante por semanas y exportar el calendario para su impresión.
+En este Proyecto Fin de Grado presentamos Turnia, un prototipo local para planificar los turnos de enfermería de urgencias en el contexto del Servicio Andaluz de Salud. El modelo combina la demanda de cobertura con las competencias, las ausencias, los contratos y el historial. Al representar los turnos mediante intervalos, podemos comprobar los descansos e imputar a cada fecha las horas de las noches y guardias. El algoritmo genético da prioridad a las restricciones obligatorias y, a igualdad de incumplimientos, minimiza el coste de preferencias y reparto de horas, noches y festivos. Para reducir el coste de la reparación, el motor comprueba las inserciones de forma incremental y revierte los cambios que no superan la comprobación. Si persisten vacantes, la estrategia adaptativa recurre a intercambios y prioriza las plazas con menos candidatos. El núcleo en Python se utiliza desde la consola y desde una interfaz React que permite seguir o cancelar la búsqueda, consultar el cuadrante por semanas y exportar el calendario.
 
-Se superaron 34 pruebas de Python y cuatro recorridos automatizados en Chromium y se evaluó una instancia ficticia de siete días, ocho profesionales y 21 plazas con cinco semillas. Las cinco ejecuciones contaron con una propuesta factible desde la población inicial. La evolución redujo el coste blando de 3,4375 a 2,6875 en cuatro ejecuciones y mantuvo el valor de 2,6875 en la restante. La construcción aleatoria repetida alcanzó el mismo coste final con el mismo número de cuadrantes construidos en cada ejecución. Estos resultados acotan la aportación observada del algoritmo genético a la mejora respecto de su población inicial en el caso semanal. Las mediciones de escala abarcaron hasta 365 días con datos ficticios y un presupuesto de búsqueda reducido. Queda pendiente la validación con datos asistenciales y personal de planificación.
+Comprobamos la implementación con 43 pruebas de Python y cuatro recorridos automatizados en Chromium. Para medir el efecto de las optimizaciones, comparamos el motor original y el optimizado en tres instancias sintéticas con cinco semillas por instancia. Ambas versiones cubrieron todas las plazas en las 15 ejecuciones de cada batería. En el escenario mayor, con 35 días, 80 profesionales y 1\,220 plazas, el tiempo medio del algoritmo pasó de 99,659 a 0,349 segundos, con el mismo coste final por semilla. La medición corresponde a dos individuos y una generación tras la inicial. Queda pendiente ampliar la evaluación con otros presupuestos y con datos y personal de un centro asistencial.
 
 \section*{Palabras clave}
 Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optimización combinatoria, restricciones de jornada.

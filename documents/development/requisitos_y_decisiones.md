@@ -84,6 +84,7 @@ La comprobación es completa respecto de las reglas implementadas y los datos
 suministrados, pero faltan descanso semanal, excepciones y compensaciones, saldos
 retribuidos de permisos, reglas de rotación adicionales y cómputos promedio.
 Los horarios son locales sin ajuste de horario de verano. Es necesario aportar
-historial suficiente para validar el inicio y los acumulados. La evaluación
-repetida durante reparación requiere optimización antes de asumir tiempos de
-respuesta para plantillas grandes y horizontes anuales.
+historial suficiente para validar el inicio y los acumulados. El diagnóstico
+inicial sobre la evaluación repetida se abordó con precalculados, caché y
+reparación incremental. Los resultados y sus límites se recogen en el
+[informe de rendimiento](../../studies/performance/INFORME_RENDIMIENTO.md).

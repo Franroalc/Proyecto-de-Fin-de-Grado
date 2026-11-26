@@ -43,7 +43,7 @@ La numeración siguiente se introduce para facilitar la trazabilidad de la memor
 | RF-06 | Aplicar límites horarios, de turnos y de rachas | `Contrato`, `Restricciones`, evaluador | Pruebas de límites, noches y días consecutivos |
 | RF-07 | Incorporar trabajo anterior al horizonte | `AsignacionHistorica` y evaluador | Pruebas de historial y cruces de período |
 | RF-08 | Favorecer preferencias y equidad proporcional | Desglose de restricciones blandas | Pruebas de preferencias, jornada parcial, noches y festivos |
-| RF-09 | Generar propuestas mediante un algoritmo genético configurable | `algoritmo_genetico`, `utils` | Pruebas de operadores, reparación, reproducibilidad y elitismo |
+| RF-09 | Generar propuestas mediante un algoritmo genético configurable | `algoritmo_genetico`, `operators.py`, `incremental.py` | Pruebas de operadores, reparación, reproducibilidad y elitismo |
 | RF-10 | Explicar el resultado y exportarlo | `Evaluacion`, `resultado_a_dict`, CLI | `test_cli_exporta_y_codigos_de_salida`, `test_validate_and_plan` |
 | RF-11 | Editar datos y visualizar calendario en navegador | `main.jsx`, `api.js` | Inspección del código; recorrido manual propuesto en el capítulo 07 |
 | RF-12 | Importar y exportar la instancia JSON | `App.apply`, `download`, API de validación | Importación y descarga del resultado cubiertas en Chromium |

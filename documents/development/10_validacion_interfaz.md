@@ -1,6 +1,6 @@
 # Prueba de uso de Turnia
 
-El 20 de noviembre de 2026 se superaron cuatro pruebas automáticas en Chromium (10,9 s). Cubren edición guiada y validación, ayuda del tiempo máximo, descarga de JSON y PDF de un bloque, y recuperación tras introducir una entrada inválida. Las sesiones con participantes siguen pendientes.
+La suite automatizada de Chromium cubre edición guiada y validación, ayuda del tiempo máximo, descarga de JSON y PDF de un bloque, y recuperación tras introducir una entrada inválida. Las sesiones con participantes siguen pendientes.
 
 ## Preparación
 

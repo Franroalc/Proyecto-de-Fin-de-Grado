@@ -2,6 +2,8 @@
 
 Estudio realizado el 25 de noviembre de 2026 sobre el motor Python del TFG. Las instancias representan servicios de urgencias sintéticos con las familias de restricciones implementadas en el repositorio. Para trasladarlas a un centro concreto se necesitan sus dotaciones por turno, contratos, calendario, historial y reglas aplicables. [Modelo del repositorio](../../documents/development/03_modelo_y_restricciones.md) · [Guía laboral del SAS](https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/profesionales/guia-laboral/jornadas-vacaciones-permisos-y-licencias)
 
+Las secciones 1 a 9 conservan el diagnóstico y las mediciones originales. Las secciones 10 a 13 documentan las optimizaciones y la repetición final con el motor actual. Para comparar ambas revisiones, véase la [batería completa antes y después](#batería-completa-antes-y-después).
+
 ## 1. Entorno y límites
 
 | Recurso | Valor |
@@ -125,7 +127,7 @@ En la reparación de L se invocó `Turno.fin` 15,2 millones de veces, `Turno.ini
 
 El primer intento con reloj CPU usó la configuración S completa de la batería y se interrumpió a los 35 s por la sobrecarga de instrumentación. La repetición con el alcance del perfil S de pared terminó en 12,19 s. Pilotos, batería y perfiles sumaron **15 min 35 s** de tiempo medido, incluido el intento interrumpido. Los tiempos de escalabilidad se obtuvieron en las ejecuciones de la batería.
 
-## 7. Optimización propuesta
+## 7. Propuestas a partir del diagnóstico inicial
 
 | Prioridad | Cambio | Impacto esperado | Esfuerzo | Cómo verificar |
 | --- | --- | --- | --- | --- |
@@ -136,7 +138,7 @@ El primer intento con reloj CPU usó la configuración S completa de la batería
 | 5 | Ajustar población, torneo y mutación por presupuesto. Comparar 2, 4 y 8 individuos con torneos menores que la población y probar mutaciones de intercambio o por bloque de turnos. | Medio para calidad | Medio | Medir mejora sobre G0 y sobre la construcción repetida a tiempo fijo. Registrar diversidad y número de reparaciones. |
 | 6 | Evaluar representación compacta y paralelismo después de reducir el coste local. Usar índices enteros y vectores para operaciones de calendario que lo permitan. Probar 2 y luego 4 procesos para semillas o individuos independientes, con semillas por tarea. | Dependiente del nuevo perfil | Medio–alto | Medir rendimiento por núcleo, coste de serialización al arrancar procesos en Windows, pico total y estabilidad de los resultados. |
 
-Los impactos son hipótesis. La referencia para aceptar cada cambio es el coste por reparación junto con el resultado en las mismas instancias y a tiempo fijo. El evaluador completo puede seguir sirviendo de verificador de la solución devuelta.
+La tabla recoge las hipótesis iniciales. Las fases posteriores miden el efecto de los precalculados, la caché, la evaluación incremental y la reparación adaptativa. El alcance real de cada cambio se describe en las secciones 10 a 13.
 
 ## 8. Trabajo futuro
 
@@ -157,7 +159,7 @@ python -m studies.performance.medir --fase perfil --salida output/bench-perfil -
 python -m studies.performance.medir --fase perfil --plan studies/performance/plan_perfil_cpu.json --salida output/bench-perfil-cpu --presupuesto 30
 ```
 
-La serie original de perfiles devuelve código 1 si alguno alcanza su límite. El JSON conserva ese estado junto con los perfiles completos.
+Los comandos perfilan la revisión desde la que se ejecutan. Si un perfil alcanza su límite, el banco devuelve código 1 y el JSON conserva su estado junto con el de los perfiles completos. Los perfiles originales están archivados en los directorios indicados abajo.
 
 Se comprobó la correspondencia de filas entre CSV y JSON, la monotonía de la clave por semilla, la suma del desglose blando, las huellas del motor y la lectura de los cuatro perfiles con `pstats`. La suite del repositorio pasó sus 35 pruebas mediante `python -m unittest discover -s tests -q`.
 

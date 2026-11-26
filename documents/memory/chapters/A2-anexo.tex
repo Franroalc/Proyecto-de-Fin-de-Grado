@@ -28,7 +28,7 @@ En el contrato, \path{fraccion_jornada} pertenece al intervalo \((0,1]\). Cada m
 
 \section{Contrato HTTP y salida}
 
-Las operaciones con datos reciben \texttt{problema} y, opcionalmente, \texttt{configuracion}. La tabla~\ref{tab:http} recoge las rutas del servidor.
+Las operaciones con datos reciben \texttt{problema} y, opcionalmente, \texttt{configuracion}. El campo \texttt{reparacion} admite \texttt{adaptativa}, \texttt{aleatoria} y \texttt{mrv}. La estrategia predeterminada es la adaptativa. La recuperación de una ejecución legada que omite el campo conserva el modo aleatorio. La tabla~\ref{tab:http} recoge las rutas del servidor.
 
 \begin{table}[htbp]
   \centering
@@ -57,38 +57,32 @@ Los errores incluyen un campo \texttt{error}. La API devuelve 400 para datos inv
 La salida, en la versión 1 del esquema, incluye \texttt{estado}, \texttt{factible}, \texttt{horizonte}, \texttt{configuracion}, \texttt{restricciones}, \texttt{evaluacion}, \path{duracion_segundos}, \path{generaciones_ejecutadas}, \texttt{evolucion}, \texttt{asignaciones} y \texttt{calendario}. Las asignaciones identifican la plaza y el turno, con \path{enfermero_id} igual a \texttt{null} si está vacante. El calendario organiza las asignaciones por persona y fecha. El último índice de generación puede ser cero y la evolución siempre incluye la población inicial.
 
 \clearpage
-\section{Reproducción del experimento}
+\section{Reproducción de la verificación y la batería}
 
-Desde la raíz del repositorio, abrir el intérprete con \texttt{python} y ejecutar el listado~\ref{lst:repro}. El listado calcula la clave inicial, la clave final y la mejor clave de la referencia a partir de la cantidad de cuadrantes construidos. Con la misma revisión del código, los datos y su orden se espera reproducir las claves y la última generación. Los tiempos dependen del equipo. La ejecución conservada en \path{documents/development/evidencias/cuadrante_semilla42.json} permite inspeccionar las asignaciones del caso de referencia.
+Desde la raíz del repositorio, ejecutar la CLI con la semilla y la estrategia explícitas. La salida incluye asignaciones, diagnóstico y evolución. La suite de Python incluye las comparaciones diferenciales con el evaluador completo.
 
-\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[language=Python,caption={Reproducción de la búsqueda y de la comparación con la referencia},label={lst:repro},xleftmargin=0.9cm]
-from random import Random
-
-from app.backend.domain.fitness import calcular_fitness
-from app.backend import ConfiguracionAG, algoritmo_genetico
-from app.backend.io.serialization import cargar_problema
-from app.backend.algorithm.operators import generar_poblacion
-
-problema = cargar_problema("examples/urgencias_semana.json")
-for semilla in range(42, 47):
-    config = ConfiguracionAG(
-        tam_poblacion=30, generaciones=50, prob_cruce=0.85,
-        prob_mutacion=0.08, elitismo=2, tam_torneo=3,
-        paciencia=15, semilla=semilla,
-    )
-    resultado = algoritmo_genetico(problema, config)
-    inicial, final = resultado.historial[0], resultado.historial[-1]
-    nuevos_por_generacion = config.tam_poblacion - config.elitismo
-    cantidad = config.tam_poblacion + final.generacion * nuevos_por_generacion
-    candidatos = generar_poblacion(cantidad, problema, Random(semilla))
-    referencia = min(calcular_fitness(x, problema).clave for x in candidatos)
-    clave_inicial = (
-        inicial.incumplimientos_duros, inicial.penalizacion_blanda
-    )
-    print(semilla, clave_inicial, resultado.evaluacion.clave, referencia)
-    print(final.generacion, cantidad, round(resultado.duracion_segundos, 2))
-
+\begin{lstlisting}[style=consola]
+python -m app.backend --semilla 42 --reparacion adaptativa
+python -m unittest discover -s tests -v
 \end{lstlisting}
-\end{minipage}\par
+
+Con el frontend instalado y compilado, el siguiente comando ejecuta los cuatro recorridos de Chromium. La guía de pruebas de \path{documents/development} recoge la instalación de Chromium y los comandos de perfilado.
+
+\begin{lstlisting}[style=consola]
+npm --prefix app/frontend run test:e2e
+\end{lstlisting}
+
+En Windows, el banco requiere 4\,GiB de memoria física libre y 4\,GiB de memoria comprometible. Hay que indicar un directorio de salida nuevo para cada ejecución. En PowerShell, el bloque siguiente reúne en una lista los argumentos con los que se invoca el módulo.
+
+\begin{lstlisting}[style=consola,caption={Batería S, M y L con el motor de la revisión activa}]
+$argumentosBenchmark = @(
+  '--fase', 'bateria',
+  '--plan', 'studies/performance/plan.json',
+  '--salida', 'output/validacion-final',
+  '--presupuesto', '720'
+)
+python -m studies.performance.medir @argumentosBenchmark
+\end{lstlisting}
+
+El JSON registra la configuración efectiva, el entorno, las huellas de los módulos medidos y la traza por generación. El CSV contiene las mediciones por caso. Para contrastar una revisión con el motor original, usar la batería archivada en \path{studies/performance/datos/bateria}. El tiempo de ejecución depende de la máquina y su carga.
 \end{document}

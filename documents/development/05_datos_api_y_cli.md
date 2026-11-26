@@ -144,7 +144,7 @@ El calendario representa cada fecha mediante una lista, por ejemplo `["M"]`, `["
 | `POST /api/trabajos/{id}/cancelar` | Identificador | `200` con el estado actual y solicitud de cancelación si sigue ejecutándose |
 | `POST /api/recuperar` | Problema, configuración y ejecución archivada opcional | `200` con configuración normalizada y resultado reconstruido o nulo |
 
-El ejemplo HTTP lee el JSON incluido y crea `ConfiguracionAG(semilla=42)`. El campo `problema` es obligatorio en las operaciones con datos. Omitir `configuracion` aplica `ConfiguracionAG()`. Para crear un trabajo se admite también `limite_segundos`, un entero entre 1 y 3600 que vale 300 por defecto. Para recuperar una ejecución se admite `ejecucion` con `genes`, `evolucion` y `duracion_segundos`. Un valor nulo u omitido permite recuperar solo los ajustes. El servidor reevalúa los genes y comprueba que la secuencia de generaciones sea consecutiva y que su última clave coincida con la evaluación reconstruida.
+El ejemplo HTTP lee el JSON incluido y crea `ConfiguracionAG(semilla=42)`. El campo `problema` es obligatorio en las operaciones con datos. Omitir `configuracion` aplica los valores de `ConfiguracionAG()`. El campo `reparacion` acepta `adaptativa` (valor predeterminado), `aleatoria` y `mrv`. En `/api/recuperar`, si la configuración archivada omite ese campo, se usa `aleatoria` por compatibilidad. Para crear un trabajo se admite también `limite_segundos`, un entero entre 1 y 3600 que vale 300 por defecto. Para recuperar una ejecución se admite `ejecucion` con `genes`, `evolucion` y `duracion_segundos`. Un valor nulo u omitido permite recuperar solo los ajustes. El servidor reevalúa los genes y comprueba que la secuencia de generaciones sea consecutiva y que su última clave coincida con la evaluación reconstruida.
 
 El estado del trabajo incluye `id`, `estado` y `progreso`, que puede ser nulo al inicio. Los estados son `ejecutando`, `completo`, `cancelado`, `tiempo_agotado` y `error`. Solo `completo` incorpora `resultado`. Un identificador desconocido devuelve 404. El registro conserva hasta cuatro trabajos en memoria y se pierde al detener el servidor.
 
@@ -201,7 +201,7 @@ $resultadoTFG.evaluacion
 ## 6. Línea de comandos
 
 ```powershell
-python -m app.backend --entrada examples/urgencias_semana.json --salida output/cuadrante.json --semilla 42 --poblacion 30 --generaciones 50 --elitismo 2 --torneo 3 --cruce 0.85 --mutacion 0.08 --paciencia 15
+python -m app.backend --entrada examples/urgencias_semana.json --salida output/cuadrante.json --semilla 42 --poblacion 30 --generaciones 50 --elitismo 2 --torneo 3 --cruce 0.85 --mutacion 0.08 --paciencia 15 --reparacion adaptativa
 ```
 
 | Argumento | Campo equivalente o función |
@@ -216,6 +216,7 @@ python -m app.backend --entrada examples/urgencias_semana.json --salida output/c
 | `--cruce` | `prob_cruce` |
 | `--mutacion` | `prob_mutacion` |
 | `--paciencia` | `paciencia` |
+| `--reparacion` | `reparacion` admite `adaptativa`, `aleatoria` o `mrv` |
 
 Los códigos de salida son 0 para propuesta factible, 1 si no se encuentra una factible y 2 para errores de argumentos, entrada, configuración o archivos capturados por la CLI. En el segundo caso también se guarda el resultado. La ayuda se consulta con `python -m app.backend --help`.
 

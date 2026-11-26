@@ -4,7 +4,7 @@ La documentación ampliada de implementación está en el
 [capítulo de interfaz y manual](../../documents/development/06_interfaz_y_manual.md)
 y en el [contrato de datos, API y CLI](../../documents/development/05_datos_api_y_cli.md).
 
-Los formularios permiten editar plantilla, disponibilidad, coberturas, historial y configuración. El editor JSON da acceso al problema completo. Los cambios en el problema o la configuración genética retiran el resultado anterior. Usa las descargas para conservar los datos al cerrar la sesión.
+Los formularios permiten editar plantilla, disponibilidad, coberturas, historial y configuración. El selector de reparación ofrece el modo adaptativo, la prioridad por escasez de candidatos y el orden aleatorio. El editor JSON da acceso al problema completo. Los cambios en el problema o la configuración genética retiran el resultado anterior. Usa las descargas para conservar los datos al cerrar la sesión.
 
 ## Estructura del código
 
@@ -51,4 +51,4 @@ npm run build
 npm run test:e2e
 ```
 
-Desde la raíz, `python -m unittest discover -s tests -v` comprueba el dominio y la API HTTP.
+Desde la raíz, `python -m unittest discover -s tests -v` comprueba el dominio, el optimizador y la API HTTP.

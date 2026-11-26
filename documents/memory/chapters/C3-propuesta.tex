@@ -5,13 +5,13 @@
 
 \section{Flujo de planificación}
 
-Turnia proporciona a la persona que planifica un espacio de trabajo local para preparar un escenario, generar una propuesta y revisar sus resultados. El escenario describe las fechas de inicio y fin, la plantilla, las plazas por turno y las restricciones. La configuración de búsqueda se puede modificar de forma independiente, de modo que sea posible repetir la planificación sobre los mismos datos con otra semilla o con más generaciones.
+Planteamos el flujo de Turnia para que la persona que planifica pueda preparar la instancia, generar un cuadrante y revisar el resultado. La instancia contiene el horizonte, la plantilla, las plazas por turno y las restricciones. Al configurar la búsqueda por separado, podemos cambiar la semilla o el número de generaciones y comparar propuestas sobre la misma demanda.
 
-El flujo comienza al cargar el ejemplo incluido o importar datos. Los formularios permiten editar profesionales, disponibilidad, turnos, asignaciones históricas y ajustes de búsqueda. El editor JSON ofrece acceso directo a la instancia. Una vez iniciada la planificación, la persona usuaria puede seguir su progreso y cancelarla. Al finalizar, puede consultar el cuadrante por semanas, examinar el diagnóstico y conservar la entrada, el resultado JSON y el calendario imprimible.
+La persona que prepara el cuadrante puede empezar con el ejemplo incluido o importar sus datos. Los formularios reúnen los campos de uso habitual, desde la disponibilidad hasta el historial, y el editor JSON permite acceder a la instancia completa. Durante el cálculo, la interfaz muestra el progreso y ofrece la opción de cancelar. Cuando la búsqueda termina, la vista por semanas facilita revisar el cuadrante junto a su diagnóstico y guardar la entrada, el resultado JSON o el calendario imprimible.
 
 \section{Requisitos funcionales}
 
-La tabla~\ref{tab:requisitos} agrupa los requisitos por el resultado que debe poder observarse al utilizar el sistema. Los identificadores se utilizan para relacionar la propuesta con las pruebas del capítulo~\ref{C:pruebas}.
+En la tabla~\ref{tab:requisitos}, asociamos cada requisito a un resultado observable para que pueda comprobarse en el sistema. Los identificadores permiten seguir esa relación hasta las pruebas del capítulo~\ref{C:pruebas}.
 
 \begin{table}[htbp]
   \centering
@@ -35,20 +35,21 @@ La tabla~\ref{tab:requisitos} agrupa los requisitos por el resultado que debe po
 
 \section{Requisitos de calidad y delimitación}
 
-La trazabilidad del diagnóstico exige que cada incumplimiento incluya un código y un detalle, con la identificación de la persona o turno cuando corresponda. La reproducibilidad requiere conservar la entrada, la configuración y la versión del código. La mantenibilidad se apoya en un núcleo que se puede ejecutar desde los distintos canales de uso y probar de manera independiente. La validación de entrada comprueba datos e invariantes antes de iniciar la búsqueda. Determinar si se encuentra un cuadrante factible corresponde a la planificación.
+Para que el diagnóstico sirva al revisar el cuadrante, cada incumplimiento incluye un código, una explicación y, cuando corresponde, la persona o el turno afectados. Repetir la búsqueda exige conservar la entrada, la configuración y la versión del código. Por eso, ambos puntos de entrada invocan un núcleo que podemos probar de forma independiente. La validación comprueba primero los datos y sus invariantes. Una vez admitida la instancia, la búsqueda intenta construir un cuadrante factible.
 
-El almacenamiento consiste en archivos JSON y estado temporal del navegador. La revisión y aprobación institucional del cuadrante, la publicación y la integración con sistemas de personal quedan fuera del flujo implementado. El prototipo contempla la disponibilidad derivada de ausencias autorizadas. La gestión del saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas requieren reglas adicionales. La memoria conserva las referencias de la propuesta como antecedentes del alcance, y el experimento utiliza un perfil ficticio para comprobar el comportamiento de las reglas implementadas.
+El prototipo emplea archivos JSON para conservar los datos y mantiene el trabajo en curso en el estado temporal del navegador. Acotamos el flujo a la elaboración y revisión local del cuadrante, ya que la aprobación institucional, la publicación y la integración con sistemas de personal requieren un alcance propio. Del mismo modo, partimos de ausencias ya autorizadas para calcular la disponibilidad. El saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas exigirían reglas adicionales. Las referencias de la propuesta documentan esta delimitación y los experimentos usan un perfil ficticio.
+
 \section{Planificación del trabajo en doce semanas}
 \label{sec:plan-trimestre}
 
-Se plantea un calendario de doce semanas, con una dedicación estimada de veinte horas semanales y un total de 240 horas. Estas cifras dimensionan el trabajo de una persona y sirven para priorizar entregables. La tabla~\ref{tab:plan-trimestre} expresa la planificación en semanas relativas al inicio. Las horas son una estimación del esfuerzo y los hitos describen resultados verificables.
+Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales y un total de 240 horas. La tabla~\ref{tab:plan-trimestre} ordena el trabajo de una persona en semanas relativas al inicio y propone un resultado verificable para cerrar cada fase.
 
 \begin{table}[!ht]
   \centering
   \caption{Plan de trabajo estimado para un trimestre}
   \label{tab:plan-trimestre}
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\textwidth}{@{}p{.12\textwidth}rp{.24\textwidth}Y@{}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}r>{\raggedright\arraybackslash}p{.25\linewidth}Y@{}}
     \hline
     Semanas & Horas & Paquete de trabajo & Resultado para cerrar la fase \\
     \hline
@@ -63,11 +64,11 @@ Se plantea un calendario de doce semanas, con una dedicación estimada de veinte
   \end{tabularx}
 \end{table}
 
-El modelo y el evaluador se sitúan antes que los operadores porque sus resultados determinan qué candidatos pueden conservarse. La consola permite verificar el algoritmo mientras se desarrolla la interfaz. La redacción de requisitos y decisiones acompaña al desarrollo. En la última fase se completan el análisis de resultados, la revisión de referencias y la preparación de la entrega.
+Situamos el modelo y el evaluador antes de los operadores porque necesitamos comprobar qué asignaciones cumplen las reglas antes de construir sobre ellas. La consola permite probar el algoritmo en paralelo con el desarrollo de la interfaz. Documentamos los requisitos y las decisiones a medida que se concretan, y reservamos la última fase para analizar los resultados, revisar las referencias y preparar la entrega.
 
 \subsection{Riesgos y criterio de cierre}
 
-El riesgo principal de alcance es que las políticas de un centro requieran más reglas o datos de los disponibles en un trimestre. Para gestionar esa dependencia, el prototipo utiliza parámetros explícitos, historial aportado como entrada y un escenario ficticio. Otro riesgo es que el tiempo de cálculo crezca con las plazas y el historial. Se limita el presupuesto de búsqueda y se documenta el comportamiento medido en la instancia semanal. Si la integración se retrasa, la consola conserva un recorrido completo para ejecutar y verificar el núcleo.
+Las políticas de un centro pueden requerir reglas y datos que no estén disponibles durante el trimestre. Por ello, explicitamos los parámetros, solicitamos el historial como parte de la entrada y trabajamos con un escenario ficticio. También limitamos el presupuesto de búsqueda y medimos el comportamiento al aumentar el tamaño de las instancias, porque el número de plazas y el volumen del historial pueden elevar el tiempo de cálculo. Si se retrasa la integración, la consola permite seguir ejecutando y verificando el núcleo.
 
-La entrega debe permitir reproducir el cuadrante, identificar vacantes, probar las restricciones y comparar la búsqueda con una referencia.
+Consideramos cerrado el trabajo cuando es posible reproducir un cuadrante, identificar sus vacantes, comprobar las restricciones y comparar la búsqueda con una referencia.
 \end{document}

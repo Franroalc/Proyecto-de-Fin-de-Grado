@@ -5,9 +5,9 @@
 
 \section{Instalación local}
 
-El servidor requiere Python 3.11 o superior y utiliza la biblioteca estándar. Para instalar las dependencias y construir la interfaz se necesita Node.js con npm. Desde la raíz del repositorio, ejecutar en PowerShell los comandos siguientes. \texttt{npm ci} utiliza las versiones del archivo de bloqueo de dependencias de la interfaz.
+El servidor requiere Python 3.11 o superior y utiliza la biblioteca estándar. Para compilar la interfaz se necesita Node.js con npm. Ejecutar el siguiente bloque en PowerShell desde la raíz del repositorio. El comando \texttt{npm ci} instala las versiones fijadas en el archivo de bloqueo de la interfaz.
 
-\begin{lstlisting}[numbers=none,xleftmargin=0pt]
+\begin{lstlisting}[style=consola]
 Set-Location app/frontend
 npm ci
 npm run build
@@ -15,7 +15,13 @@ Set-Location ../..
 python -m app.backend.server
 \end{lstlisting}
 
-Abrir \url{http://127.0.0.1:8000}. La aplicación carga el ejemplo ficticio al arrancar. Si el puerto está ocupado, puede elegirse otro con \texttt{--port}, por ejemplo \texttt{python -m app.backend.server --port 8001}. Para detener el servidor, pulsar \texttt{Ctrl+C} en la terminal. Si el servidor devuelve un error al abrir la página inicial, comprobar que existe \path{app/frontend/dist/index.html} y que se está utilizando la dirección que muestra la terminal.
+Abrir \url{http://127.0.0.1:8000} para cargar el ejemplo ficticio. Si el puerto está ocupado, se puede iniciar el servidor en el 8001 con este comando.
+
+\begin{lstlisting}[style=consola]
+python -m app.backend.server --port 8001
+\end{lstlisting}
+
+La terminal muestra la dirección que corresponde al puerto elegido. Si la página inicial devuelve un error, comprobar esa dirección y que existe \path{app/frontend/dist/index.html}. Para detener el servidor, pulsar \texttt{Ctrl+C}.
 
 \section{Preparar, generar y guardar}
 
@@ -23,7 +29,7 @@ Abrir \url{http://127.0.0.1:8000}. La aplicación carga el ejemplo ficticio al a
   \item En \textbf{Plantilla}, revisar nombres, jornadas, límites, competencias, ausencias y preferencias.
   \item En \textbf{Coberturas}, revisar el horizonte y editar turnos, horarios, competencias y plazas. Cambiar el horizonte conserva las fechas de los turnos existentes.
   \item En \textbf{Historial}, introducir las asignaciones previas que deban contar para las reglas de descanso y jornada.
-  \item En \textbf{Configuración}, revisar las políticas y los ajustes del algoritmo, incluido el tiempo máximo. Para repetir el ejemplo de esta memoria, usar la semilla 42 y los parámetros del capítulo~\ref{C:pruebas}.
+  \item En \textbf{Configuración}, revisar las políticas y los ajustes del algoritmo, incluidos la estrategia de reparación y el tiempo máximo. El ejemplo de la aplicación carga la semilla 42 y la reparación adaptativa.
   \item En \textbf{Datos JSON}, usar \textbf{Importar JSON} para abrir una entrada. Tras editar el borrador, pulsar \textbf{Validar y aplicar} o descartar los cambios.
   \item Pulsar \textbf{Generar cuadrante}. Consultar el progreso o pulsar \textbf{Cancelar planificación} si se necesita interrumpir el cálculo.
   \item En \textbf{Cuadrante}, comprobar la factibilidad y el diagnóstico. Usar el selector de semana si aparece. Descargar el PDF para un bloque o el ZIP con todos los PDF semanales. \textbf{Exportar JSON} guarda el resultado y \textbf{Exportar entrada}, en \textbf{Datos JSON}, guarda el problema aplicado.
@@ -35,9 +41,15 @@ Si el estado indica que no se encontró una solución factible, consultar las in
 
 Desde la raíz del repositorio, la ejecución siguiente carga el ejemplo y guarda la salida.
 
-\begin{lstlisting}[numbers=none,xleftmargin=0pt]
+\begin{lstlisting}[style=consola]
 python -m app.backend --semilla 42 --salida output/cuadrante.json
 \end{lstlisting}
 
-Para planificar otra instancia, usar \texttt{--entrada} con la ruta de su JSON. \texttt{python -m app.backend --help} muestra los argumentos disponibles. El código de salida es 0 para un resultado factible, 1 para un resultado sin solución factible encontrada y 2 ante un error de entrada, configuración o archivo. El código 1 conserva la salida y su diagnóstico.
+La opción \texttt{-{}-entrada} acepta la ruta de otra instancia JSON y \texttt{-{}-reparacion} permite elegir la estrategia. Para consultar todos los argumentos, ejecutar el comando de ayuda.
+
+\begin{lstlisting}[style=consola]
+python -m app.backend --help
+\end{lstlisting}
+
+El código de salida es 0 si el cuadrante es factible, 1 si la búsqueda termina sin encontrar una propuesta factible y 2 si hay un error de entrada, configuración o archivo. Con el código 1, la CLI guarda la propuesta y su diagnóstico.
 \end{document}
