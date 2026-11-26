@@ -112,7 +112,8 @@ Los pesos determinan cuánto influye cada magnitud al combinar horas y recuentos
 
 El algoritmo~\ref{alg:fitness} resume \texttt{calcular\_fitness} y conecta la comprobación de descansos con el cálculo de las preferencias y la dispersión. Cada incidencia se registra por separado en la lista $I$, de la que se obtiene $H(x)$. Para el coste blando calculamos $P(x)$ sobre el calendario que incluye el historial y $D_m(x)$ sobre la carga relativa de las asignaciones nuevas. El objeto \texttt{Evaluacion} conserva $I$, el coste y su desglose ponderado, y expone la clave lexicográfica con la que se comparan los cromosomas.
 
-\begin{algoritmo}{Evaluación completa de un cromosoma}
+\begin{algoritmo}[htbp]
+  \caption{Evaluación completa de un cromosoma}
   \label{alg:fitness}
   \begin{pseudocodigo}
     \palabraclave{Entrada:} cromosoma $x$ e instancia de planificación. \\

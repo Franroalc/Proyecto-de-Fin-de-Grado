@@ -21,7 +21,8 @@ La función \path{calcular_fitness} calcula la puntuación completa y proporcion
 
 El algoritmo~\ref{alg:genetico} combina la evaluación del algoritmo~\ref{alg:fitness} con la reparación del algoritmo~\ref{alg:reparar}. Cada torneo elige el individuo de menor clave de una muestra sin reemplazo, acotada por el tamaño de la población. Si se omite el cruce o hay menos de dos genes, la mutación parte del primer progenitor. Durante la búsqueda, una función de control opcional puede interrumpir la ejecución y otra puede comunicar el progreso de cada generación.
 
-\begin{algoritmo}{Búsqueda genética con reparación y caché poblacional}
+\begin{algoritmo}[htbp]
+  \caption{Búsqueda genética con reparación y caché poblacional}
   \label{alg:genetico}
   \begin{pseudocodigo}
     \palabraclave{Entrada:} instancia y configuración del algoritmo genético. \\
@@ -61,7 +62,8 @@ Si aún quedan huecos, el algoritmo construye otra propuesta desde un cromosoma 
 
 El algoritmo~\ref{alg:reparar} recoge las tres estrategias. El estado comienza con una incidencia por vacante, de modo que una inserción admisible reduce $H$ en una unidad. Los candidatos se filtran por competencias y ausencias. El orden favorece el gen heredado y la menor carga de horas relativa a la jornada, con desempate aleatorio. En MRV, los dominios se comparten entre plazas de un mismo turno, se comprueban con inserciones reversibles y se desempatan por el orden barajado de las plazas. Si el dominio de una plaza está vacío al visitarla, puede intentarse cubrir más adelante mediante relevo.
 
-\begin{algoritmo}{Reparación incremental con construcción adaptativa}
+\begin{algoritmo}[htbp]
+  \caption{Reparación incremental con construcción adaptativa}
   \label{alg:reparar}
   \begin{pseudocodigo}
     \palabraclave{Entrada:} cromosoma heredado $x$, instancia, generador y modo de reparación. \\

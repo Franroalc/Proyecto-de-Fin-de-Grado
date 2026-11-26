@@ -44,7 +44,7 @@ El prototipo emplea archivos JSON para conservar los datos y mantiene el estado 
 
 Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales y un total de 240 horas. La tabla~\ref{tab:plan-trimestre} distribuye la dedicación de una persona por semanas e indica el resultado esperado de cada tarea.
 
-\begin{table}[!ht]
+\begin{table}[htbp]
   \centering
   \caption{Plan de trabajo estimado para un trimestre}
   \label{tab:plan-trimestre}
@@ -63,6 +63,8 @@ Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales
     \hline
   \end{tabularx}
 \end{table}
+% Mantener la tabla del plan junto al texto que la explica.
+\FloatBarrier
 
 El modelo y el evaluador permiten comprobar qué asignaciones satisfacen las reglas antes de implementar los operadores que las generan y modifican. La consola permite verificar el algoritmo mientras se desarrolla la interfaz. El plan reserva tiempo para analizar los resultados una vez integrado el sistema y documentar cómo reproducirlos.
 

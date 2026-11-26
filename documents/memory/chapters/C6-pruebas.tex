@@ -15,7 +15,7 @@ El banco utiliza tres instancias sintéticas de urgencias con competencias, ause
 
 Comparamos el motor original, que evaluaba el cuadrante completo en cada intento de reparación, con el motor de reparación incremental adaptativa. Emparejamos las ejecuciones por instancia y semilla, de la 42 a la 46. Fijamos una élite, probabilidad de cruce $0{,}85$, mutación por gen $0{,}08$ y paciencia de 15 generaciones. Ejecutamos el plan en Windows 11 con CPython 3.14.7 sobre un AMD Ryzen 7 5700X, con un proceso de cálculo por caso. El supervisor limitó la memoria comprometida a 512\,MiB y el tiempo global a 720\,s por batería.
 
-\begin{table}[!ht]
+\begin{table}[htbp]
   \centering
   \small
   \caption{Instancias y configuración de la batería}

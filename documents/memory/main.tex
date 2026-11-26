@@ -32,13 +32,21 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{amsmath}
 
 \usepackage[papersize={210mm,297mm},tmargin=25mm,bmargin=25mm,lmargin=20mm,rmargin=20mm]{geometry}
 
-% No indentar los párrafos y separarlos 1cm
-\setlength\parindent{0cm}
-\setlength\parskip{1em}
+% Ritmo del texto y de las listas.
+\usepackage{setspace}
+\usepackage{enumitem}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{topsep=4pt,partopsep=0pt,itemsep=2pt,parsep=0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % Para tener los elementos de texto en español
 \usepackage[spanish]{babel}
@@ -115,8 +123,9 @@
   keepspaces=true,
   upquote=true,
   breakatwhitespace=true,
-  aboveskip=.45\baselineskip,
-  belowskip=.45\baselineskip,
+  aboveskip=4pt,
+  belowskip=5pt,
+  abovecaptionskip=3pt,
   belowcaptionskip=0pt,
   numbers=none,
   xleftmargin=0pt
@@ -132,18 +141,27 @@
 % Paquetes para figuras
 \usepackage{caption}
 \usepackage{subcaption}
-% Bloques de pseudocódigo numerados por capítulo.
-\newcounter{algoritmo}[chapter]
-\renewcommand{\thealgoritmo}{\thechapter.\arabic{algoritmo}}
-\newenvironment{algoritmo}[1]{%
-  \par\addvspace{\medskipamount}\noindent
-  \begin{minipage}{\linewidth}
-    \refstepcounter{algoritmo}%
-    \textbf{Algoritmo~\thealgoritmo.} #1\par\small
-}{%
-  \end{minipage}\par\addvspace{\medskipamount}%
-}
+\usepackage{newfloat}
+\usepackage{placeins}
+\DeclareFloatingEnvironment[fileext=loa,name=Algoritmo,within=chapter,placement=htbp]{algoritmo}
+\captionsetup{skip=5pt}
+\captionsetup[algoritmo]{position=top,singlelinecheck=false,labelfont=bf}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+% El pseudocódigo mantiene un interlineado compacto dentro del flotante.
 \newenvironment{pseudocodigo}{%
+  \setstretch{1}\small
+  \setlength{\topsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
+  \setlength{\parskip}{0pt}%
   \begin{tabbing}
     \hspace{1.25em}\=\hspace{1.25em}\=\hspace{1.25em}\=\hspace{1.25em}\=\kill
 }{\end{tabbing}}
@@ -166,20 +184,29 @@
 \makeatletter
 \renewcommand{\@pnumwidth}{2.8em}
 \renewcommand{\@tocrmarg}{3.5em}
+\newcommand{\indiceauxiliar}[2]{%
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}%
+  \@starttoc{#2}%
+}
 \makeatother
 \raggedbottom
-% Cambiamos el espacio en blanco enorme que por defecto hay en las páginas inicio de capítulo
+% La edición digital conserva las cabeceras a dos caras sin insertar pliegos vacíos.
+\let\cleardoublepage\clearpage
+
 \usepackage{titlesec}
-\titleformat{\chapter}[display]   
-{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}   
-\titlespacing*{\chapter}{0pt}{-50pt}{40pt}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{8pt}{\huge}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .3ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .3ex}{.8ex}
 
 % Para crear subsubsubsection
 \setcounter{secnumdepth}{4}
 \titleformat{\paragraph}
 {\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
 \titlespacing*{\paragraph}
-{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+{0pt}{1.6ex plus .4ex minus .2ex}{.6ex}
 
 % Ruta en la que pondremos las imágenes para el documento
 \graphicspath{ {images/} }
@@ -192,19 +219,8 @@
 \renewcommand{\appendixtocname}{Anexos}
 \renewcommand{\appendixpagename}{Anexos}
 
-% Definimos el comando de página en blanco
-\newcommand\paginablanco{%
-    \null
-    \thispagestyle{empty}%
-    \newpage}
-
-% Definimos el comando de página en blanco sin avanzar numeracion
-\newcommand\paginablancosin{%
-    \paginablanco{}
-    \addtocounter{page}{-1}}
-
-% Mayor anchura en las tablas
-\renewcommand{\arraystretch}{1.5}
+% Separación entre filas de las tablas.
+\renewcommand{\arraystretch}{1.2}
 % Mayor ancuhura en las fracciones
 \newcommand\ddfrac[2]{\frac{\displaystyle #1}{\displaystyle #2}}
 % Comando escribir PFG
@@ -218,17 +234,14 @@
 
 % Hacemos la portada
 \begin{titlepage}
-
-\begin{figure}[!htb]
-    \centering
-    \includegraphics{rosadelosvientos.png}
-\end{figure}
+\setstretch{1}
 
 \begin{center}
+    \includegraphics{rosadelosvientos.png}\par
     {\scshape\Large Universidad Nacional de Educación a Distancia \par}
     {\scshape\Large Escuela Técnica Superior de Ingeniería Informática \par}
     \vfill
-    \large{Proyecto de fin de Grado en \PFGgrado}\\
+    {\large Proyecto de fin de Grado en \PFGgrado\par}
     \vfill
     {\bfseries\Huge \textcolor{black}{\PFGtitulo} \par}
     \vfill
@@ -246,13 +259,8 @@
 
 \thispagestyle{empty}
 
-\begin{figure}[!htb]
-    \centering
-    \includegraphics{rosadelosvientos.png}
-\end{figure}
-
 \begin{center}
-
+    \includegraphics{rosadelosvientos.png}\par
     {\bfseries\Huge \textcolor{black}{\PFGtitulo} \par}
     \vfill
     {\bfseries\Large \textcolor{black}{Proyecto de fin de Grado en \PFGgrado} \par}
@@ -275,12 +283,8 @@
 \hypersetup{pageanchor=true}
 \pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
 
-% Agradecimientos
-\chapter*{Agradecimientos}
-\thispagestyle{empty}
-\begin{flushright}
-% Escribir aquí los agradecimientos.
-\end{flushright}
+% Descomentar el encabezado al incorporar el texto de agradecimientos.
+% \section*{Agradecimientos}
 
 \chapter*{Resumen} % El * indica que no queremos que añada la palabra "Capitulo"
 
@@ -292,14 +296,15 @@ Comprobamos la implementación con 43 pruebas de Python y cuatro recorridos auto
 Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optimización combinatoria, restricciones de jornada.
 
 \setcounter{tocdepth}{1}
-{\small \tableofcontents} %% Índice general
-
-\listoftables
-\listoffigures
-\clearpage
+\begingroup
+  \setstretch{1}\small
+  \tableofcontents
+  \indiceauxiliar{\listtablename}{lot}
+  \indiceauxiliar{\listfigurename}{lof}
+\endgroup
 
 %% Comenzamos con la numeración arábiga y el estilo de cabeceras de páginas definido, porque aquí empieza el contenido
-\pagenumbering{arabic}
+\mainmatter
 \pagestyle{fancy}
 %% Ejemplo de importación de capítulos
 \subfile{chapters/C1-introduccion}
@@ -311,10 +316,7 @@ Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optim
 \subfile{chapters/C7-conclusiones}
 
 %% Bibliografía
-\newpage
 \subfile{chapters/referencias}
-
-\clearpage
 
 %% Anexos
 \appendix

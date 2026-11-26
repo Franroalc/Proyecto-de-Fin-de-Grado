@@ -56,7 +56,6 @@ Los errores incluyen un campo \texttt{error}. La API devuelve 400 para datos inv
 
 La salida, en la versión 1 del esquema, incluye \texttt{estado}, \texttt{factible}, \texttt{horizonte}, \texttt{configuracion}, \texttt{restricciones}, \texttt{evaluacion}, \path{duracion_segundos}, \path{generaciones_ejecutadas}, \texttt{evolucion}, \texttt{asignaciones} y \texttt{calendario}. Las asignaciones identifican la plaza y el turno, con \path{enfermero_id} igual a \texttt{null} si está vacante. El calendario organiza las asignaciones por persona y fecha. El último índice de generación puede ser cero y la evolución siempre incluye la población inicial.
 
-\clearpage
 \section{Reproducción de la verificación y la batería}
 
 Desde la raíz del repositorio, ejecutar la CLI con la semilla y la estrategia explícitas. La salida incluye asignaciones, diagnóstico y evolución. La suite de Python incluye las comparaciones diferenciales con el evaluador completo.
@@ -66,11 +65,13 @@ python -m app.backend --semilla 42 --reparacion adaptativa
 python -m unittest discover -s tests -v
 \end{lstlisting}
 
+\noindent\begin{minipage}{\linewidth}
 Con el frontend instalado y compilado, el siguiente comando ejecuta los cuatro recorridos de Chromium. La guía de pruebas de \path{documents/development} recoge la instalación de Chromium y los comandos de perfilado.
 
 \begin{lstlisting}[style=consola]
 npm --prefix app/frontend run test:e2e
 \end{lstlisting}
+\end{minipage}\par
 
 En Windows, el banco requiere 4\,GiB de memoria física libre y 4\,GiB de memoria comprometible. En el comando de PowerShell, la opción \texttt{-{}-fase} selecciona el tipo de ensayo, en este caso la batería completa. El plan \path{studies/performance/plan.json} fija los escenarios, las semillas y los parámetros de búsqueda. El directorio de salida debe ser nuevo para preservar las mediciones existentes.
 
