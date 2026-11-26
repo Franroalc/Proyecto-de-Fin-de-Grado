@@ -63,7 +63,8 @@
             "lunes-tarde": "D",
             "martes-manana": "A"
           },
-          "codigos": []
+          "codigos": [],
+          "incumplimientos": []
         },
         "descanso_arrastrado": {
           "asignaciones": {
@@ -74,6 +75,14 @@
           },
           "codigos": [
             "descanso"
+          ],
+          "incumplimientos": [
+            {
+              "codigo": "descanso",
+              "detalle": "Descanso inferior a 24 h tras noche-previa",
+              "enfermero_id": "A",
+              "turno_id": "cierre-octubre"
+            }
           ]
         },
         "tope_octubre": {
@@ -85,6 +94,14 @@
           },
           "codigos": [
             "horas_mes"
+          ],
+          "incumplimientos": [
+            {
+              "codigo": "horas_mes",
+              "detalle": "(2026, 10): 38 h supera 30 h",
+              "enfermero_id": "B",
+              "turno_id": null
+            }
           ]
         },
         "tope_semana_del_domingo": {
@@ -97,6 +114,20 @@
           "codigos": [
             "horas_semana",
             "horas_mes"
+          ],
+          "incumplimientos": [
+            {
+              "codigo": "horas_semana",
+              "detalle": "(2026, 44): 26 h supera 24 h",
+              "enfermero_id": "B",
+              "turno_id": null
+            },
+            {
+              "codigo": "horas_mes",
+              "detalle": "(2026, 10): 38 h supera 30 h",
+              "enfermero_id": "B",
+              "turno_id": null
+            }
           ]
         },
         "descanso_tras_noche_de_domingo": {
@@ -108,6 +139,14 @@
           },
           "codigos": [
             "descanso"
+          ],
+          "incumplimientos": [
+            {
+              "codigo": "descanso",
+              "detalle": "Descanso inferior a 24 h tras noche-domingo",
+              "enfermero_id": "B",
+              "turno_id": "lunes-tarde"
+            }
           ]
         },
         "saldo_nueva_semana_y_nuevo_mes": {
@@ -117,7 +156,81 @@
             "lunes-tarde": "D",
             "martes-manana": "B"
           },
-          "codigos": []
+          "codigos": [],
+          "incumplimientos": []
+        },
+        "cierre_mes_limite_32": {
+          "asignaciones": {
+            "cierre-octubre": "B",
+            "noche-domingo": "C",
+            "lunes-tarde": "D",
+            "martes-manana": "A"
+          },
+          "codigos": [],
+          "incumplimientos": [],
+          "tope_mensual_horas": 32
+        },
+        "cierre_mes_limite_31": {
+          "asignaciones": {
+            "cierre-octubre": "B",
+            "noche-domingo": "C",
+            "lunes-tarde": "D",
+            "martes-manana": "A"
+          },
+          "codigos": [
+            "horas_mes"
+          ],
+          "incumplimientos": [
+            {
+              "codigo": "horas_mes",
+              "detalle": "(2026, 10): 32 h supera 31 h",
+              "enfermero_id": "B",
+              "turno_id": null
+            }
+          ],
+          "tope_mensual_horas": 31
+        },
+        "cierre_semana_turno_18h": {
+          "asignaciones": {
+            "cierre-octubre": "C",
+            "noche-domingo": "B",
+            "lunes-tarde": "D",
+            "martes-manana": "B"
+          },
+          "codigos": [],
+          "incumplimientos": [],
+          "duracion_turno_horas": 18
+        },
+        "cierre_semana_turno_19h": {
+          "asignaciones": {
+            "cierre-octubre": "C",
+            "noche-domingo": "B",
+            "lunes-tarde": "D",
+            "martes-manana": "B"
+          },
+          "codigos": [
+            "horas_semana"
+          ],
+          "incumplimientos": [
+            {
+              "codigo": "horas_semana",
+              "detalle": "(2026, 45): 25 h supera 24 h",
+              "enfermero_id": "B",
+              "turno_id": null
+            }
+          ],
+          "duracion_turno_horas": 19
+        }
+      },
+      "enumeracion": {
+        "asignaciones_evaluadas": 108,
+        "asignaciones_factibles": 21,
+        "coste_blando_optimo": 0.375,
+        "testigo_optimo": {
+          "cierre-octubre": "C",
+          "noche-domingo": "A",
+          "lunes-tarde": "D",
+          "martes-manana": "B"
         }
       }
     }
@@ -172,10 +285,10 @@
         "maximo": 1.0
       },
       "segundos": {
-        "media": 0.1530506799928844,
-        "desviacion_muestral": 0.00232755257895987,
-        "minimo": 0.15065049985423684,
-        "maximo": 0.15637760004028678
+        "media": 0.1538241199683398,
+        "desviacion_muestral": 0.0024648496052529943,
+        "minimo": 0.1499248999170959,
+        "maximo": 0.15654509980231524
       }
     },
     {
@@ -227,10 +340,10 @@
         "maximo": 1.0
       },
       "segundos": {
-        "media": 0.19451635992154478,
-        "desviacion_muestral": 0.0023040682562740287,
-        "minimo": 0.1912018998991698,
-        "maximo": 0.19676489988341928
+        "media": 0.19818876003846525,
+        "desviacion_muestral": 0.007998269080026538,
+        "minimo": 0.18967720004729927,
+        "maximo": 0.21134230005554855
       }
     },
     {
@@ -282,10 +395,10 @@
         "maximo": 1.0
       },
       "segundos": {
-        "media": 1.650972759956494,
-        "desviacion_muestral": 0.2436874352738456,
-        "minimo": 1.3206054999027401,
-        "maximo": 1.9055667999200523
+        "media": 1.6519218599889427,
+        "desviacion_muestral": 0.24517019840194487,
+        "minimo": 1.303273299941793,
+        "maximo": 1.9009349001571536
       }
     },
     {
@@ -337,10 +450,10 @@
         "maximo": 1.0
       },
       "segundos": {
-        "media": 3.5175339600536972,
-        "desviacion_muestral": 0.2630072309765164,
-        "minimo": 3.197734599933028,
-        "maximo": 3.7744382000528276
+        "media": 3.5369487000629305,
+        "desviacion_muestral": 0.2562668329180714,
+        "minimo": 3.1978345001116395,
+        "maximo": 3.811178400181234
       }
     },
     {
@@ -392,10 +505,10 @@
         "maximo": 0.9830508474576272
       },
       "segundos": {
-        "media": 3.7155220599845054,
-        "desviacion_muestral": 0.04139588148728759,
-        "minimo": 3.665756299858913,
-        "maximo": 3.7780207998584956
+        "media": 3.854281899984926,
+        "desviacion_muestral": 0.17742338512924954,
+        "minimo": 3.686972100054845,
+        "maximo": 4.115186899900436
       }
     },
     {
@@ -447,10 +560,10 @@
         "maximo": 0.9830508474576272
       },
       "segundos": {
-        "media": 3.908858279976994,
-        "desviacion_muestral": 0.013357996963274613,
-        "minimo": 3.890026699984446,
-        "maximo": 3.9215301000513136
+        "media": 3.972087779967114,
+        "desviacion_muestral": 0.05677278982348343,
+        "minimo": 3.8963581998832524,
+        "maximo": 4.051628000102937
       }
     },
     {
@@ -502,10 +615,10 @@
         "maximo": 1.0
       },
       "segundos": {
-        "media": 0.0168818399310112,
-        "desviacion_muestral": 0.00032805882302186485,
-        "minimo": 0.016557799885049462,
-        "maximo": 0.017313200049102306
+        "media": 0.018384800013154744,
+        "desviacion_muestral": 0.002975034764977171,
+        "minimo": 0.016733899945393205,
+        "maximo": 0.023681600112468004
       }
     },
     {
@@ -557,13 +670,67 @@
         "maximo": 1.0
       },
       "segundos": {
-        "media": 0.022944639995694162,
-        "desviacion_muestral": 0.0033711697192156907,
-        "minimo": 0.02131409989669919,
-        "maximo": 0.028970299987122416
+        "media": 0.022462179977446796,
+        "desviacion_muestral": 0.0005176539324178248,
+        "minimo": 0.022005500039085746,
+        "maximo": 0.023207500111311674
       }
     }
   ],
+  "comparaciones_pareadas": {
+    "equidad": {
+      "pares_evaluables": 5,
+      "victorias_ag": 5,
+      "empates": 0,
+      "victorias_construccion": 0,
+      "pares_con_igual_h": 5,
+      "delta_b_ag_menos_construccion": {
+        "media": -14.816666666666666,
+        "desviacion_muestral": 5.28499506523007,
+        "minimo": -19.388888888888893,
+        "maximo": -8.833333333333329
+      }
+    },
+    "uci_con_refuerzo": {
+      "pares_evaluables": 5,
+      "victorias_ag": 5,
+      "empates": 0,
+      "victorias_construccion": 0,
+      "pares_con_igual_h": 5,
+      "delta_b_ag_menos_construccion": {
+        "media": -31.491118800461358,
+        "desviacion_muestral": 10.81870127030471,
+        "minimo": -47.95386389850057,
+        "maximo": -20.483275663206456
+      }
+    },
+    "uci_con_baja": {
+      "pares_evaluables": 5,
+      "victorias_ag": 5,
+      "empates": 0,
+      "victorias_construccion": 0,
+      "pares_con_igual_h": 5,
+      "delta_b_ag_menos_construccion": {
+        "media": -30.811303344867362,
+        "desviacion_muestral": 11.115569944483155,
+        "minimo": -40.775086505190316,
+        "maximo": -13.168396770472896
+      }
+    },
+    "frontera_temporal": {
+      "pares_evaluables": 5,
+      "victorias_ag": 0,
+      "empates": 5,
+      "victorias_construccion": 0,
+      "pares_con_igual_h": 5,
+      "delta_b_ag_menos_construccion": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0,
+        "minimo": 0.0,
+        "maximo": 0.0
+      }
+    }
+  },
   "ejecuciones": [
     {
       "escenario": "equidad",
@@ -576,8 +743,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.020598000148311257,
-      "segundos": 0.15637760004028678,
+      "segundos_al_detectar_factible": 0.020438299980014563,
+      "segundos": 0.15510860015638173,
       "duras": 0,
       "coste_blando": 35.47222222222222,
       "preferencias": 26.0,
@@ -587,7 +754,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -600,8 +768,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.02001159987412393,
-      "segundos": 0.19676489988341928,
+      "segundos_al_detectar_factible": 0.019754499895498157,
+      "segundos": 0.18967720004729927,
       "duras": 0,
       "coste_blando": 52.80555555555556,
       "preferencias": 44.0,
@@ -611,7 +779,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -624,8 +793,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.021681100130081177,
-      "segundos": 0.15284400014206767,
+      "segundos_al_detectar_factible": 0.021017800085246563,
+      "segundos": 0.1536318000871688,
       "duras": 0,
       "coste_blando": 36.111111111111114,
       "preferencias": 28.0,
@@ -635,7 +804,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -648,8 +818,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.021294499980285764,
-      "segundos": 0.19438659981824458,
+      "segundos_al_detectar_factible": 0.021593600045889616,
+      "segundos": 0.1956466999836266,
       "duras": 0,
       "coste_blando": 44.94444444444444,
       "preferencias": 36.0,
@@ -659,7 +829,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -672,8 +843,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.020040000090375543,
-      "segundos": 0.15118420007638633,
+      "segundos_al_detectar_factible": 0.02003280003555119,
+      "segundos": 0.1499248999170959,
       "duras": 0,
       "coste_blando": 34.75,
       "preferencias": 26.0,
@@ -683,7 +854,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -696,8 +868,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.020069299964234233,
-      "segundos": 0.1966077999677509,
+      "segundos_al_detectar_factible": 0.020322300028055906,
+      "segundos": 0.21134230005554855,
       "duras": 0,
       "coste_blando": 44.111111111111114,
       "preferencias": 36.0,
@@ -707,7 +879,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -720,8 +893,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.022802500054240227,
-      "segundos": 0.15065049985423684,
+      "segundos_al_detectar_factible": 0.02274150005541742,
+      "segundos": 0.15391019987873733,
       "duras": 0,
       "coste_blando": 24.25,
       "preferencias": 16.0,
@@ -731,7 +904,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -744,8 +918,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.02260530018247664,
-      "segundos": 0.1936206000391394,
+      "segundos_al_detectar_factible": 0.022802900057286024,
+      "segundos": 0.19807690009474754,
       "duras": 0,
       "coste_blando": 43.416666666666664,
       "preferencias": 36.0,
@@ -755,7 +929,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -768,8 +943,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.02188869984820485,
-      "segundos": 0.15419709985144436,
+      "segundos_al_detectar_factible": 0.022932599997147918,
+      "segundos": 0.15654509980231524,
       "duras": 0,
       "coste_blando": 30.75,
       "preferencias": 22.0,
@@ -779,7 +954,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "equidad",
@@ -792,8 +968,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.022040299838408828,
-      "segundos": 0.1912018998991698,
+      "segundos_al_detectar_factible": 0.023132399888709188,
+      "segundos": 0.19620070001110435,
       "duras": 0,
       "coste_blando": 50.13888888888889,
       "preferencias": 42.0,
@@ -803,7 +979,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -816,8 +993,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.41915359999984503,
-      "segundos": 1.9055667999200523,
+      "segundos_al_detectar_factible": 0.41411320003680885,
+      "segundos": 1.9009349001571536,
       "duras": 0,
       "coste_blando": 96.8558246828143,
       "preferencias": 90.0,
@@ -827,7 +1004,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -840,8 +1018,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.42453849990852177,
-      "segundos": 3.6210588000249118,
+      "segundos_al_detectar_factible": 0.42535839998163283,
+      "segundos": 3.641936300089583,
       "duras": 0,
       "coste_blando": 144.80968858131487,
       "preferencias": 138.0,
@@ -851,7 +1029,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -864,8 +1043,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.37463700002990663,
-      "segundos": 1.5914002999197692,
+      "segundos_al_detectar_factible": 0.3838833998888731,
+      "segundos": 1.6241148998960853,
       "duras": 0,
       "coste_blando": 111.18569780853518,
       "preferencias": 102.0,
@@ -875,7 +1054,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -888,8 +1068,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.37616179999895394,
-      "segundos": 3.2771316000726074,
+      "segundos_al_detectar_factible": 0.3839386999607086,
+      "segundos": 3.342736499849707,
       "duras": 0,
       "coste_blando": 134.35870818915802,
       "preferencias": 129.0,
@@ -899,7 +1079,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -912,8 +1093,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.4593714000657201,
-      "segundos": 1.5591690998990089,
+      "segundos_al_detectar_factible": 0.45656040008179843,
+      "segundos": 1.5607618999201804,
       "duras": 0,
       "coste_blando": 109.01384083044982,
       "preferencias": 99.0,
@@ -923,7 +1104,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -936,8 +1118,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.45525930006988347,
-      "segundos": 3.7744382000528276,
+      "segundos_al_detectar_factible": 0.45786890015006065,
+      "segundos": 3.69105780008249,
       "duras": 0,
       "coste_blando": 143.0968858131488,
       "preferencias": 135.0,
@@ -947,7 +1129,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -960,8 +1143,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.31294550001621246,
-      "segundos": 1.3206054999027401,
+      "segundos_al_detectar_factible": 0.2957685999572277,
+      "segundos": 1.303273299941793,
       "duras": 0,
       "coste_blando": 108.66205305651673,
       "preferencias": 102.0,
@@ -971,7 +1154,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -984,8 +1168,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.2957772999070585,
-      "segundos": 3.197734599933028,
+      "segundos_al_detectar_factible": 0.2976864001248032,
+      "segundos": 3.1978345001116395,
       "duras": 0,
       "coste_blando": 129.14532871972318,
       "preferencias": 123.0,
@@ -995,7 +1179,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -1008,8 +1193,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.44227520003914833,
-      "segundos": 1.8781221001408994,
+      "segundos_al_detectar_factible": 0.42863650014624,
+      "segundos": 1.8705243000295013,
       "duras": 0,
       "coste_blando": 117.4232987312572,
       "preferencias": 108.0,
@@ -1019,7 +1204,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_refuerzo",
@@ -1032,8 +1218,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.4275551000609994,
-      "segundos": 3.717306600185111,
+      "segundos_al_detectar_factible": 0.429709600051865,
+      "segundos": 3.811178400181234,
       "duras": 0,
       "coste_blando": 149.18569780853517,
       "preferencias": 144.0,
@@ -1043,7 +1229,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1057,7 +1244,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.6957575001288205,
+      "segundos": 4.115186899900436,
       "duras": 1,
       "coste_blando": 97.22952710495963,
       "preferencias": 90.0,
@@ -1076,7 +1263,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1090,7 +1278,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.890026699984446,
+      "segundos": 3.9937872998416424,
       "duras": 1,
       "coste_blando": 130.25951557093427,
       "preferencias": 123.0,
@@ -1109,7 +1297,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1123,7 +1312,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.713727799942717,
+      "segundos": 3.953589600045234,
       "duras": 1,
       "coste_blando": 112.95386389850057,
       "preferencias": 105.0,
@@ -1142,7 +1331,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1156,7 +1346,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.910733299795538,
+      "segundos": 4.051628000102937,
       "duras": 1,
       "coste_blando": 140.84544405997693,
       "preferencias": 135.0,
@@ -1175,7 +1365,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1189,7 +1380,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.665756299858913,
+      "segundos": 3.686972100054845,
       "duras": 1,
       "coste_blando": 104.4083044982699,
       "preferencias": 96.0,
@@ -1208,7 +1399,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1222,7 +1414,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.920640300028026,
+      "segundos": 3.9634998000692576,
       "duras": 1,
       "coste_blando": 143.5997693194925,
       "preferencias": 135.0,
@@ -1241,7 +1433,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1255,7 +1448,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.72434790013358,
+      "segundos": 3.731520199915394,
       "duras": 1,
       "coste_blando": 120.02652825836216,
       "preferencias": 111.0,
@@ -1274,7 +1467,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1288,7 +1482,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.9215301000513136,
+      "segundos": 3.8963581998832524,
       "duras": 1,
       "coste_blando": 133.19492502883506,
       "preferencias": 126.0,
@@ -1307,7 +1501,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1321,7 +1516,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.7780207998584956,
+      "segundos": 3.78414070000872,
       "duras": 1,
       "coste_blando": 99.00346020761246,
       "preferencias": 90.0,
@@ -1340,7 +1535,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "uci_con_baja",
@@ -1354,7 +1550,7 @@
       "primer_lote_factible": null,
       "candidatos_al_detectar_factible": null,
       "segundos_al_detectar_factible": null,
-      "segundos": 3.901361000025645,
+      "segundos": 3.955165599938482,
       "duras": 1,
       "coste_blando": 139.77854671280278,
       "preferencias": 132.0,
@@ -1373,7 +1569,8 @@
           "enfermero_id": null,
           "turno_id": "2026-10-08-renal-G12"
         }
-      ]
+      ],
+      "brecha_optimo_blando": null
     },
     {
       "escenario": "frontera_temporal",
@@ -1386,8 +1583,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.002297900151461363,
-      "segundos": 0.016600699862465262,
+      "segundos_al_detectar_factible": 0.0023938999511301517,
+      "segundos": 0.016816599993035197,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1397,7 +1594,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1410,8 +1608,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.0024531998205929995,
-      "segundos": 0.028970299987122416,
+      "segundos_al_detectar_factible": 0.0024798999074846506,
+      "segundos": 0.022795700002461672,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1421,7 +1619,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1434,8 +1633,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.0023906000424176455,
-      "segundos": 0.017119199968874454,
+      "segundos_al_detectar_factible": 0.0032787001691758633,
+      "segundos": 0.023681600112468004,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1445,7 +1644,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1458,8 +1658,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.0024272999726235867,
-      "segundos": 0.021319299936294556,
+      "segundos_al_detectar_factible": 0.0034286000300198793,
+      "segundos": 0.023207500111311674,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1469,7 +1669,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1482,8 +1683,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.002281300025060773,
-      "segundos": 0.016818299889564514,
+      "segundos_al_detectar_factible": 0.002252300037071109,
+      "segundos": 0.01730070007033646,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1493,7 +1694,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1506,8 +1708,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.002441100077703595,
-      "segundos": 0.021644400199875236,
+      "segundos_al_detectar_factible": 0.002553599886596203,
+      "segundos": 0.02218999993056059,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1517,7 +1719,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1530,8 +1733,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.00202669994905591,
-      "segundos": 0.017313200049102306,
+      "segundos_al_detectar_factible": 0.0021020998246967793,
+      "segundos": 0.01739119994454086,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1541,7 +1744,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1554,8 +1758,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.002366000087931752,
-      "segundos": 0.02131409989669919,
+      "segundos_al_detectar_factible": 0.0023757999297231436,
+      "segundos": 0.022112199803814292,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1565,7 +1769,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1578,8 +1783,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.0022601999808102846,
-      "segundos": 0.016557799885049462,
+      "segundos_al_detectar_factible": 0.002254800172522664,
+      "segundos": 0.016733899945393205,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1589,7 +1794,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     },
     {
       "escenario": "frontera_temporal",
@@ -1602,8 +1808,8 @@
       "alcanza_minimo": true,
       "primer_lote_factible": 0,
       "candidatos_al_detectar_factible": 10,
-      "segundos_al_detectar_factible": 0.002323100110515952,
-      "segundos": 0.021475099958479404,
+      "segundos_al_detectar_factible": 0.0023678999859839678,
+      "segundos": 0.022005500039085746,
       "duras": 0,
       "coste_blando": 0.375,
       "preferencias": 0.0,
@@ -1613,7 +1819,8 @@
       "vacantes": 0,
       "cobertura": 1.0,
       "vacantes_forzadas": [],
-      "diagnostico": []
+      "diagnostico": [],
+      "brecha_optimo_blando": 0.0
     }
   ]
 }

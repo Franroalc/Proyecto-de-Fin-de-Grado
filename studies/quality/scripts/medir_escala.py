@@ -67,7 +67,8 @@ def main():
         for semilla in SEMILLAS:
             fila = medir(dias, personas, cobertura, semilla, limite)
             filas.append(fila)
-            print(f"{dias} días, semilla {semilla}: {fila['estado']} en {fila['segundos_pared']:.2f} s",
+            print(f"{dias} días, {fila['plazas_dia']} plazas/día, semilla {semilla}: "
+                  f"{fila['estado']} en {fila['segundos_pared']:.2f} s",
                   flush=True)
     exportar(args.salida, "escala", filas, {"python": platform.python_version(), "sistema": platform.platform(),
                                            "limite_segundos_pared": limite, "semillas": SEMILLAS,

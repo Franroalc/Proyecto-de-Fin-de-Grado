@@ -10,8 +10,8 @@ from time import perf_counter
 from app.backend import ConfiguracionAG, algoritmo_genetico
 from app.backend.algorithm.operators import generar_poblacion
 from app.backend.domain.fitness import calcular_fitness
-from .escenarios import comprobar_frontera, escenarios
-from .metricas import RESULTADOS, diagnostico, estadistica, exportar, puntuar
+from .escenarios import comprobar_frontera, escenarios, optimo_frontera
+from .metricas import RESULTADOS, comparar_pares, diagnostico, estadistica, exportar, puntuar
 
 
 SEMILLAS = tuple(range(42, 47))
@@ -86,6 +86,7 @@ def main():
     args = parser.parse_args()
     filas = []
     instancias = {}
+    pares = {}
     for nombre, problema in escenarios():
         forzadas = [t.id for t in problema.puestos if not problema.candidatos_por_turno[t.id]]
         dominio_vacio = {
@@ -96,16 +97,26 @@ def main():
         instancias[nombre] = {"dias": (problema.fin - problema.inicio).days + 1,
                               "personas": len(problema.enfermeros), "plazas": len(problema.puestos),
                               "dominios_vacios": dominio_vacio}
+        optimo = None
         if nombre == "frontera_temporal":
             instancias[nombre]["comprobaciones"] = comprobar_frontera(problema)
+            instancias[nombre]["enumeracion"] = optimo_frontera(problema)
+            optimo = instancias[nombre]["enumeracion"]["coste_blando_optimo"]
+        claves = []
         for semilla in SEMILLAS:
-            filas.extend(comparar(nombre, problema, semilla, len(forzadas), forzadas))
+            pareja = list(comparar(nombre, problema, semilla, len(forzadas), forzadas))
+            for fila in pareja:
+                fila["brecha_optimo_blando"] = (
+                    fila["coste_blando"] - optimo if optimo is not None and fila["duras"] == 0 else None)
+            claves.append([(fila["duras"], fila["coste_blando"]) for fila in pareja])
+            filas.extend(pareja)
+        pares[nombre] = comparar_pares(claves)
     exportar(args.salida, "comparacion",
              [{k: v for k, v in fila.items() if k not in ("diagnostico", "vacantes_forzadas")}
               for fila in filas],
              {"python": platform.python_version(), "sistema": platform.platform(),
               "semillas": SEMILLAS, "configuracion": asdict(CONFIG), "instancias": instancias,
-              "resumen": resumir(filas), "ejecuciones": filas})
+              "resumen": resumir(filas), "comparaciones_pareadas": pares, "ejecuciones": filas})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2316 @@
+{
+  "python": "3.14.7",
+  "sistema": "Windows-11-10.0.26200-SP0",
+  "semillas": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "plazos_segundos": {
+    "equidad": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "uci_con_refuerzo": [
+      0.5,
+      1.5,
+      3.0
+    ]
+  },
+  "configuracion": {
+    "tam_poblacion": 10,
+    "generaciones": 1000,
+    "prob_cruce": 0.85,
+    "prob_mutacion": 0.08,
+    "elitismo": 2,
+    "tam_torneo": 3,
+    "paciencia": 1001,
+    "semilla": null,
+    "reparacion": "adaptativa"
+  },
+  "resumen": [
+    {
+      "escenario": "equidad",
+      "plazo_segundos": 0.05,
+      "semillas": 15,
+      "genetico": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 19.066666666666666,
+          "desviacion_muestral": 2.8149262021959873,
+          "minimo": 18,
+          "maximo": 26
+        },
+        "coste_blando_factibles": {
+          "media": 50.762962962962966,
+          "desviacion_muestral": 3.77361562657345,
+          "minimo": 44.80555555555556,
+          "maximo": 57.44444444444444
+        }
+      },
+      "construccion": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 21.6,
+          "desviacion_muestral": 1.2983506020002016,
+          "minimo": 19,
+          "maximo": 24
+        },
+        "coste_blando_factibles": {
+          "media": 51.11296296296296,
+          "desviacion_muestral": 5.386919402281643,
+          "minimo": 34.75,
+          "maximo": 57.44444444444444
+        }
+      },
+      "pares_evaluables": 15,
+      "victorias_ag": 7,
+      "empates": 4,
+      "victorias_construccion": 4,
+      "pares_con_igual_h": 15,
+      "delta_b_ag_menos_construccion": {
+        "media": -0.3500000000000005,
+        "desviacion_muestral": 3.998508871096806,
+        "minimo": -5.972222222222221,
+        "maximo": 10.055555555555557
+      }
+    },
+    {
+      "escenario": "equidad",
+      "plazo_segundos": 0.15,
+      "semillas": 15,
+      "genetico": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 78.8,
+          "desviacion_muestral": 4.05674042269688,
+          "minimo": 74,
+          "maximo": 82
+        },
+        "coste_blando_factibles": {
+          "media": 38.43703703703704,
+          "desviacion_muestral": 3.8355104621920857,
+          "minimo": 30.805555555555557,
+          "maximo": 43.583333333333336
+        }
+      },
+      "construccion": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 66.86666666666666,
+          "desviacion_muestral": 3.0441200151548995,
+          "minimo": 61,
+          "maximo": 72
+        },
+        "coste_blando_factibles": {
+          "media": 47.75,
+          "desviacion_muestral": 4.004200285881471,
+          "minimo": 34.75,
+          "maximo": 53.47222222222222
+        }
+      },
+      "pares_evaluables": 15,
+      "victorias_ag": 14,
+      "empates": 0,
+      "victorias_construccion": 1,
+      "pares_con_igual_h": 15,
+      "delta_b_ag_menos_construccion": {
+        "media": -9.312962962962962,
+        "desviacion_muestral": 5.15212224327426,
+        "minimo": -16.611111111111107,
+        "maximo": 4.0
+      }
+    },
+    {
+      "escenario": "equidad",
+      "plazo_segundos": 0.3,
+      "semillas": 15,
+      "genetico": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 165.2,
+          "desviacion_muestral": 4.05674042269688,
+          "minimo": 162,
+          "maximo": 170
+        },
+        "coste_blando_factibles": {
+          "media": 29.52962962962963,
+          "desviacion_muestral": 3.9507057764008753,
+          "minimo": 20.75,
+          "maximo": 35.44444444444444
+        }
+      },
+      "construccion": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 133.93333333333334,
+          "desviacion_muestral": 5.637459745395295,
+          "minimo": 121,
+          "maximo": 143
+        },
+        "coste_blando_factibles": {
+          "media": 46.818518518518516,
+          "desviacion_muestral": 3.5164464101807567,
+          "minimo": 34.75,
+          "maximo": 48.94444444444444
+        }
+      },
+      "pares_evaluables": 15,
+      "victorias_ag": 14,
+      "empates": 0,
+      "victorias_construccion": 1,
+      "pares_con_igual_h": 15,
+      "delta_b_ag_menos_construccion": {
+        "media": -17.288888888888888,
+        "desviacion_muestral": 6.058647455885596,
+        "minimo": -26.666666666666664,
+        "maximo": 0.0833333333333357
+      }
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "plazo_segundos": 0.5,
+      "semillas": 15,
+      "genetico": {
+        "con_resultado": 13,
+        "factibles": 13,
+        "candidatos_con_puntuacion": {
+          "media": 10.266666666666667,
+          "desviacion_muestral": 5.2842983946603095,
+          "minimo": 0,
+          "maximo": 18
+        },
+        "coste_blando_factibles": {
+          "media": 149.15553189601633,
+          "desviacion_muestral": 13.518896661592823,
+          "minimo": 118.03229527104959,
+          "maximo": 167.91003460207614
+        }
+      },
+      "construccion": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 11.666666666666666,
+          "desviacion_muestral": 1.2344267996967353,
+          "minimo": 10,
+          "maximo": 14
+        },
+        "coste_blando_factibles": {
+          "media": 153.09296424452134,
+          "desviacion_muestral": 10.992989659221212,
+          "minimo": 132.52133794694348,
+          "maximo": 175.46020761245674
+        }
+      },
+      "pares_evaluables": 13,
+      "victorias_ag": 3,
+      "empates": 9,
+      "victorias_construccion": 1,
+      "pares_con_igual_h": 13,
+      "delta_b_ag_menos_construccion": {
+        "media": -4.457545914293316,
+        "desviacion_muestral": 10.746167068450161,
+        "minimo": -37.44636678200693,
+        "maximo": 1.1741637831603384
+      }
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "plazo_segundos": 1.5,
+      "semillas": 15,
+      "genetico": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 71.86666666666666,
+          "desviacion_muestral": 19.234888936018123,
+          "minimo": 34,
+          "maximo": 106
+        },
+        "coste_blando_factibles": {
+          "media": 116.33633217993079,
+          "desviacion_muestral": 14.394550937191887,
+          "minimo": 87.8246828143022,
+          "maximo": 136.6632064590542
+        }
+      },
+      "construccion": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 35.8,
+          "desviacion_muestral": 3.468223093829379,
+          "minimo": 27,
+          "maximo": 40
+        },
+        "coste_blando_factibles": {
+          "media": 140.06881968473664,
+          "desviacion_muestral": 6.666839513265621,
+          "minimo": 130.64475201845445,
+          "maximo": 151.52941176470588
+        }
+      },
+      "pares_evaluables": 15,
+      "victorias_ag": 14,
+      "empates": 0,
+      "victorias_construccion": 1,
+      "pares_con_igual_h": 15,
+      "delta_b_ag_menos_construccion": {
+        "media": -23.732487504805842,
+        "desviacion_muestral": 19.175636743511493,
+        "minimo": -63.70472895040369,
+        "maximo": 6.018454440599754
+      }
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "plazo_segundos": 3.0,
+      "semillas": 15,
+      "genetico": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 166.26666666666668,
+          "desviacion_muestral": 29.605662264087897,
+          "minimo": 90,
+          "maximo": 202
+        },
+        "coste_blando_factibles": {
+          "media": 93.08066128412149,
+          "desviacion_muestral": 8.51129551898706,
+          "minimo": 77.79469434832757,
+          "maximo": 104.86735870818916
+        }
+      },
+      "construccion": {
+        "con_resultado": 15,
+        "factibles": 15,
+        "candidatos_con_puntuacion": {
+          "media": 70,
+          "desviacion_muestral": 6.447590912226719,
+          "minimo": 52,
+          "maximo": 76
+        },
+        "coste_blando_factibles": {
+          "media": 138.54940407535562,
+          "desviacion_muestral": 6.83918005565275,
+          "minimo": 130.55017301038063,
+          "maximo": 151.52941176470588
+        }
+      },
+      "pares_evaluables": 15,
+      "victorias_ag": 15,
+      "empates": 0,
+      "victorias_construccion": 0,
+      "pares_con_igual_h": 15,
+      "delta_b_ag_menos_construccion": {
+        "media": -45.46874279123414,
+        "desviacion_muestral": 14.515309423291232,
+        "minimo": -71.49826989619376,
+        "maximo": -26.60438292964244
+      }
+    }
+  ],
+  "ejecuciones": [
+    {
+      "escenario": "equidad",
+      "semilla": 101,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.03874910017475486,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 50.27777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 101,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.0483863998670131,
+      "candidatos_con_puntuacion": 21,
+      "duras": 0,
+      "coste_blando": 48.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 101,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.138574100099504,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 40.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 101,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14907879987731576,
+      "candidatos_con_puntuacion": 69,
+      "duras": 0,
+      "coste_blando": 48.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 101,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29879830009303987,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 32.13888888888889
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 101,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2984259999357164,
+      "candidatos_con_puntuacion": 140,
+      "duras": 0,
+      "coste_blando": 48.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 102,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.049012199975550175,
+      "candidatos_con_puntuacion": 22,
+      "duras": 0,
+      "coste_blando": 49.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 102,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.036906100111082196,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 46.27777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 102,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.1498222998343408,
+      "candidatos_con_puntuacion": 70,
+      "duras": 0,
+      "coste_blando": 49.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 102,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.13856719993054867,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 35.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 102,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29885989986360073,
+      "candidatos_con_puntuacion": 139,
+      "duras": 0,
+      "coste_blando": 47.638888888888886
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 102,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2912997000385076,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 31.38888888888889
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 103,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.035144400084391236,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 45.583333333333336
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 103,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.049296199809759855,
+      "candidatos_con_puntuacion": 24,
+      "duras": 0,
+      "coste_blando": 50.27777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 103,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14866200019605458,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 42.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 103,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.149134999839589,
+      "candidatos_con_puntuacion": 72,
+      "duras": 0,
+      "coste_blando": 47.47222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 103,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2971557001583278,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 30.083333333333332
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 103,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2989729999098927,
+      "candidatos_con_puntuacion": 143,
+      "duras": 0,
+      "coste_blando": 47.47222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 104,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.0488410999532789,
+      "candidatos_con_puntuacion": 21,
+      "duras": 0,
+      "coste_blando": 34.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 104,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.04923720005899668,
+      "candidatos_con_puntuacion": 26,
+      "duras": 0,
+      "coste_blando": 44.80555555555556
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 104,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14982690010219812,
+      "candidatos_con_puntuacion": 69,
+      "duras": 0,
+      "coste_blando": 34.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 104,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14222790021449327,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 38.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 104,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29909850005060434,
+      "candidatos_con_puntuacion": 138,
+      "duras": 0,
+      "coste_blando": 34.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 104,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2907685001846403,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 34.833333333333336
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 105,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.03650950011797249,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 57.416666666666664
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 105,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.04922749986872077,
+      "candidatos_con_puntuacion": 23,
+      "duras": 0,
+      "coste_blando": 52.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 105,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14550040010362864,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 42.72222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 105,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14887799997814,
+      "candidatos_con_puntuacion": 67,
+      "duras": 0,
+      "coste_blando": 48.25
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 105,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.28637260012328625,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 33.388888888888886
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 105,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2975230000447482,
+      "candidatos_con_puntuacion": 136,
+      "duras": 0,
+      "coste_blando": 48.25
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 106,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.04913969989866018,
+      "candidatos_con_puntuacion": 23,
+      "duras": 0,
+      "coste_blando": 48.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 106,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.0358200001064688,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 48.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 106,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14733669999986887,
+      "candidatos_con_puntuacion": 66,
+      "duras": 0,
+      "coste_blando": 46.13888888888889
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 106,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14899940020404756,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 38.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 106,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29791179997846484,
+      "candidatos_con_puntuacion": 132,
+      "duras": 0,
+      "coste_blando": 46.13888888888889
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 106,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.28921720013022423,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 26.77777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 107,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.03638090007007122,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 51.47222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 107,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.04801689996384084,
+      "candidatos_con_puntuacion": 21,
+      "duras": 0,
+      "coste_blando": 57.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 107,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.1457544001750648,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 43.583333333333336
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 107,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.1489339000545442,
+      "candidatos_con_puntuacion": 65,
+      "duras": 0,
+      "coste_blando": 49.416666666666664
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 107,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2971667000092566,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 35.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 107,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2985843999776989,
+      "candidatos_con_puntuacion": 126,
+      "duras": 0,
+      "coste_blando": 46.083333333333336
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 108,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.04882610007189214,
+      "candidatos_con_puntuacion": 21,
+      "duras": 0,
+      "coste_blando": 54.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 108,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.048452300019562244,
+      "candidatos_con_puntuacion": 26,
+      "duras": 0,
+      "coste_blando": 52.94444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 108,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14971860009245574,
+      "candidatos_con_puntuacion": 67,
+      "duras": 0,
+      "coste_blando": 48.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 108,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14913500007241964,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 38.22222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 108,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29837259999476373,
+      "candidatos_con_puntuacion": 134,
+      "duras": 0,
+      "coste_blando": 48.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 108,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.29922819999046624,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 29.47222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 109,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.03903570002876222,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 57.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 109,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.04951709997840226,
+      "candidatos_con_puntuacion": 19,
+      "duras": 0,
+      "coste_blando": 57.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 109,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.1383420000784099,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 38.27777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 109,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14982590009458363,
+      "candidatos_con_puntuacion": 63,
+      "duras": 0,
+      "coste_blando": 50.27777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 109,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2911172001622617,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 28.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 109,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.29949200013652444,
+      "candidatos_con_puntuacion": 132,
+      "duras": 0,
+      "coste_blando": 46.13888888888889
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 110,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.049424699973315,
+      "candidatos_con_puntuacion": 21,
+      "duras": 0,
+      "coste_blando": 52.77777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 110,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.03720010002143681,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 51.416666666666664
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 110,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14851899980567396,
+      "candidatos_con_puntuacion": 65,
+      "duras": 0,
+      "coste_blando": 48.80555555555556
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 110,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.13860619999468327,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 34.083333333333336
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 110,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29799110000021756,
+      "candidatos_con_puntuacion": 131,
+      "duras": 0,
+      "coste_blando": 48.80555555555556
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 110,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.29277399997226894,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 27.416666666666668
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 111,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.037374299950897694,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 50.27777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 111,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.04814209998585284,
+      "candidatos_con_puntuacion": 21,
+      "duras": 0,
+      "coste_blando": 53.5
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 111,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14958940003998578,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 41.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 111,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.1490733998361975,
+      "candidatos_con_puntuacion": 68,
+      "duras": 0,
+      "coste_blando": 48.94444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 111,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2978376999963075,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 28.77777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 111,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.29766769986599684,
+      "candidatos_con_puntuacion": 136,
+      "duras": 0,
+      "coste_blando": 48.94444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 112,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.04853739985264838,
+      "candidatos_con_puntuacion": 23,
+      "duras": 0,
+      "coste_blando": 53.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 112,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.03443420003168285,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 53.44444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 112,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14933429984375834,
+      "candidatos_con_puntuacion": 71,
+      "duras": 0,
+      "coste_blando": 47.416666666666664
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 112,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.1492103999480605,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 30.805555555555557
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 112,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2981910000089556,
+      "candidatos_con_puntuacion": 138,
+      "duras": 0,
+      "coste_blando": 47.416666666666664
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 112,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2873949999921024,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 20.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 113,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.036368099972605705,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 52.77777777777778
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 113,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.048157399985939264,
+      "candidatos_con_puntuacion": 22,
+      "duras": 0,
+      "coste_blando": 52.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 113,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.14385610003955662,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 38.75
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 113,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14900869992561638,
+      "candidatos_con_puntuacion": 66,
+      "duras": 0,
+      "coste_blando": 48.888888888888886
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 113,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.29669800004921854,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 32.05555555555556
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 113,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2984814001247287,
+      "candidatos_con_puntuacion": 131,
+      "duras": 0,
+      "coste_blando": 48.888888888888886
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 114,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.04893429996445775,
+      "candidatos_con_puntuacion": 20,
+      "duras": 0,
+      "coste_blando": 48.94444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 114,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.044426799984648824,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 48.94444444444444
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 114,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.1484456998296082,
+      "candidatos_con_puntuacion": 64,
+      "duras": 0,
+      "coste_blando": 46.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 114,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.1422768000047654,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 32.083333333333336
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 114,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2981133998837322,
+      "candidatos_con_puntuacion": 132,
+      "duras": 0,
+      "coste_blando": 46.111111111111114
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 114,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.29909879993647337,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 24.11111111111111
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 115,
+      "plazo_segundos": 0.05,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.036637499928474426,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 50.25
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 115,
+      "plazo_segundos": 0.05,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.04861060017719865,
+      "candidatos_con_puntuacion": 22,
+      "duras": 0,
+      "coste_blando": 53.47222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 115,
+      "plazo_segundos": 0.15,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.13777099992148578,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 41.416666666666664
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 115,
+      "plazo_segundos": 0.15,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.14785190019756556,
+      "candidatos_con_puntuacion": 61,
+      "duras": 0,
+      "coste_blando": 53.47222222222222
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 115,
+      "plazo_segundos": 0.3,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.2917911000549793,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 27.555555555555557
+    },
+    {
+      "escenario": "equidad",
+      "semilla": 115,
+      "plazo_segundos": 0.3,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.2993775000795722,
+      "candidatos_con_puntuacion": 121,
+      "duras": 0,
+      "coste_blando": 48.77777777777778
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 101,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4749853000976145,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 118.03229527104959
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 101,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4610513001680374,
+      "candidatos_con_puntuacion": 12,
+      "duras": 0,
+      "coste_blando": 155.47866205305652
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 101,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4353207999374717,
+      "candidatos_con_puntuacion": 82,
+      "duras": 0,
+      "coste_blando": 87.8246828143022
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 101,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4909181001130491,
+      "candidatos_con_puntuacion": 40,
+      "duras": 0,
+      "coste_blando": 151.52941176470588
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 101,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9441496001090854,
+      "candidatos_con_puntuacion": 186,
+      "duras": 0,
+      "coste_blando": 82.14071510957324
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 101,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.989667800022289,
+      "candidatos_con_puntuacion": 76,
+      "duras": 0,
+      "coste_blando": 151.52941176470588
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 102,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.48444619984366,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 145.42099192618224
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 102,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": null,
+      "candidatos_con_puntuacion": 0,
+      "duras": null,
+      "coste_blando": null
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 102,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4643522999249399,
+      "candidatos_con_puntuacion": 27,
+      "duras": 0,
+      "coste_blando": 131.4717416378316
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 102,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.309976699994877,
+      "candidatos_con_puntuacion": 34,
+      "duras": 0,
+      "coste_blando": 126.1833910034602
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 102,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9838494998402894,
+      "candidatos_con_puntuacion": 52,
+      "duras": 0,
+      "coste_blando": 131.4717416378316
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 102,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.7341076999437064,
+      "candidatos_con_puntuacion": 90,
+      "duras": 0,
+      "coste_blando": 104.86735870818916
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 103,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4370458999183029,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 153.19377162629758
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 103,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4496233998797834,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 153.19377162629758
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 103,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4885217000264674,
+      "candidatos_con_puntuacion": 58,
+      "duras": 0,
+      "coste_blando": 130.04267589388698
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 103,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4867293999996036,
+      "candidatos_con_puntuacion": 36,
+      "duras": 0,
+      "coste_blando": 139.02883506343713
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 103,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9469159999862313,
+      "candidatos_con_puntuacion": 154,
+      "duras": 0,
+      "coste_blando": 95.49826989619378
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 103,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.957201800076291,
+      "candidatos_con_puntuacion": 64,
+      "duras": 0,
+      "coste_blando": 139.02883506343713
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 104,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4895695000886917,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 154.00346020761245
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 104,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": null,
+      "candidatos_con_puntuacion": 0,
+      "duras": null,
+      "coste_blando": null
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 104,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4631008000578731,
+      "candidatos_con_puntuacion": 34,
+      "duras": 0,
+      "coste_blando": 145.51557093425606
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 104,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.3130624000914395,
+      "candidatos_con_puntuacion": 50,
+      "duras": 0,
+      "coste_blando": 127.77854671280276
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 104,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9940770000685006,
+      "candidatos_con_puntuacion": 68,
+      "duras": 0,
+      "coste_blando": 130.55017301038063
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 104,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.932786399964243,
+      "candidatos_con_puntuacion": 138,
+      "duras": 0,
+      "coste_blando": 96.3679354094579
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 105,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4804297999944538,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 159.96885813148788
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 105,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.478445400018245,
+      "candidatos_con_puntuacion": 11,
+      "duras": 0,
+      "coste_blando": 159.96885813148788
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 105,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.39357820013538,
+      "candidatos_con_puntuacion": 58,
+      "duras": 0,
+      "coste_blando": 136.6632064590542
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 105,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4595162000041455,
+      "candidatos_con_puntuacion": 36,
+      "duras": 0,
+      "coste_blando": 130.64475201845445
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 105,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9096009000204504,
+      "candidatos_con_puntuacion": 130,
+      "duras": 0,
+      "coste_blando": 97.86159169550173
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 105,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.9797680000774562,
+      "candidatos_con_puntuacion": 70,
+      "duras": 0,
+      "coste_blando": 130.64475201845445
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 106,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4977363001089543,
+      "candidatos_con_puntuacion": 13,
+      "duras": 0,
+      "coste_blando": 132.52133794694348
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 106,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4364114999771118,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 132.52133794694348
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 106,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4982370000798255,
+      "candidatos_con_puntuacion": 40,
+      "duras": 0,
+      "coste_blando": 132.52133794694348
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 106,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.415066999848932,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 124.25951557093425
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 106,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.997581300092861,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 132.52133794694348
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 106,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.940292099956423,
+      "candidatos_con_puntuacion": 186,
+      "duras": 0,
+      "coste_blando": 96.52710495963092
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 107,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.42104919999837875,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 151.04498269896195
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 107,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.48512149997986853,
+      "candidatos_con_puntuacion": 11,
+      "duras": 0,
+      "coste_blando": 151.04498269896195
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 107,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.2832061999943107,
+      "candidatos_con_puntuacion": 66,
+      "duras": 0,
+      "coste_blando": 110.29296424452134
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 107,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4590434001293033,
+      "candidatos_con_puntuacion": 32,
+      "duras": 0,
+      "coste_blando": 132.59515570934255
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 107,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9542026000563055,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 101.75893886966551
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 107,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.9546391000039876,
+      "candidatos_con_puntuacion": 64,
+      "duras": 0,
+      "coste_blando": 132.59515570934255
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 108,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.45975939999334514,
+      "candidatos_con_puntuacion": 12,
+      "duras": 0,
+      "coste_blando": 175.46020761245674
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 108,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.474608400138095,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 162.95847750865053
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 108,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.477987099904567,
+      "candidatos_con_puntuacion": 35,
+      "duras": 0,
+      "coste_blando": 142.01730103806227
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 108,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.360991399968043,
+      "candidatos_con_puntuacion": 66,
+      "duras": 0,
+      "coste_blando": 112.32179930795847
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 108,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.95240019983612,
+      "candidatos_con_puntuacion": 67,
+      "duras": 0,
+      "coste_blando": 142.01730103806227
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 108,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.9722665001172572,
+      "candidatos_con_puntuacion": 186,
+      "duras": 0,
+      "coste_blando": 90.79584775086505
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 109,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.3826280999928713,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 167.91003460207614
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 109,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4771560002118349,
+      "candidatos_con_puntuacion": 12,
+      "duras": 0,
+      "coste_blando": 167.91003460207614
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 109,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.2761297000106424,
+      "candidatos_con_puntuacion": 66,
+      "duras": 0,
+      "coste_blando": 133.98615916955018
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 109,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.486105800140649,
+      "candidatos_con_puntuacion": 38,
+      "duras": 0,
+      "coste_blando": 136.7923875432526
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 109,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.920639199903235,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 93.83044982698962
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 109,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.9962287000380456,
+      "candidatos_con_puntuacion": 75,
+      "duras": 0,
+      "coste_blando": 134.560553633218
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 110,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4988953999709338,
+      "candidatos_con_puntuacion": 13,
+      "duras": 0,
+      "coste_blando": 161.65397923875432
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 110,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4963644000235945,
+      "candidatos_con_puntuacion": 18,
+      "duras": 0,
+      "coste_blando": 152.479815455594
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 110,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4863219999242574,
+      "candidatos_con_puntuacion": 39,
+      "duras": 0,
+      "coste_blando": 143.39792387543253
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 110,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.430172799853608,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 107.38062283737024
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 110,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9714359999634326,
+      "candidatos_con_puntuacion": 75,
+      "duras": 0,
+      "coste_blando": 141.2560553633218
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 110,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.936431600013748,
+      "candidatos_con_puntuacion": 170,
+      "duras": 0,
+      "coste_blando": 97.14186851211073
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 111,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4740483998320997,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 151.19031141868513
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 111,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.47742939996533096,
+      "candidatos_con_puntuacion": 11,
+      "duras": 0,
+      "coste_blando": 151.19031141868513
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 111,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4617590999696404,
+      "candidatos_con_puntuacion": 106,
+      "duras": 0,
+      "coste_blando": 101.23529411764706
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 111,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.489082499872893,
+      "candidatos_con_puntuacion": 38,
+      "duras": 0,
+      "coste_blando": 149.29296424452133
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 111,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9223950998857617,
+      "candidatos_con_puntuacion": 194,
+      "duras": 0,
+      "coste_blando": 77.79469434832757
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 111,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.9710341000463814,
+      "candidatos_con_puntuacion": 72,
+      "duras": 0,
+      "coste_blando": 149.29296424452133
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 112,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4755792000796646,
+      "candidatos_con_puntuacion": 12,
+      "duras": 0,
+      "coste_blando": 158.82468281430218
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 112,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.37739209993742406,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 159.99884659746252
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 112,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.4836769001558423,
+      "candidatos_con_puntuacion": 36,
+      "duras": 0,
+      "coste_blando": 136.50173010380624
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 112,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4847735001239926,
+      "candidatos_con_puntuacion": 106,
+      "duras": 0,
+      "coste_blando": 110.61476355247981
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 112,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.981305800145492,
+      "candidatos_con_puntuacion": 75,
+      "duras": 0,
+      "coste_blando": 136.50173010380624
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 112,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.8595054999459535,
+      "candidatos_con_puntuacion": 202,
+      "duras": 0,
+      "coste_blando": 94.01960784313725
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 113,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.35830279998481274,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 139.84313725490196
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 113,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4962922998238355,
+      "candidatos_con_puntuacion": 14,
+      "duras": 0,
+      "coste_blando": 139.84313725490196
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 113,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.451896500075236,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 122.22145328719724
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 113,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4661053000018,
+      "candidatos_con_puntuacion": 32,
+      "duras": 0,
+      "coste_blando": 139.84313725490196
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 113,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.98841720004566,
+      "candidatos_con_puntuacion": 162,
+      "duras": 0,
+      "coste_blando": 103.62629757785467
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 113,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.969121200032532,
+      "candidatos_con_puntuacion": 69,
+      "duras": 0,
+      "coste_blando": 139.84313725490196
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 114,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.47300569992512465,
+      "candidatos_con_puntuacion": 13,
+      "duras": 0,
+      "coste_blando": 142.32410611303345
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 114,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.36391950002871454,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 142.32410611303345
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 114,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.478609299985692,
+      "candidatos_con_puntuacion": 37,
+      "duras": 0,
+      "coste_blando": 142.32410611303345
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 114,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4737515000160784,
+      "candidatos_con_puntuacion": 90,
+      "duras": 0,
+      "coste_blando": 95.14994232987313
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 114,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.9569786000065506,
+      "candidatos_con_puntuacion": 75,
+      "duras": 0,
+      "coste_blando": 138.8719723183391
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 114,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.95796180004254,
+      "candidatos_con_puntuacion": 194,
+      "duras": 0,
+      "coste_blando": 84.71280276816609
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 115,
+      "plazo_segundos": 0.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 0.4187823999673128,
+      "candidatos_con_puntuacion": 10,
+      "duras": 0,
+      "coste_blando": 147.55594002306805
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 115,
+      "plazo_segundos": 0.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 0.4626718999352306,
+      "candidatos_con_puntuacion": 11,
+      "duras": 0,
+      "coste_blando": 147.55594002306805
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 115,
+      "plazo_segundos": 1.5,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 1.495074399979785,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 119.08996539792388
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 115,
+      "plazo_segundos": 1.5,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 1.4550189999863505,
+      "candidatos_con_puntuacion": 37,
+      "duras": 0,
+      "coste_blando": 147.55594002306805
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 115,
+      "plazo_segundos": 3.0,
+      "metodo": "genetico",
+      "orden": 1,
+      "ultimo_hito_segundos": 2.970768600003794,
+      "candidatos_con_puntuacion": 178,
+      "duras": 0,
+      "coste_blando": 79.26643598615917
+    },
+    {
+      "escenario": "uci_con_refuerzo",
+      "semilla": 115,
+      "plazo_segundos": 3.0,
+      "metodo": "construccion",
+      "orden": 2,
+      "ultimo_hito_segundos": 2.9696803998667747,
+      "candidatos_con_puntuacion": 74,
+      "duras": 0,
+      "coste_blando": 147.55594002306805
+    }
+  ]
+}

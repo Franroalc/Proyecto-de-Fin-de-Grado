@@ -6,7 +6,7 @@ from app.backend.domain.models import (AsignacionHistorica, Ausencia, Contrato, 
 
 
 # Días, profesionales y plazas en cada uno de los tres turnos diarios.
-CASOS = ((7, 12, 2), (30, 24, 3), (365, 36, 4))
+CASOS = ((7, 12, 2), (30, 24, 3), (30, 24, 5), (365, 36, 4))
 TURNOS = ((TipoTurno.MANANA, time(6)), (TipoTurno.TARDE, time(14)), (TipoTurno.NOCHE, time(22)))
 
 
