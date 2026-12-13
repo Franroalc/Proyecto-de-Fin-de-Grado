@@ -1,6 +1,6 @@
 \babel@toc {spanish}{}\relax 
 \contentsline {section}{Índice de tablas}{IV}{chapter*.3}%
-\contentsline {section}{\'{I}ndice de figuras}{IV}{chapter*.3}%
+\contentsline {section}{\'{I}ndice de figuras}{V}{chapter*.3}%
 \contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Problema y motivación}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Objetivos}{1}{section.1.2}%
@@ -52,3 +52,4 @@
 \contentsline {section}{\numberline {B.1}Formato de entrada}{27}{section.Alph2.1}%
 \contentsline {section}{\numberline {B.2}Contrato HTTP y salida}{27}{section.Alph2.2}%
 \contentsline {section}{\numberline {B.3}Reproducción de la verificación y la batería}{28}{section.Alph2.3}%
+\contentsline {section}{\numberline {B.4}Reproducción de los experimentos de calidad}{29}{section.Alph2.4}%

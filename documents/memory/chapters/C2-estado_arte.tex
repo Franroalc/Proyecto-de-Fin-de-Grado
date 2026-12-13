@@ -1,42 +1,150 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
-\chapter{Estado del arte}
+\chapter{Estado del arte y fundamentos}
 \label{C:estado_arte}
 
-\section{Planificación de personal de enfermería}
+\section{Del cuadrante a un problema de optimización}
 
-El problema de planificación de turnos de enfermería consiste en asignar turnos a profesionales a lo largo de un horizonte bajo restricciones de cobertura y de asignación individual. Su dificultad depende de las reglas concretas. Den Hartog, Hoogeveen y van der Zanden demuestran NP-dificultad en sentido fuerte para una variante que combina cobertura, peticiones de días libres y secuencias prohibidas de longitud dos, incluso con tres tipos de turno de trabajo~\cite{denHartog2023}. En Turnia, si hay \(n\) profesionales y \(L\) plazas, el cromosoma permite \((n+1)^L\) combinaciones antes de evaluar restricciones. El término adicional representa una vacante. Esta cuenta describe el espacio de representación del prototipo y explica el coste de enumerarlo.
+En planificación de enfermería, una \emph{instancia} describe un problema concreto mediante la plantilla, el horizonte de fechas, la demanda y las reglas aplicables. Esta representación permite que distintas unidades utilicen la misma aplicación con sus propios datos. Burke et al.~\cite{burke2004} documentan la diversidad de reglas, objetivos y métodos de planificación hospitalaria. De ahí que convenga interpretar los resultados de cada estudio en relación con su formulación y con las instancias en las que se evaluó.
 
-La segunda competición internacional de planificación de enfermería (INRC-II) organiza el problema en etapas semanales. La información acumulada se transfiere entre semanas para evaluar restricciones que afectan a los límites del horizonte~\cite{ceschia2015}. Turnia adopta una idea afín al recibir asignaciones anteriores como historial fijo. Su contrato admite fechas y horas de inicio explícitas, lo que permite computar una guardia en los distintos períodos naturales que atraviesa.
+La planificación es \emph{combinatoria} porque para cada plaza elegimos entre un conjunto discreto de opciones: asignarla a una persona o dejarla vacante. Con \(n\) profesionales y \(L\) plazas distinguibles, la representación directa de Turnia admite \((n+1)^L\) vectores antes de aplicar las restricciones. Con 12 personas y 42 plazas, como en la instancia de equidad, obtenemos \(13^{42} \approx 6{,}1 \times 10^{46}\) vectores. La cuenta incluye combinaciones inviables, como asignaciones simultáneas a un mismo profesional y asignaciones a personas ausentes, y puede incluir permutaciones de las mismas personas entre plazas equivalentes. Su magnitud muestra el coste de enumerar todos los candidatos y motiva el uso de una búsqueda que aproveche la estructura del problema.
 
-\section{Programación entera y métodos híbridos}
+Den Hartog et al.~\cite{denHartog2023} demuestran la NP-dificultad en sentido fuerte de una variante con cobertura, peticiones de días libres y secuencias prohibidas de longitud dos. En la formulación de Turnia, la combinación de competencias, disponibilidad y restricciones temporales hace que cada asignación condicione las demás. Por ejemplo, asignar una noche a una persona que reúne las condiciones de muchas plazas puede descartar varias de esas opciones y alterar el reparto de carga. Aprovechar estas dependencias permite concentrar el esfuerzo de búsqueda en las opciones más prometedoras.
 
-La programación entera permite formular la asignación con variables binarias y expresar como restricciones la cobertura y las incompatibilidades. Mischek y Musliu estudian extensiones de programación entera para INRC-II que tienen en cuenta las consecuencias de una decisión semanal sobre las etapas siguientes~\cite{mischek2019}. Un modelo exacto de la instancia de Turnia sería una referencia para obtener cotas o certificar el óptimo en casos pequeños. Su implementación exigiría trasladar al modelo las reglas temporales y reproducir el coste del evaluador para que la comparación utilizase el mismo criterio.
+\subsection{Factibilidad, calidad y horizonte}
 
-Los métodos evolutivos mantienen varias propuestas simultáneamente y modifican sus asignaciones mediante operadores aleatorios. En planificación de enfermería, Abayomi-Alli et al. combinan operadores genéticos y memoria tabú en un caso hospitalario~\cite{abayomi2022}. La memoria tabú permite condicionar el recorrido de la búsqueda con información sobre decisiones anteriores. Turnia conserva los mejores individuos de cada generación y utiliza una reparación constructiva que comprueba la compatibilidad de las asignaciones heredadas. Su estado evolutivo consiste en la población actual y la traza del mejor valor por generación.
+Organizamos la evaluación en torno a la factibilidad y la calidad. En primer lugar comprobamos las condiciones obligatorias, como las competencias exigidas por una plaza y el descanso entre turnos consecutivos. A continuación valoramos las preferencias y el reparto de jornadas, noches y festivos, que permiten distinguir soluciones factibles con puntuaciones diferentes. Esta jerarquía también resulta útil cuando la demanda y las reglas de una instancia impiden alcanzar la cobertura completa, porque permite ordenar e interpretar las propuestas parciales.
 
-Wang et al. combinan una construcción voraz acotada, programación entera y un algoritmo genético local con codificación dinámica~\cite{wang2023}. Su evaluación usa instancias ORTEC y compara métodos sobre el mismo banco de pruebas. En nuestro caso, comparamos la búsqueda genética con la construcción repetida de cuadrantes desde cero para estudiar el efecto de combinar y modificar soluciones frente a invertir el presupuesto en nuevas construcciones.
+El horizonte delimita las fechas en que comienzan las nuevas asignaciones. La segunda competición internacional de planificación de turnos de enfermería (\emph{Second International Nurse Rostering Competition}, INRC-II) propuso un problema que se resuelve semana a semana~\cite{ceschia2015}. Al cerrar cada semana se actualiza un historial con el último tipo de turno de cada profesional, sus rachas y recuentos como el total de fines de semana trabajados. Esos datos pasan a la semana siguiente y permiten comprobar, por ejemplo, si su primer turno prolonga una racha de días trabajados.
 
-\section{Herramientas y transferencia al proyecto}
+En Turnia planificamos un horizonte completo por ejecución y tratamos el historial previo como actividad fija. El planteamiento de INRC-II orienta esa distinción entre decisiones nuevas y actividad acumulada. Al incorporar la hora de inicio y la duración de cada turno, podemos comprobar también los efectos de una noche que atraviesa el final de una semana natural o de un mes. Esta referencia metodológica guía el diseño, que evaluamos con las instancias sintéticas del repositorio.
 
-Leung et al. desarrollan una herramienta con componentes de código abierto a partir de los requisitos de una unidad hospitalaria y de las peticiones del personal~\cite{leung2022}. El caso ilustra que la calidad de un cuadrante depende de la relación entre los datos, las reglas y el flujo de trabajo de la unidad. Turnia permite revisar esos elementos desde una interfaz local y conserva un formato de intercambio que facilita inspeccionar una ejecución. Las métricas del caso hospitalario de Leung et al. corresponden a sus datos y a su procedimiento de evaluación.
+\section{Familias de métodos de planificación}
+
+\subsection{Construcción manual y reglas voraces}
+
+Una regla constructiva forma el cuadrante mediante asignaciones sucesivas. Puede recorrer las fechas desde el inicio y escoger a la persona con menos horas previstas, o reservar primero a quienes reúnen competencias escasas. Esa secuencia es rápida y fácil de seguir, aunque cada decisión parte de una solución que todavía se está construyendo. Como muestra el ejemplo de la sección~\ref{sec:ejemplo-intro}, al asignar primero la mañana podemos ocupar a la única profesional que podría cubrir la noche.
+
+Una construcción \emph{voraz} elige la siguiente asignación según un criterio local y avanza con ella. Variar el orden de recorrido y los desempates permite generar distintos cuadrantes. En el proyecto utilizamos como referencia la construcción repetida, que parte de cromosomas vacíos y emplea la misma reparación que el algoritmo genético. La comparación permite estimar qué aporta combinar propuestas existentes cuando el constructor ya encuentra cuadrantes factibles.
+
+\subsection{Programación entera y programación por restricciones}
+
+La programación entera permite representar la asignación mediante una variable binaria \(y_{ei}\), que indica si el profesional \(e\) ocupa la plaza \(i\). La ecuación \(\sum_e y_{ei}=1\) exige que la plaza quede cubierta por una persona. Si esa misma persona puede optar a dos plazas incompatibles, \(i\) y \(j\), la restricción \(y_{ei}+y_{ej}\leq1\) impide que se le asignen ambas. Las ausencias se representan fijando a cero las variables de las plazas afectadas. Asimismo, mediante variables y restricciones adicionales podemos incorporar al objetivo las penalizaciones por preferencias y reparto.
+
+Mischek y Musliu~\cite{mischek2019} estudian extensiones de la programación entera que permiten considerar cómo repercute una decisión semanal en las etapas posteriores de INRC-II. Por su parte, Burke y Curtois~\cite{burkeCurtois2014} ilustran el papel de las cotas al comparar métodos exactos y heurísticos en distintos bancos de planificación. Una solución factible acredita el valor que podemos alcanzar, mientras que una cota válida delimita hasta dónde podría mejorarse. La coincidencia entre ambos valores justifica la optimalidad para la formulación estudiada.
+
+La programación por restricciones representa las combinaciones permitidas mediante dominios y restricciones, cuya propagación reduce el conjunto de valores admisibles antes de ramificar la búsqueda. Un solucionador como CP-SAT opera con restricciones enteras y comunica estados como factible, óptimo, infactible o desconocido~\cite{cpSat}. Para compararlo con Turnia habría que reproducir los intervalos, el historial y la jerarquía de evaluación. Algunas cotas se pueden obtener directamente de la entrada, como ocurre si una plaza carece de candidatos incluso antes de combinar turnos, pues en ese caso queda acreditada al menos una vacante.
+
+\subsection{Búsqueda local y enfoques híbridos}
+
+La búsqueda local explora las propuestas que se obtienen al modificar un cuadrante, por ejemplo, reasignando una plaza o intercambiando dos. Cuando exigimos que cada modificación produzca una mejora inmediata, la búsqueda puede detenerse aun cuando exista una mejora accesible en dos pasos. Ampliar la vecindad permite considerar esos cambios a cambio de efectuar más comprobaciones por iteración.
+
+Burke y Curtois~\cite{burkeCurtois2014} estudian cadenas de cambios de profundidad variable. En una cadena de este tipo, trasladar a una persona a una vacante deja libre su plaza de origen, que se intenta cubrir a continuación. Aplicamos una versión acotada de este planteamiento en Turnia: tras el traslado buscamos un relevo para la plaza de origen. De este modo, la reparación combina la construcción guiada por reglas con una intervención local sobre cada candidato, que se integra en la búsqueda poblacional descrita a continuación.
+
+\section{Fundamentos de los algoritmos genéticos}
+
+\subsection{Origen y componentes}
+
+Un algoritmo genético (AG) mantiene una \emph{población} de cuadrantes, los evalúa y elige algunos para generar nuevas propuestas mediante cruce y mutación. La selección y la recombinación siguen el planteamiento de Holland~\cite{holland1992}. En la práctica, como explican Eiben y Smith~\cite{eiben2015}, el diseño depende de cómo se representa una solución, cómo actúan los operadores y qué candidatos pasan a la generación siguiente. En nuestro caso, esas decisiones determinan qué asignaciones podemos combinar y qué incompatibilidades debe corregir la reparación.
+
+Llamamos \emph{generación} al conjunto de candidatos que evaluamos en cada iteración y designamos la población inicial como $G_0$. Cada individuo se representa mediante un \emph{cromosoma}, en el que denominamos \emph{gen} a cada elemento. En Turnia, cada gen corresponde a una plaza y su valor identifica a la persona asignada o deja constancia de la vacante. Al interpretar un cromosoma, relacionamos esas asignaciones con sus efectos sobre el horario, la jornada y las preferencias de cada profesional.
+
+La figura~\ref{fig:ciclo-ag} recoge el ciclo de búsqueda que evaluamos. La reparación construye la población inicial. Una vez evaluada, seleccionamos progenitores, aplicamos la recombinación y la mutación a sus asignaciones y volvemos a comprobar la cobertura de los descendientes mediante la reparación. Conservamos parte de la población anterior y completamos con los nuevos candidatos la generación siguiente. El ciclo se repite hasta alcanzar un criterio de parada.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(154,49)
+\put(1,36){\framebox(34,9){Inicialización}}
+\put(35,40.5){\vector(1,0){11}}
+\put(46,36){\framebox(28,9){Evaluación}}
+\put(74,40.5){\vector(1,0){10}}
+\put(84,36){\framebox(29,9){Selección}}
+\put(113,40.5){\vector(1,0){9}}
+\put(122,36){\framebox(31,9){Variación}}
+\put(137.5,36){\vector(0,-1){15}}
+\put(122,12){\framebox(31,9){Reparación}}
+\put(122,16.5){\vector(-1,0){14}}
+\put(76,12){\framebox(32,9){Reemplazo}}
+\put(76,16.5){\line(-1,0){16}}
+\put(60,16.5){\vector(0,1){19.5}}
+\put(63,26){\makebox(0,0)[l]{\footnotesize Generación siguiente}}
+\end{picture}
+\caption{Ciclo de búsqueda genética con reparación en Turnia}
+\label{fig:ciclo-ag}
+\end{figure}
+
+\subsection{Representación y diversidad}
+
+La elección entre una codificación directa y otra indirecta determina qué información modifica el algoritmo. En la codificación directa, cada valor identifica una asignación, lo que facilita localizar una vacante y acceder a las plazas por posición. En una codificación indirecta, el cromosoma puede representar el orden en que se considera a los profesionales. El constructor interpreta esa secuencia para formar el cuadrante y, durante la construcción, puede incorporar las reglas del dominio.
+
+Aickelin y Dowsland~\cite{aickelin2004} aplican a la planificación de enfermería un AG indirecto que busca sobre permutaciones de profesionales y utiliza un descodificador para construir las asignaciones. Su trabajo permite distinguir entre la información sobre la que actúan los operadores y el procedimiento que la convierte en un cuadrante con la cobertura requerida. En Turnia elegimos una codificación directa por plazas y aplicamos las reglas de compatibilidad a través del evaluador y la reparación.
+
+La diversidad de la población depende de las diferencias entre sus candidatos. Dos vectores muy distintos pueden representar calendarios casi equivalentes si se limitan a intercambiar profesionales entre plazas indistinguibles. A su vez, un cambio en el único profesional capaz de cubrir una guardia puede introducir una vacante aunque los dos cromosomas apenas difieran. Estas situaciones muestran por qué la distancia entre vectores sólo explica parte de la diversidad operativa. Evaluamos la factibilidad y la calidad final, y para atribuir un resultado a la exploración de regiones distintas haría falta medir esa diversidad de forma explícita.
+
+\subsection{Selección, cruce, mutación y elitismo}
+
+La selección determina qué propuestas aportan asignaciones a la generación siguiente. En un torneo, extraemos una muestra de la población y escogemos el candidato mejor puntuado. Si la muestra contiene un solo individuo, la elección es aleatoria. Al aumentar el tamaño del torneo, aumenta la probabilidad de seleccionar candidatos bien valorados, con lo que aprovechamos las buenas propuestas, aunque si se impone siempre la misma familia de cromosomas puede reducirse la variedad de alternativas exploradas.
+
+El cruce de un punto divide el cromosoma entre dos genes y forma un descendiente con el prefijo de un progenitor y el sufijo del otro. El orden de los genes determina qué asignaciones pueden heredarse juntas. Incluso con progenitores factibles, los fragmentos combinados pueden infringir un límite de jornada o de descanso. En la tabla~\ref{tab:ejemplo-cruce}, ambos progenitores cubren la noche y la mañana siguiente con personas distintas. Al cortar entre las dos, el descendiente asigna dos turnos consecutivos a Ana y necesita reparación, aunque cada profesional sea compatible con las dos plazas consideradas por separado.
 
 \begin{table}[htbp]
-  \centering
-  \caption{Métodos estudiados y su relación con el diseño de Turnia}
-  \label{tab:estado-arte}
-  \begin{tabularx}{\textwidth}{@{}p{.24\textwidth}YY@{}}
-    \hline
-    Trabajo & Método o formulación & Relación con Turnia \\
-    \hline
-    INRC-II~\cite{ceschia2015} & Planificación por etapas con datos de frontera & Incorporación de historial al evaluar un horizonte \\
-    Mischek y Musliu~\cite{mischek2019} & Programación entera multietapa & Referencia posible para comparar calidad en instancias equivalentes \\
-    Abayomi-Alli et al.~\cite{abayomi2022} & Algoritmo genético con memoria tabú & Uso de mecanismos adicionales para guiar la búsqueda \\
-    Wang et al.~\cite{wang2023} & Construcción voraz, programación entera y búsqueda genética local & Interés de medir por separado la construcción y la evolución \\
-    Leung et al.~\cite{leung2022} & Herramienta de planificación a partir de datos de una unidad & Importancia de incorporar políticas locales y peticiones del personal \\
-    \hline
-  \end{tabularx}
+\centering
+\caption{Cruce de un punto con dos turnos incompatibles para la misma persona}
+\label{tab:ejemplo-cruce}
+\begin{tabularx}{\linewidth}{@{}lccY@{}}
+\hline
+Cromosoma & Noche & Mañana & Resultado con descanso obligatorio positivo \\
+\hline
+Progenitor 1 & Ana & Beatriz & Compatible \\
+Progenitor 2 & Beatriz & Ana & Compatible \\
+Descendiente & Ana & Ana & El segundo turno empieza al acabar el primero \\
+Reparación posible & Ana & Beatriz & Se conserva la noche y se cambia la mañana \\
+\hline
+\end{tabularx}
 \end{table}
 
-Como recoge la tabla~\ref{tab:estado-arte}, algunos trabajos orientan el diseño y otros proporcionan referencias para evaluar la búsqueda. Dentro del enfoque genético que plantea el enunciado, adoptamos una representación por plazas para relacionar cada asignación con la demanda. La reparación comprueba la viabilidad de las inserciones de forma incremental y el evaluador completo puntúa las propuestas y genera el diagnóstico.
+La mutación introduce valores que el cruce difícilmente incorporaría por sí solo. En Turnia decidimos por cada gen si volvemos a sortear su valor dentro del dominio de representación. Como el valor sorteado puede coincidir con el anterior, la tasa de mutación expresa la probabilidad de efectuar ese sorteo. La reparación comprueba después si puede conservar la asignación resultante.
+
+Mediante el elitismo conservamos los candidatos mejor valorados al formar la generación siguiente. Si la élite es positiva y la evaluación permanece fija, la mejor clave se mantiene o mejora al cerrar cada generación. Cuantas más plazas reservamos a la élite, menos quedan para incorporar candidatos nuevos. La configuración distribuye así el presupuesto entre el tamaño inicial de la población, la generación de descendientes y la conservación de las mejores propuestas. En el capítulo~\ref{C:desarrollo} concretamos esta relación para Turnia.
+
+\subsection{Tratamiento de restricciones}
+
+Para orientar un algoritmo evolutivo necesitamos comparar también propuestas que incumplen restricciones. Deb~\cite{deb2000} estudia reglas de comparación basadas en la factibilidad como alternativa al ajuste de coeficientes globales de penalización. En un cuadrante con todas las plazas cubiertas y otro con una vacante, la primera comparación se hace entre los incumplimientos obligatorios. A igualdad de incumplimientos, las preferencias y el reparto pueden decidir. En Turnia expresamos esta prioridad mediante una clave lexicográfica que ordena primero por el número de incidencias duras y después por el coste blando.
+
+Las comprobaciones de competencias y ausencias descartan opciones individuales, mientras que la evaluación incremental determina si la incorporación de una persona causaría una infracción respecto a las asignaciones ya aceptadas. Después, el evaluador completo comprueba el cromosoma y genera un diagnóstico que permite identificar qué regla infringe una asignación o qué plaza sigue vacante. Usamos el mismo evaluador como referencia para verificar el cálculo incremental.
+
+La función ponderada facilita la comparación de cuadrantes bajo una política determinada. Al aumentar el peso de las preferencias, la búsqueda puede aceptar mayor dispersión de la carga a cambio de atender más peticiones. La optimización multiobjetivo permite conservar propuestas que representan distintos compromisos. NSGA-II es un ejemplo de algoritmo evolutivo que ordena por no dominancia y preserva la diversidad en el espacio de objetivos~\cite{deb2002}. En Turnia el coste ponderado permite elegir una propuesta para los pesos fijados y su desglose muestra la contribución de cada componente.
+
+\subsection{Hibridación y condiciones de comparación}
+
+Al combinar un AG con procedimientos específicos del dominio podemos intervenir en distintos momentos de la búsqueda. Abayomi-Alli et al.~\cite{abayomi2022} estudian una combinación con memoria tabú, que utiliza las decisiones anteriores para orientar el recorrido. Wang et al.~\cite{wang2023} integran construcción voraz, programación entera y búsqueda genética local con codificación dinámica. Estos trabajos ilustran cómo un método auxiliar puede contribuir a formar la población, transformar el genotipo en solución o intensificar la búsqueda.
+
+En Turnia utilizamos la reparación tanto para construir cuadrantes iniciales competitivos como para incorporar asignaciones compatibles con las restricciones del dominio. Para medir qué aporta la evolución, en la comparación del capítulo~\ref{C:pruebas} empleamos la misma reparación y evaluación en ambos métodos y partimos de los mismos candidatos. Así podemos examinar el efecto de reutilizar asignaciones de soluciones existentes.
+
+La semilla determina la secuencia pseudoaleatoria. Si mantenemos las entradas y la configuración, emparejar las ejecuciones por semilla ayuda a compartir el punto de partida e interpretar las diferencias. Utilizamos varias semillas porque el resultado puede depender de los candidatos iniciales y de los desempates. Igualar el número de candidatos permite comparar qué obtiene cada método con las mismas oportunidades de búsqueda, mientras que igualar el tiempo permite observar qué entrega al término de un plazo. En ambos casos especificamos el número de ejecuciones, las métricas y el criterio de parada.
+
+\section{Herramientas hospitalarias y decisiones de diseño}
+
+Leung et al.~\cite{leung2022} desarrollan una herramienta a partir de las necesidades de una unidad hospitalaria y de las peticiones del personal. Su estudio relaciona la formulación del problema con la gestión de los datos y la revisión de las propuestas. En Turnia materializamos esa relación mediante formularios para la plantilla y la demanda, una salida que conserva las plazas y un diagnóstico que permite examinar los huecos independientemente del coste de preferencias.
+
+La tabla~\ref{tab:estado-arte} sintetiza las decisiones de diseño que adoptamos a partir de la literatura. Para evaluar un AG con reparación en una aplicación local, mantuvimos el evaluador independiente, de modo que distintos métodos puedan compararse con el mismo criterio y que sea posible incorporar en el futuro una referencia exacta. En los capítulos siguientes relacionamos la evidencia obtenida con los escenarios y las configuraciones que utilizamos.
+
+\begin{table}[htbp]
+\centering
+\caption{Relación entre la literatura y las decisiones evaluadas}
+\label{tab:estado-arte}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}YY@{}}
+\hline
+Referencia & Idea estudiada & Decisión en el proyecto \\
+\hline
+Ceschia et al.~\cite{ceschia2015} & Estado entre etapas de planificación & Historial fijo y comprobaciones de frontera \\
+Aickelin y Dowsland~\cite{aickelin2004} & Representación indirecta y constructor & Codificación directa con reparación guiada por el dominio \\
+Deb~\cite{deb2000} & Comparación guiada por factibilidad & Ordenar por incumplimientos obligatorios y después por coste blando \\
+Burke y Curtois~\cite{burkeCurtois2014} & Métodos exactos y búsqueda por cadenas & Interpretar cotas y aplicar relevos acotados \\
+Wang et al.~\cite{wang2023} & Combinación de construcción y búsqueda & Comparar evolución y construcción con el mismo reparador \\
+Leung et al.~\cite{leung2022} & Herramienta vinculada al flujo hospitalario & Consultar entradas, calendario e incidencias en la aplicación \\
+\hline
+\end{tabularx}
+\end{table}
 \end{document}

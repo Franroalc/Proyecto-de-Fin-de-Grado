@@ -3,9 +3,11 @@
 \chapter{Contratos de datos y reproducción}
 \label{A:contratos}
 
+El enunciado facilitado por el Departamento de Informática y Automática de la UNED y la propuesta inicial de Turnia se conservan en el directorio \path{documents/considerations/} del repositorio adjunto.
+
 \section{Formato de entrada}
 
-La instancia se expresa como un objeto JSON. La tabla~\ref{tab:entrada} resume su estructura. El ejemplo completo se encuentra en \path{examples/urgencias_semana.json}.
+Representamos la instancia mediante un objeto JSON. La tabla~\ref{tab:entrada} recoge los campos y el archivo \path{examples/urgencias_semana.json} contiene el ejemplo completo.
 
 \begin{table}[htbp]
   \centering
@@ -24,11 +26,11 @@ La instancia se expresa como un objeto JSON. La tabla~\ref{tab:entrada} resume s
   \end{tabularx}
 \end{table}
 
-En el contrato, \path{fraccion_jornada} pertenece al intervalo \((0,1]\). Cada máximo se puede desactivar con \texttt{null}. Los límites de horas se indican en \path{max_horas_semanales}, \path{max_horas_mensuales} y \path{max_horas_anuales}. El número máximo de turnos se indica en \path{max_turnos_periodo}. Las competencias se expresan como listas de cadenas. Una ausencia indica \texttt{inicio}, \texttt{fin} y un motivo opcional. Una preferencia indica \texttt{fecha}, \texttt{tipo} y un peso opcional. En un turno de trabajo, los tipos admitidos son \texttt{M}, \texttt{T}, \texttt{N}, \texttt{G12} y \texttt{G24}. \texttt{S} y \texttt{D} se aceptan como preferencias y aparecen como estados derivados.
+En el contrato, la fracción de jornada \path{fraccion_jornada} pertenece al intervalo \((0,1]\), y podemos desactivar cada máximo con \texttt{null}. Los límites de horas se indican en \path{max_horas_semanales}, \path{max_horas_mensuales} y \path{max_horas_anuales}, y el máximo de turnos, en \path{max_turnos_periodo}. Las competencias se representan mediante listas de cadenas. Para las ausencias se consignan \texttt{inicio}, \texttt{fin} y, opcionalmente, un motivo. Para las preferencias se indican \texttt{fecha}, \texttt{tipo} y, opcionalmente, un peso. Los tipos de turno de trabajo admitidos son \texttt{M}, \texttt{T}, \texttt{N}, \texttt{G12} y \texttt{G24}. Los valores \texttt{S} y \texttt{D} se admiten como preferencias y figuran también como estados derivados. El tipo \texttt{N} computa siempre como nocturno. En una fecha sin comienzos de turno, \texttt{S} indica que continúa un turno previo y \texttt{D}, que tampoco hay continuidad.
 
 \section{Contrato HTTP y salida}
 
-Las operaciones con datos reciben \texttt{problema} y, opcionalmente, \texttt{configuracion}. El campo \texttt{reparacion} admite \texttt{adaptativa}, \texttt{aleatoria} y \texttt{mrv}. La estrategia predeterminada para una nueva búsqueda es la adaptativa. Si un escenario archivado omite el campo, \path{/api/recuperar} devuelve la configuración con el modo aleatorio por compatibilidad con los archivos guardados antes de que pudiera elegirse la estrategia. La tabla~\ref{tab:http} recoge las rutas del servidor.
+Las operaciones con datos reciben \texttt{problema} y pueden incluir \texttt{configuracion}. El campo \texttt{reparacion} admite \texttt{adaptativa}, \texttt{aleatoria} y \texttt{mrv}. Las búsquedas nuevas utilizan por defecto la estrategia adaptativa. El modo \texttt{adaptativa} reserva el cálculo de dominios para los intentos con vacantes persistentes, \texttt{mrv} comienza por la heurística de mínimos valores restantes y \texttt{aleatoria} recorre las plazas en orden barajado. Cuando un escenario archivado omite el campo, \path{/api/recuperar} restituye el modo aleatorio para mantener la compatibilidad con los archivos anteriores a la elección de estrategia. La tabla~\ref{tab:http} recoge las rutas del servidor.
 
 \begin{table}[htbp]
   \centering
@@ -50,15 +52,18 @@ Las operaciones con datos reciben \texttt{problema} y, opcionalmente, \texttt{co
   \end{tabularx}
 \end{table}
 
-Para iniciar un trabajo se admite el campo \path{limite_segundos} (entero entre 1 y 3600, con 300 por defecto). Los estados son \texttt{ejecutando}, \texttt{completo}, \texttt{cancelado}, \path{tiempo_agotado} y \texttt{error}. La operación de recuperación admite el campo \texttt{ejecucion}, con el cromosoma, la evolución y la duración, o \texttt{null} para recuperar solo los datos y ajustes.
+Al iniciar un trabajo podemos indicar \path{limite_segundos} (un entero entre 1 y 3600, con 300 por defecto). El trabajo puede encontrarse en los estados \texttt{ejecutando}, \texttt{completo}, \texttt{cancelado}, \path{tiempo_agotado} y \texttt{error}. Si se desea recuperar una ejecución, el campo \texttt{ejecucion} contiene el cromosoma, la evolución y la duración. El valor \texttt{null} permite recuperar únicamente los datos y los ajustes.
 
-Los errores incluyen un campo \texttt{error}. La API devuelve 400 para datos inválidos, 404 para rutas o recursos inexistentes, 409 si el optimizador está ocupado, 413 si el cuerpo no cumple el límite de tamaño, 415 para un tipo de contenido distinto de JSON y 500 ante un error interno del cálculo. Los límites HTTP son 2\,000\,000 bytes de cuerpo, 367 días inclusivos, 1\,500 turnos, 200 profesionales y 3\,000 plazas. Para la búsqueda admite hasta 100 individuos, 200 generaciones y 100 participantes por torneo. Estos límites de admisión se aplican antes de la búsqueda.
+El campo \texttt{error} identifica el problema. La API devuelve 400 para datos inválidos, 404 para rutas o recursos inexistentes, 409 cuando el optimizador está ocupado, 413 cuando el cuerpo supera el tamaño admitido, 415 para un tipo de contenido distinto de JSON y 500 ante un error interno del cálculo. Antes de iniciar la búsqueda, comprobamos los límites HTTP de 2\,000\,000 bytes de cuerpo, 367 días inclusivos, 1\,500 turnos, 200 profesionales y 3\,000 plazas. La configuración admite hasta 100 individuos, 200 generaciones y 100 participantes por torneo.
 
-La salida, en la versión 1 del esquema, incluye \texttt{estado}, \texttt{factible}, \texttt{horizonte}, \texttt{configuracion}, \texttt{restricciones}, \texttt{evaluacion}, \path{duracion_segundos}, \path{generaciones_ejecutadas}, \texttt{evolucion}, \texttt{asignaciones} y \texttt{calendario}. Las asignaciones identifican la plaza y el turno, con \path{enfermero_id} igual a \texttt{null} si está vacante. El calendario organiza las asignaciones por persona y fecha. El último índice de generación puede ser cero y la evolución siempre incluye la población inicial.
+La versión 1 del esquema de salida reúne \texttt{estado}, \texttt{factible}, \texttt{horizonte}, \texttt{configuracion}, \texttt{restricciones}, \texttt{evaluacion}, \path{duracion_segundos}, \path{generaciones_ejecutadas}, \texttt{evolucion}, \texttt{asignaciones} y \texttt{calendario}. Cada asignación identifica la plaza y el turno, y el campo \path{enfermero_id} toma el valor \texttt{null} si la plaza está vacante. El calendario organiza las asignaciones por persona y fecha. El índice de la última generación puede ser cero, ya que la evolución incluye siempre la población inicial. En el núcleo, la evaluación completa (\texttt{calcular\_fitness}) devuelve un objeto \texttt{Evaluacion} con las incidencias, el coste blando y su desglose ponderado.
 
 \section{Reproducción de la verificación y la batería}
+\label{sec:reproduccion-rendimiento}
 
-Desde la raíz del repositorio, ejecutar la CLI con la semilla y la estrategia explícitas. La salida incluye asignaciones, diagnóstico y evolución. La suite de Python incluye las comparaciones diferenciales con el evaluador completo.
+Para reproducir el cálculo, ejecutamos la línea de comandos desde la raíz del repositorio, con la semilla y la estrategia explícitas. La salida reúne las asignaciones, el diagnóstico y la evolución. La suite de pruebas de Python incluye las comparaciones diferenciales con el evaluador completo.
+
+Para repetir la búsqueda, el AG usa una instancia local de \texttt{random.Random}. Durante la ejecución, \path{calcular_fitness} puntúa los candidatos de la población, mientras que la reparación actualiza el estado reversible \texttt{EstadoReparacion}. Las pruebas de equivalencia contrastan \path{EstadoReparacion} con \path{calcular_fitness}. Las pruebas de MRV recurren a \path{calcular_fitness} para enumerar los candidatos viables.
 
 \begin{lstlisting}[style=consola]
 python -m app.backend --semilla 42 --reparacion adaptativa
@@ -66,14 +71,14 @@ python -m unittest discover -s tests -v
 \end{lstlisting}
 
 \noindent\begin{minipage}{\linewidth}
-Con el frontend instalado y compilado, el siguiente comando ejecuta los cuatro recorridos de Chromium. La guía de pruebas de \path{documents/development} recoge la instalación de Chromium y los comandos de perfilado.
+Tras instalar y compilar la interfaz, el comando siguiente ejecuta los cuatro recorridos de Chromium. La guía de pruebas del repositorio (\path{documents/development}) describe cómo instalar Chromium y repetir el perfilado.
 
 \begin{lstlisting}[style=consola]
 npm --prefix app/frontend run test:e2e
 \end{lstlisting}
 \end{minipage}\par
 
-En Windows, el banco requiere 4\,GiB de memoria física libre y 4\,GiB de memoria comprometible. En el comando de PowerShell, la opción \texttt{-{}-fase} selecciona el tipo de ensayo, en este caso la batería completa. El plan \path{studies/performance/plan.json} fija los escenarios, las semillas y los parámetros de búsqueda. El directorio de salida debe ser nuevo para preservar las mediciones existentes.
+En Windows, la batería requiere 4\,GiB de memoria física libre y 4\,GiB de memoria comprometible. En el comando de PowerShell, la opción \texttt{-{}-fase} selecciona el tipo de ensayo, que en este caso es la batería completa. El plan \path{studies/performance/plan.json} fija los escenarios, las semillas y los parámetros de búsqueda. Para conservar las mediciones anteriores, usamos un directorio de salida nuevo.
 
 \begin{lstlisting}[style=consola,caption={Ejecución de la batería S, M y L}]
 $argumentosBenchmark = @(
@@ -85,12 +90,17 @@ $argumentosBenchmark = @(
 python -m studies.performance.medir @argumentosBenchmark
 \end{lstlisting}
 
-El banco ejecuta el motor de la copia local del repositorio. El JSON registra la configuración efectiva, el entorno, las huellas de los módulos medidos y la traza por generación. El CSV contiene las mediciones por caso. En \path{studies/performance/datos/bateria} se conservan los resultados de referencia del motor que evaluaba el cuadrante completo en cada intento de reparación. El tiempo de ejecución depende de la máquina y su carga.
+La batería ejecuta el motor de la copia local del repositorio. Guarda un CSV con las mediciones de cada ejecución y un JSON con la configuración efectiva, el entorno, las huellas de los módulos y la traza por generación. Los datos usados en la comparación de esta memoria están juntos en \path{studies/performance/datos/}. Cada carpeta corresponde a una versión del motor.
+\begin{description}
+  \item[Motor original.] \path{bateria/} contiene las ejecuciones de la versión que reevaluaba todo el cuadrante tras cada intento de inserción.
+  \item[Motor adaptativo.] \path{fase4-bateria/} reúne las ejecuciones de la versión que comprueba las inserciones de forma incremental y puede recurrir a relevos y a MRV.
+\end{description}
+Cada carpeta incluye \path{resultados.csv} y \path{resultados.json}. Las tablas del anexo~\ref{A:evidencias} permiten consultar las mediciones sin abrir esos archivos. Si se quiere seguir el diagnóstico del motor entre las dos versiones, \path{studies/performance/INFORME_RENDIMIENTO.md} reúne los perfiles de ejecución y las comparaciones intermedias. Los tiempos dependen de la máquina y de su carga.
 
 \section{Reproducción de los experimentos de calidad}
 \label{A:reproduccion-calidad}
 
-Desde la raíz del repositorio, ejecutar los tres módulos con Python 3.11 o posterior. Los programas llaman directamente al motor local y sus parámetros y semillas están definidos en el código. La opción \path{--salida} guarda la nueva ejecución en un directorio aparte y preserva los resultados de referencia de \path{studies/quality/results/}. Para comparar tiempos, ejecutar los comandos en serie y registrar la versión de Python, el equipo y la carga durante la medición.
+Ejecutamos los tres módulos desde la raíz del repositorio con Python 3.11 o posterior. Los programas llaman directamente al motor local y toman sus parámetros y semillas del código. Con la opción \path{--salida}, guardamos la nueva ejecución en un directorio distinto y conservamos los resultados de referencia de \path{studies/quality/results/}. Para comparar tiempos, ejecutamos los comandos en serie y registramos la versión de Python, el equipo y su carga durante la medición.
 
 \begin{lstlisting}[style=consola,caption={Ejecución de la batería de calidad}]
 python -m studies.quality.scripts.evaluar --salida output/calidad
@@ -99,8 +109,8 @@ python -m studies.quality.scripts.medir_escala --salida output/calidad
 \end{lstlisting}
 
 \begin{description}
-  \item[Igual número de candidatos.] \path{evaluar} carga las cuatro instancias de \path{studies/quality/scenarios/json/} y compara ambos métodos con las semillas 42 a 46 y hasta 90 candidatos por método y semilla. En \path{comparacion.csv} se puede comprobar el presupuesto de cada par y su puntuación. \path{comparacion.json} añade el resumen por método, el diagnóstico de la única vacante en la UCI con baja y las comprobaciones de la frontera temporal, incluido el óptimo de coste blando de $0{,}375$.
-  \item[Igual tiempo de pared.] \path{medir_tiempo} repite equidad y UCI con refuerzo con las semillas 101 a 115. Los cortes son 50, 150 y 300\,ms para equidad, y 0,5, 1,5 y 3\,s para UCI. Los archivos \path{tiempo_pared.csv} y \path{tiempo_pared.json} permiten comprobar cuántos resultados estaban disponibles, cuántos eran factibles y cómo se compararon sus puntuaciones en cada corte. Estos recuentos pueden variar con la velocidad y la carga del equipo.
-  \item[Escala.] \path{medir_escala} genera casos de 42, 270, 450 y 4\,380 plazas, con las semillas 42 a 44 y un límite de 300\,s por ejecución. Los archivos \path{escala.csv} y \path{escala.json} permiten comprobar el estado, la cobertura, el coste blando y los tiempos. La serie de referencia cubrió por completo los casos de 42, 270 y 4\,380 plazas. En el caso mensual de 450 plazas quedaron entre 23 y 25 vacantes por semilla.
+  \item[Igual número de candidatos.] El módulo \path{evaluar} carga las cuatro instancias de \path{studies/quality/scenarios/json/} y compara ambos métodos con las semillas 42 a 46 y hasta 90 candidatos por método y semilla. El archivo \path{comparacion.csv} recoge el presupuesto y la puntuación de cada par. El archivo \path{comparacion.json} añade el resumen por método, el diagnóstico de la única vacante de la UCI con baja y las comprobaciones de frontera temporal, incluido el óptimo de coste blando de $0{,}375$.
+  \item[Igual tiempo de pared.] El módulo \path{medir_tiempo} repite las instancias de equidad y UCI con refuerzo con las semillas 101 a 115. Los cortes se sitúan en 50, 150 y 300\,ms para equidad y en 0,5, 1,5 y 3\,s para UCI. Los archivos \path{tiempo_pared.csv} y \path{tiempo_pared.json} permiten consultar qué resultados estaban disponibles, cuántos eran factibles y cómo se compararon sus puntuaciones en cada corte. Los recuentos pueden variar con la velocidad y la carga del equipo.
+  \item[Escala.] El módulo \path{medir_escala} genera casos de 42, 270, 450 y 4\,380 plazas, con las semillas 42 a 44 y un límite de 300\,s por ejecución. Los archivos \path{escala.csv} y \path{escala.json} registran el estado, la cobertura, el coste blando y los tiempos. En la serie de referencia cubrimos por completo los casos de 42, 270 y 4\,380 plazas. El caso mensual de 450 plazas dejó entre 23 y 25 vacantes por semilla.
 \end{description}
 \end{document}

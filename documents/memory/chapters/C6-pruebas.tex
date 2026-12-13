@@ -3,17 +3,60 @@
 \chapter{Pruebas y evaluación}
 \label{C:pruebas}
 
+\section{Preguntas de evaluación}
+
+La tabla~\ref{tab:preguntas-evaluacion} recoge las cinco preguntas que guían la evaluación. Comprobamos si el motor aplica las reglas del modelo y si la reparación incremental reduce el trabajo conservando el criterio de aceptación. Estudiamos qué aporta la evolución frente a construir más propuestas desde cero y cómo cambia el cálculo al ampliar el horizonte o aumentar la densidad de plazas. Por último, verificamos el flujo de uso desde el navegador, desde la edición de los datos hasta la revisión y descarga del resultado.
+
+En las pruebas de verificación fijamos una entrada y comprobamos el resultado esperado. Por ejemplo, con un descanso posterior a una noche de 24 horas, la asignación del siguiente turno justo en ese límite debe aceptarse. En la evaluación empírica comparamos varias ejecuciones y conservamos la variación por semilla. Una prueba unitaria de descanso verifica la aplicación de la regla, mientras que la batería con un caso de 35 días permite examinar la frecuencia y el coste de las comprobaciones durante la búsqueda.
+
+\begin{table}[htbp]
+\centering
+\caption{Preguntas, comparaciones y unidades de observación}
+\label{tab:preguntas-evaluacion}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}YY@{}}
+\hline
+Pregunta & Comprobación & Unidad observada \\
+\hline
+¿Se respetan las reglas? & Casos dirigidos y comparación con el evaluador completo & Asignación, candidato o estado reversible \\
+¿Se reduce el coste de reparar? & Motor original frente a incremental con orden aleatorio y a motor adaptativo & Ejecución emparejada por instancia y semilla \\
+¿Qué mejora aporta la evolución? & AG frente a construcción repetida, con el mismo reparador & Par de ejecuciones con los mismos candidatos iniciales \\
+¿Cómo influye el aumento de la demanda? & Tres horizontes y una variante de densidad a horizonte fijo & Ejecución y cobertura de un escenario sintético \\
+¿Se puede completar el flujo de uso? & Recorridos de navegador y generación de archivos & Acción observable y resultado de la descarga \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Métricas y alcance del cronómetro}
+
+Tomamos \(H\), el número de incidencias duras, como indicador principal de cada ejecución. El recuento de vacantes \(V\) forma parte de \(H\) y permite calcular la cobertura como \(1-V/L\) cuando se solicitan \(L>0\) plazas. Como un cuadrante con cobertura completa todavía puede infringir una regla de descanso, presentamos la factibilidad, las vacantes y el coste blando. Este último se interpreta entre propuestas de una misma instancia que tienen el mismo número de incidencias.
+
+Interpretamos la media de \(B\) junto con la cobertura y \(H\), porque una propuesta parcial puede obtener un coste menor al tener menos turnos que repartir. En las comparaciones de tiempo registramos también si había una propuesta publicada al vencer el plazo. Si un método aún no ha publicado ningún candidato, el corte carece de puntuación para esa ejecución. Aun así, la ejecución cuenta en el total utilizado para calcular la proporción de resultados factibles disponibles.
+
+El alcance del cronómetro depende de la pregunta que examinamos. En la batería de motores medimos el tiempo interno del algoritmo y distinguimos la formación de la población inicial de las generaciones posteriores. En la prueba a plazo fijo medimos el tiempo de pared de la búsqueda después de preparar las estructuras compartidas. El experimento de escala mide el tiempo de pared del proceso e incluye su arranque. La espera en el navegador abarca también las comunicaciones con la API, las consultas de progreso y la presentación del calendario. Al precisar el tramo cronometrado, podemos atribuir cada medida al trabajo correspondiente.
+
 \section{Verificación automatizada}
 
-Verificamos el dominio, la búsqueda, la consola y la API HTTP con 43 pruebas de Python. También comprobamos la edición, la validación y la descarga mediante cuatro recorridos de Playwright en Chromium. Los comandos figuran en el anexo~\ref{A:contratos}. Queda pendiente la evaluación con personal de planificación.
+Verificamos el dominio, la búsqueda, la consola y la API HTTP mediante 43 pruebas de Python, y comprobamos la edición, la validación y la descarga en cuatro recorridos de Playwright en Chromium. Reunimos los comandos en el anexo~\ref{A:contratos}. Estos ensayos verifican el funcionamiento del sistema con datos de prueba y preparan una futura evaluación con personal de planificación.
 
-Contrastamos \path{EstadoReparacion} con \path{calcular_fitness} en 4\,440 estados de 120 escenarios reproducibles, con inserciones y reversiones anidadas. Exigimos el mismo recuento de incidencias duras y comparamos los cuatro componentes blandos a nueve decimales. En un caso que cruza el fin de año, verificamos con 60 semillas que la reparación incremental en orden aleatorio conserva el cromosoma y el estado del generador respecto a la reparación que evalúa el cuadrante completo en cada intento. Las pruebas de MRV usan \path{calcular_fitness} para enumerar los candidatos viables y comprueban también que un intercambio válido se acepta y que, si falla el relevo, se restauran los dos calendarios.
+Contrastamos el estado incremental con el evaluador completo en 4\,440 estados de 120 escenarios reproducibles que incluyen inserciones y reversiones anidadas. Exigimos la coincidencia del recuento de incidencias duras y comparamos los cuatro componentes blandos a nueve decimales. En un caso que atraviesa el fin de año, verificamos con 60 semillas que la reparación incremental en orden aleatorio conserva el cromosoma y el estado del generador respecto a la reparación que reevalúa todo el cuadrante en cada intento. Para las pruebas de MRV enumeramos los candidatos viables con el evaluador completo. También comprobamos que se acepta un intercambio válido y que, si falla el relevo, se restauran los dos calendarios.
+
+\subsection{Cobertura de las pruebas por nivel}
+
+En el dominio comprobamos que se aplican los límites y que las incidencias se atribuyen donde corresponde. En los operadores contrastamos los conjuntos de candidatos viables y los cambios de estado. Para la consola verificamos que se genera el archivo y que el código de salida refleja el resultado. En la API HTTP comprobamos la validación del formato, la recuperación de resultados y la reutilización del motor después de interrumpir una ejecución.
+
+Mediante Playwright~\cite{playwrightDocs} y Chromium verificamos acciones observables en el navegador: editar a una persona y encontrar su nombre en el calendario, descargar PDF y JSON, recuperar una entrada después de invalidar el borrador y consultar el diagnóstico de un caso sin plantilla. También automatizamos la edición de disponibilidad, cobertura e historial y comprobamos la ayuda contextual del tiempo máximo. Estos recorridos permiten repetir las comprobaciones del flujo. Para estudiar cómo interpreta el diagnóstico el personal de planificación y con qué facilidad completa las tareas, prevemos sesiones con participantes.
+
+\subsection{Por qué se contrastan dos evaluadores}
+
+El estado incremental obtiene parte de la evaluación a partir de estructuras que se actualizan con cada modificación. Un saldo intermedio incorrecto podría compensarse en un paso posterior y pasar inadvertido si sólo revisáramos el cuadrante final. Por ello, contrastamos con el cálculo completo los estados intermedios, incluidos los intentos fallidos y las reversiones anidadas. Así podemos detectar una discrepancia en el momento en que aparece.
+
+Al emparejar las semillas, comprobamos que el cálculo incremental conserva el recorrido de la reparación en el caso ensayado si mantenemos el orden y la lógica aleatoria. Esta comprobación aísla el efecto de la optimización. Evaluamos por separado la estrategia adaptativa, que incorpora nuevas intervenciones para completar los cuadrantes y puede modificar la solución final.
 
 \section{Metodología de la batería S, M y L}
 
-El banco utiliza tres instancias sintéticas de urgencias con competencias, ausencias, preferencias e historial. Para confirmar que cada una admite una solución, comprobamos con el evaluador completo un cuadrante testigo que proporciona el generador. A continuación, el algoritmo construye su propia población sin incorporar ese testigo.
+La batería utiliza tres instancias sintéticas de urgencias. S es el escenario pequeño, M el mediano y L el grande. A medida que aumenta la talla, crecen el horizonte, la plantilla y las plazas que hay que cubrir. Las tres instancias incluyen competencias, ausencias, preferencias e historial. Antes de ejecutar la búsqueda, comprobamos con el evaluador completo que el cuadrante testigo de cada instancia es factible. El algoritmo construye después su población sin incorporar ese testigo.
 
-Comparamos el motor original, que evaluaba el cuadrante completo en cada intento de reparación, con el motor de reparación incremental adaptativa. Emparejamos las ejecuciones por instancia y semilla, de la 42 a la 46. Fijamos una élite, probabilidad de cruce $0{,}85$, mutación por gen $0{,}08$ y paciencia de 15 generaciones. Ejecutamos el plan en Windows 11 con CPython 3.14.7 sobre un AMD Ryzen 7 5700X, con un proceso de cálculo por caso. El supervisor limitó la memoria comprometida a 512\,MiB y el tiempo global a 720\,s por batería.
+Comparamos el motor original, que reevaluaba todo el cuadrante al probar cada inserción, con el motor de reparación incremental adaptativa. Emparejamos las ejecuciones por instancia y por semilla, de la 42 a la 46. Fijamos una élite, una probabilidad de cruce de $0{,}85$, una probabilidad de mutación por gen de $0{,}08$ y una paciencia de 15 generaciones. Ejecutamos la batería en Windows 11 con CPython 3.14.7 sobre un AMD Ryzen 7 5700X, con un proceso de cálculo por caso. El supervisor limitó la memoria comprometida a 512\,MiB y el tiempo global a 720\,s por batería.
 
 \begin{table}[htbp]
   \centering
@@ -23,7 +66,7 @@ Comparamos el motor original, que evaluaba el cuadrante completo en cada intento
   \renewcommand{\arraystretch}{1.3}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
     \hline
-    Caso & Días & Personas & Plazas & Población & \mbox{Gen.\ tras G0} & Torneo & \mbox{Plazo (s)} \\
+    Caso & Días & Personas & Plazas & Población & \mbox{Gen.\ tras $G_0$} & Torneo & \mbox{Plazo (s)} \\
     \hline
     S & 14 & 18 & 112 & 5 & 9 & 3 & 25 \\
     M & 28 & 42 & 528 & 2 & 3 & 1 & 45 \\
@@ -33,8 +76,9 @@ Comparamos el motor original, que evaluaba el cuadrante completo en cada intento
 \end{table}
 
 \section{Resultados antes y después de optimizar}
+\label{sec:resultados-rendimiento}
 
-La tabla~\ref{tab:impacto-rendimiento} distingue el coste de construir y evaluar la población inicial (G0) del tiempo medio de las generaciones posteriores (G1+). El tiempo total del algoritmo genético (AG) excluye el arranque y la preparación de la instancia. El pico mide la memoria comprometida del proceso de cálculo.
+La tabla~\ref{tab:impacto-rendimiento} distingue el tiempo de construcción y evaluación de la población inicial ($G_0$) del tiempo medio de las generaciones posteriores ($G_{1+}$). En el tiempo total del algoritmo genético (AG) medimos el cálculo desde la instancia preparada, por lo que el arranque queda fuera de ese tramo. Para el proceso de cálculo registramos también el pico de memoria comprometida.
 
 \begin{table}[htbp]
   \centering
@@ -46,8 +90,8 @@ La tabla~\ref{tab:impacto-rendimiento} distingue el coste de construir y evaluar
     \hline
     Métrica, original \(\to\) adaptativo & S & M & L \\
     \hline
-    G0 (s) & \(1{,}247 \to 0{,}036\) & \(12{,}862 \to 0{,}090\) & \(72{,}840 \to 0{,}254\) \\
-    G1+ (s) & \(0{,}831 \to 0{,}022\) & \(4{,}802 \to 0{,}032\) & \(26{,}819 \to 0{,}095\) \\
+    $G_0$ (s) & \(1{,}247 \to 0{,}036\) & \(12{,}862 \to 0{,}090\) & \(72{,}840 \to 0{,}254\) \\
+    $G_{1+}$ (s) & \(0{,}831 \to 0{,}022\) & \(4{,}802 \to 0{,}032\) & \(26{,}819 \to 0{,}095\) \\
     AG total (s) & \(8{,}723 \to 0{,}229\) & \(27{,}268 \to 0{,}185\) & \(99{,}659 \to 0{,}349\) \\
     Llamadas desde reparación & \(9\,929{,}4 \to 0\) & \(6\,393 \to 0\) & \(9\,516 \to 0\) \\
     Pico (MiB) & \(20{,}93 \to 21{,}29\) & \(21{,}06 \to 22{,}47\) & \(21{,}44 \to 23{,}91\) \\
@@ -56,19 +100,34 @@ La tabla~\ref{tab:impacto-rendimiento} distingue el coste de construir y evaluar
   \end{tabular}
 \end{table}
 
-El principal coste del motor original era volver a comprobar los descansos, los solapamientos, las rachas y los acumulados de todo el cuadrante cada vez que la reparación probaba una asignación. La propia construcción de G0 concentraba buena parte del tiempo, antes de que intervinieran la selección, el cruce y la mutación. Para aislar el efecto de la verificación incremental mantuvimos el orden aleatorio de asignación y obtuvimos las mismas 15 trazas de puntuación que con el motor original. La repetición con el motor optimizado reprodujo también las trazas de la variante adaptativa. El evaluador completo siguió puntuando los cromosomas de la población, con una media de 41, 5 y 3 llamadas en S, M y L, respectivamente.
+El motor original dedicaba la mayor parte del trabajo a volver a comprobar descansos, solapamientos, rachas y acumulados de todo el cuadrante cada vez que la reparación probaba una asignación. Buena parte de ese coste se concentraba en la construcción de $G_0$, antes de la selección, el cruce y la mutación. Para aislar el efecto de las comprobaciones incrementales, mantuvimos el orden aleatorio de asignación y obtuvimos las mismas 15 trazas de puntuación que con el motor original. Al repetir las ejecuciones con el motor optimizado también reprodujimos las trazas de la variante adaptativa. El evaluador completo siguió puntuando los cromosomas de la población, con una media de 41, 5 y 3 llamadas en S, M y L, respectivamente.
 
-En L, con 35 días, 80 profesionales y 1\,220 plazas, G0 fue unas 287 veces más rápida y el tiempo medio del AG pasó de 99,659 a 0,349\,s. El aumento de 2,47\,MiB en el pico medio de memoria fue modesto frente al ahorro de tiempo. En el equipo y con el presupuesto medidos, la reducción hace viable recalcular el cuadrante durante su revisión, una tarea que con el tiempo de espera original encajaba mejor en un proceso por lotes. La medición se refiere al cálculo del motor, por lo que la latencia de la aplicación completa queda por medir.
+En L, con 35 días, 80 profesionales y 1\,220 plazas, la población inicial ($G_0$) se construyó y evaluó unas 287 veces más rápido, y el tiempo medio del AG pasó de 99,659 a 0,349\,s. El pico medio de memoria aumentó 2,47\,MiB. En el equipo y con el presupuesto ensayados, este ahorro permite recalcular el cuadrante durante la revisión, una tarea que con el tiempo original se ajustaba mejor a un proceso por lotes. La medición cuantifica el cálculo del motor y deja para una evaluación posterior la latencia de la aplicación completa.
 
-En cada batería, las 15 ejecuciones partieron de una población que ya contenía un cuadrante factible y terminaron con todas las plazas cubiertas. La reparación adaptativa, que puede recurrir a intercambios y a MRV si quedan vacantes, resuelve así la cobertura durante la construcción inicial en las instancias medidas. A partir de ahí, las generaciones posteriores pueden mejorar el reparto de horas, noches y festivos o atender más preferencias, siempre con prioridad para la factibilidad. El coste final con la estrategia adaptativa se mantuvo para cada semilla de M y L respecto al motor original. En S, la cobertura se mantuvo y el coste blando varió en ambos sentidos, con mejoras en tres semillas y empeoramientos en dos.
+En cada batería, las 15 ejecuciones partieron de una población con al menos un cuadrante factible y terminaron con todas las plazas cubiertas. En las instancias ensayadas, la reparación adaptativa resuelve la cobertura durante la construcción inicial y puede recurrir a intercambios y a MRV cuando aparecen vacantes. En las generaciones posteriores, la búsqueda puede mejorar las preferencias atendidas o el reparto de horas, noches y festivos con prioridad para la factibilidad. Respecto al motor original, la estrategia adaptativa conservó el coste final en cada semilla de M y L. En S se mantuvo la cobertura y el coste blando mejoró en tres semillas y empeoró en dos.
 
-Los resultados por caso en CSV y las trazas por generación en JSON están en \path{studies/performance/datos/}. El directorio \path{bateria} corresponde al motor original y \path{fase4-bateria} al adaptativo. El informe \path{studies/performance/INFORME_RENDIMIENTO.md} documenta las comparaciones y el perfilado.
+El anexo~\ref{A:evidencias} recoge los resultados por semilla. El apartado~\ref{sec:reproduccion-rendimiento} explica cómo repetir la batería y localizar los archivos de ambas versiones del motor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{tiempo-bateria.pdf}
+\caption{Tiempo de búsqueda del motor original y del adaptativo. Cada punto es la media de cinco semillas y cada segmento su rango. Datos de la batería del repositorio.}
+\label{fig:tiempo-bateria}
+\end{figure}
+
+\subsection{Interpretación de las mejoras de rendimiento}
+
+Representamos los tiempos en escala logarítmica en la figura~\ref{fig:tiempo-bateria}, pues difieren en más de un orden de magnitud y la separación horizontal expresa relaciones multiplicativas. Según las medias de la tabla~\ref{tab:impacto-rendimiento}, el motor adaptativo reduce el tiempo aproximadamente 38 veces en S, 147 en M y 286 en L, con los presupuestos de cada caso. Una instancia puede requerir más tiempo aun con menos generaciones si cada construcción recorre más plazas y debe comprobar más interacciones.
+
+Al comprobar las inserciones de forma incremental, eliminamos las llamadas al evaluador completo desde la reparación. El tiempo total sigue incluyendo la inicialización del estado, la construcción, la evaluación de la población, la selección y los demás operadores, además del trabajo de mantener actualizado el estado. Por ello, presentamos el tiempo y el número de llamadas como medidas que iluminan aspectos distintos de la optimización.
+
+El aumento de memoria es compatible con el mantenimiento de calendarios y acumulados actualizados. Como el pico corresponde al proceso de cálculo en su conjunto, interpretamos esa diferencia en el ámbito del proceso. Para medirla en otro entorno, habría que repetir la batería con la misma entrada y el mismo protocolo. La tabla~\ref{tab:rendimiento-semillas} del anexo recoge las parejas y permite examinar el comportamiento de la variante adaptativa en cada semilla.
 
 \section{Calidad y límites de la comparación}
 
 \subsection{Comparación a igual número de candidatos}
 
-Comparamos el AG con la construcción repetida en cuatro instancias sintéticas, con las semillas 42 a 46. Ambos métodos emplearon el mismo evaluador completo y la misma reparación incremental adaptativa. Para cada semilla partieron de los mismos diez candidatos. Con dos élites y diez generaciones adicionales, el AG generó 80 hijos. La construcción repetida invirtió el presupuesto restante en reparar 80 cromosomas vacíos. La comparación iguala los 90 candidatos nuevos por método. El trabajo dentro de una reparación y el número de evaluaciones completas pueden variar. Se contabiliza primero el número de incumplimientos duros \(H\) y, en caso de empate, el coste blando \(B\).
+Comparamos el AG con la construcción repetida en cuatro instancias sintéticas, con las semillas 42 a 46. Para cada semilla, ambos métodos utilizaron el mismo evaluador completo y la misma reparación incremental adaptativa y partieron de los mismos diez candidatos. Con dos élites y diez generaciones adicionales, el AG generó 80 hijos, mientras que la construcción repetida dedicó el presupuesto restante a reparar 80 cromosomas vacíos. Este diseño iguala los 90 candidatos nuevos por método, aunque pueden variar el trabajo de reparación y el número de evaluaciones completas. Comparamos primero los incumplimientos duros \(H\) y, a igualdad de incidencias, el coste blando \(B\).
 
 \begin{table}[htbp]
   \centering
@@ -88,15 +147,21 @@ Comparamos el AG con la construcción repetida en cuatro instancias sintéticas,
   \end{tabular}
 \end{table}
 
-En la semana de equidad, 12 profesionales con las mismas competencias cubrieron 42 plazas. Ambos métodos fueron factibles desde el lote inicial. El AG redujo el coste blando en las cinco comparaciones. La penalización media por preferencias disminuyó de 38,80 a 23,60. La suma de los componentes de equidad pasó de 8,28 a 8,67. En la UCI con refuerzo, 17 profesionales cubrieron 59 plazas, entre ellas una guardia renal de 24 horas. Ambos métodos detectaron factibilidad en el lote inicial en las cinco semillas. El AG redujo el coste blando final en las cinco comparaciones.
+En la semana de equidad, 12 profesionales con las mismas competencias cubrieron 42 plazas. Ambos métodos alcanzaron la factibilidad en el lote inicial y el AG redujo el coste blando en las cinco comparaciones. La penalización media por preferencias pasó de 38,80 a 23,60, mientras que la suma de las componentes de equidad pasó de 8,28 a 8,67. En la UCI con refuerzo, 17 profesionales cubrieron 59 plazas, entre ellas una guardia renal de 24 horas. Los dos métodos encontraron una propuesta factible en el lote inicial de las cinco semillas y el AG redujo el coste blando final en las cinco comparaciones.
 
-En la variante con baja, los tres profesionales cualificados para la guardia renal del jueves estaban ausentes. Por ello, cualquier cuadrante incumple al menos una restricción dura. Los dos métodos alcanzaron ese mínimo en las cinco semillas y el evaluador identificó siempre la misma plaza vacante. El modelo da el mismo peso duro a cada vacante, por lo que este resultado acredita la localización del déficit estructural.
+En la variante con baja, los tres profesionales cualificados para la guardia renal del jueves estaban ausentes, de modo que cualquier cuadrante incumple al menos una restricción dura. Ambos métodos alcanzaron ese mínimo en las cinco semillas y el evaluador identificó en todas ellas la misma plaza vacante. Como el modelo asigna el mismo peso duro a cada vacante, la coincidencia con la cota acredita que localizamos el déficit estructural.
 
-La instancia de frontera abarca el final de octubre y un cambio de semana ISO. Diez comprobaciones dirigidas incluyen asignaciones justo en el mínimo de descanso de 24 horas, en el tope mensual de 32 horas y en el semanal de 24 horas. Una hora por encima de cada tope activa la incidencia del período correspondiente. La enumeración de las 108 asignaciones completas compatibles con las competencias encontró 21 cuadrantes factibles. Los dos métodos alcanzaron en las cinco semillas el mínimo exacto de coste blando, \(B=0{,}375\).
+La instancia de frontera abarca el final de octubre y un cambio de semana ISO. En diez comprobaciones dirigidas examinamos, entre otros casos, asignaciones justo en el mínimo de descanso de 24 horas, en el tope mensual de 32 horas y en el semanal de 24 horas. Una hora por encima de cada tope activa la incidencia del período correspondiente. Al enumerar las 108 asignaciones completas compatibles con las competencias, encontramos 21 cuadrantes factibles. En las cinco semillas, ambos métodos alcanzaron el mínimo exacto de coste blando, \(B=0{,}375\).
+
+\subsubsection{Qué aporta partir de la misma población}
+
+Fijamos los primeros diez candidatos de cada semilla como punto de partida común para distinguir las mejoras posteriores de las diferencias en calidad inicial. Si la mejor propuesta inicial es factible, el AG puede mejorarla reutilizando asignaciones de los candidatos evaluados, mientras que la referencia invierte el presupuesto en nuevas construcciones. En la instancia de equidad, las reducciones de coste recogidas en el anexo aparecen en las cinco parejas. La mejora se explica en parte por un mayor cumplimiento de las preferencias y convive con un pequeño aumento medio en la suma de las componentes de reparto.
+
+En la UCI con baja, una vez alcanzado el mínimo de incidencias, reducir \(B\) a igualdad de \(H=1\) permite elegir entre propuestas parciales comparables. La vacante de la guardia sigue visible y la mejora de coste se interpreta sobre las demás asignaciones. Para comparar estos resultados con cuadrantes completos sería preciso disponer de una métrica que justificara el efecto de una vacante sobre el reparto.
 
 \subsection{Comparación a igual tiempo de pared}
 
-Repetimos las pruebas de equidad y UCI con refuerzo con 15 semillas nuevas (101 a 115), orden alternado de los métodos y datos precalculados antes del cronómetro. Registramos la mejor puntuación disponible a tres plazos por instancia. El AG publica al cierre de cada generación. La construcción repetida publica al cierre del lote inicial y, a partir de ahí, tras cada candidato. En un corte solo se admiten resultados publicados dentro del plazo. Los tres cortes de una semilla proceden de la misma ejecución. El nuevo conjunto de semillas permite comprobar la repetibilidad dentro de las dos instancias.
+Repetimos las pruebas de equidad y UCI con refuerzo con 15 semillas nuevas (101 a 115), alternando el orden de los métodos y preparando los datos antes de iniciar el cronómetro. Para cada instancia registramos la mejor puntuación disponible al vencer tres plazos. El AG publica al cierre de cada generación, mientras que la construcción repetida publica al concluir el lote inicial y, a partir de ahí, tras cada candidato. En cada corte consideramos los resultados publicados hasta ese momento. Como los tres cortes de cada semilla proceden de una sola ejecución, el nuevo conjunto de semillas permite examinar la repetibilidad dentro de las dos instancias.
 
 \begin{table}[htbp]
   \centering
@@ -118,11 +183,76 @@ Repetimos las pruebas de equidad y UCI con refuerzo con 15 semillas nuevas (101 
   \end{tabular}
 \end{table}
 
-A 0,50\,s en UCI, la construcción repetida disponía de un cuadrante factible en las 15 semillas. El AG aún no había publicado la población inicial en dos ejecuciones. En los 13 pares comparables, el genético ganó tres, empató nueve y perdió uno. A 3\,s, ambos métodos fueron factibles en todas las semillas y el AG obtuvo menor coste blando en las 15. En equidad, a 0,30\,s, el AG ganó 14 de las 15 comparaciones. A esos plazos el AG también produjo más candidatos con puntuación. La prueba por número de candidatos controla esa diferencia de volumen, mientras que la prueba a tiempo fijo mide el resultado que cada método entrega dentro del plazo. Los tiempos dependen del equipo y de la granularidad con que cada método publica sus resultados.
+A 0,50\,s en UCI, la construcción repetida ya disponía de un cuadrante factible en las 15 semillas y el AG aún no había publicado la población inicial en dos ejecuciones. En los 13 pares comparables, el genético ganó tres, empató nueve y perdió uno. A 3\,s, ambos métodos habían alcanzado la factibilidad en todas las semillas y el AG obtuvo un coste blando menor en las 15. En equidad, a 0,30\,s, el AG ganó 14 de las 15 comparaciones. A esos plazos también produjo más candidatos con puntuación. La prueba a igual número de candidatos controla esa diferencia de volumen, mientras que la prueba a tiempo fijo mide qué entrega cada método en el plazo disponible. Los tiempos dependen del equipo y de la frecuencia con que cada método comunica sus resultados.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{calidad-a-tiempo.pdf}
+\caption{Coste blando medio entre los resultados factibles disponibles en cada plazo. Datos del fichero \texttt{tiempo\_pared.csv}.}
+\label{fig:calidad-a-tiempo}
+\end{figure}
+
+La figura~\ref{fig:calidad-a-tiempo} representa los tres cortes de cada instancia y une las medias observadas para mostrar cómo evolucionan entre plazos. Interpretamos el primer punto de la UCI junto con el recuento de la tabla~\ref{tab:calidad-tiempo}, porque la media del AG se calcula con 13 resultados y la de la referencia con 15. Por ello, la comparación se apoya en parejas observadas al mismo plazo y con el mismo número de incumplimientos. En el anexo~\ref{A:evidencias} mostramos cómo leer una pareja a partir del fichero exportado.
 
 \subsection{Escala y densidad de demanda}
 
-La serie principal de escala aplicó el AG adaptativo a calendarios de 7, 30 y 365 días con 12, 24 y 36 profesionales y 6, 9 y 12 plazas diarias, respectivamente. Cada instancia se ejecutó con tres semillas, tres individuos iniciales, una élite y una generación adicional. Las nueve ejecuciones cubrieron todas las plazas. Los tiempos medianos de pared, incluido el arranque del proceso, fueron 0,22, 0,28 y 2,86\,s. El calendario anual cubrió 4\,380 plazas y obtuvo costes blandos entre 44,41 y 49,68.
+En la serie principal aplicamos el AG adaptativo a calendarios de 7, 30 y 365 días, con 12, 24 y 36 profesionales y 6, 9 y 12 plazas diarias, respectivamente. Ejecutamos cada instancia con tres semillas, tres individuos iniciales, una élite y una generación adicional. Las nueve ejecuciones cubrieron todas las plazas y los tiempos medianos de pared, incluido el arranque del proceso, fueron 0,22, 0,28 y 2,86\,s. El calendario anual cubrió 4\,380 plazas y obtuvo costes blandos entre 44,41 y 49,68.
 
-Para separar la densidad de demanda del horizonte, mantuvimos los 30 días, los 24 profesionales, las ausencias, las dos plazas especializadas de triaje por día y la configuración de búsqueda. Aumentar de 9 a 15 plazas diarias elevó el tiempo mediano de 0,28 a 11,60\,s. Los tres cuadrantes obtenidos dejaron entre 23 y 25 de las 450 plazas vacantes, con una cobertura entre el 94,44 y el 94,89\,\%. La factibilidad del caso denso queda abierta. La variación muestra que el coste de generar un cuadrante depende también de cuánto se ajusta la demanda a la disponibilidad de la plantilla. Los resultados por semilla y sus resúmenes se conservan en \path{studies/quality/results/}.
+Para estudiar la densidad de demanda con un horizonte fijo, mantuvimos los 30 días, los 24 profesionales, las ausencias, las dos plazas especializadas de triaje por día y la configuración de búsqueda. Al pasar de 9 a 15 plazas diarias, el tiempo mediano aumentó de 0,28 a 11,60\,s. En los tres cuadrantes quedaron vacantes entre 23 y 25 de las 450 plazas, con una cobertura entre el 94,44 y el 94,89\,\%. La factibilidad del caso denso queda abierta. La comparación muestra que el coste de construir el cuadrante depende también del ajuste entre la demanda y la disponibilidad de la plantilla. Conservamos los resultados por semilla y sus resúmenes junto con los demás datos del estudio de calidad.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{densidad-escala.pdf}
+\caption{Tiempo de pared para distintas demandas. Cada punto es la mediana de tres semillas y cada segmento el rango. Datos del fichero \texttt{escala.csv}.}
+\label{fig:densidad-escala}
+\end{figure}
+
+La figura~\ref{fig:densidad-escala} sitúa la variante mensual de 450 plazas junto a la mensual de 270 y a la anual. Con el mismo horizonte y número de personas, la variante mensual más densa tarda unas 42 veces más en la mediana y termina con vacantes. En el modo adaptativo, las vacantes durante la construcción activan fases adicionales de reparación. El cronómetro recoge el efecto conjunto, por lo que el número de intentos de cada fase requeriría una medida específica. El caso anual reúne más plazas totales distribuidas en otro horizonte y con otra plantilla. En conjunto, la cantidad de plazas, los dominios y la dificultad de cerrar los huecos condicionan el tiempo de cálculo.
+
+\section{Validez e interpretación de los resultados}
+
+\subsection{Qué se controla en cada comparación}
+
+El emparejamiento permite comparar los efectos dentro de cada instancia. En la batería mantenemos las semillas y los presupuestos al comparar motores y registramos el tamaño de la población, las generaciones y el plazo. En la comparación de calidad compartimos el constructor y el evaluador. A igualdad de candidatos, cada método puede comprobar un número distinto de inserciones. La comparación a tiempo fijo incorpora esa diferencia al rendimiento observado y tiene en cuenta cuándo se publica el resultado.
+
+Las generaciones y los candidatos sucesivos de una ejecución forman parte del mismo recorrido, al igual que los tres cortes temporales de cada semilla. Por ello, presentamos los recuentos por semilla y escenario e interpretamos cada plazo de forma independiente. Las muestras permiten describir el comportamiento en las instancias estudiadas. Ampliar el conjunto de semillas ayudaría a estabilizar las estimaciones dentro de cada instancia, mientras que añadir instancias permitiría estudiar su transferencia a otras configuraciones.
+
+\subsection{Validez de la medición de calidad}
+
+El indicador \(B\) combina cuatro componentes de la política de evaluación. Para interpretar una mejora en términos operativos, examinamos qué componentes la explican. En la instancia de equidad, el menor coste medio se debe principalmente a las preferencias y coincide con un aumento medio en la suma ponderada de las dispersiones. Una política que diera más peso a los festivos podría ordenar las propuestas de otra manera. Por ello, conservamos el desglose de las componentes.
+
+En una instancia pequeña, enumerar las combinaciones compatibles con las competencias permite conocer el óptimo y comprobar si la búsqueda lo encontró. Si una plaza carece de candidatos, el dominio vacío proporciona una cota para las incidencias duras y un cuadrante que cubre las demás plazas permite comprobar si se alcanza. Para los casos grandes presentamos la cobertura y el coste con el presupuesto medido. Estimar su distancia al óptimo requeriría una cota o una enumeración viable con otro método.
+
+\subsection{Transferencia a un centro asistencial}
+
+Los escenarios sintéticos permiten controlar las variables y reproducir los experimentos sin utilizar calendarios de personal real. Con ellos podemos provocar una vacante estructural, aislar una frontera temporal o variar la densidad con la misma plantilla. Para estudiar la utilidad en un servicio asistencial, habría que traducir sus reglas sobre rotaciones, permisos, saldos y cobertura, contrastar las propuestas con cuadrantes revisados por el equipo de planificación y observar el flujo con usuarios.
+
+Las pruebas automatizadas y el ejemplo del anexo~\ref{A:manual} muestran que se puede preparar una entrada, generar un cuadrante y exportarlo. En una sesión con personal de planificación comprobaríamos si encuentra el diagnóstico, interpreta la vacante y sabe qué revisar antes de volver a calcular. El apartado~\ref{sec:protocolo-usuarios} describe las tareas y cómo registrar el resultado de cada una.
+
+\subsection{Protocolo previsto para una evaluación con usuarios}
+\label{sec:protocolo-usuarios}
+
+Planteamos una sesión breve con personas que preparan o revisan cuadrantes. Todos los participantes empezarían con la misma versión del prototipo y el mismo ejemplo ficticio. Formularíamos las tareas por su objetivo, como actualizar una persona y mostrar el cambio en el calendario, para que cada participante decidiera cómo hacerlo.
+
+\begin{table}[htbp]
+\centering
+\caption{Tareas previstas y evidencias de finalización en una sesión moderada}
+\label{tab:protocolo-usuarios}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}YY@{}}
+\hline
+Tarea & Evidencia observable & Dificultad que ayuda a detectar \\
+\hline
+Actualizar a una persona y volver a generar & El nombre editado aparece en el cuadrante & Localización de la ficha y aplicación del cambio \\
+Conservar los dos formatos del resultado & El participante localiza un PDF y un JSON descargados & Diferencia entre exportar la entrada y guardar el resultado \\
+Revisar el caso sin plantilla & Encuentra el diagnóstico y explica la falta de cobertura & Interpretación del estado y de las vacantes \\
+Recuperar el escenario inicial & Vuelve a generar y localiza una propuesta factible & Recuperación tras cambiar datos y revisión de una nueva salida \\
+\hline
+\end{tabularx}
+\end{table}
+
+Para cada tarea registraríamos si se completa de forma autónoma, si requiere ayuda o si queda incompleta, además de los errores de interpretación y el tiempo empleado. Anotar por separado la espera de cálculo permitiría distinguir, por ejemplo, el tiempo que cuesta localizar el diagnóstico del que tarda el motor en elaborar la propuesta. La tabla~\ref{tab:protocolo-usuarios} concreta el resultado esperado y el aspecto de la interfaz que se examina en cada caso.
+
+En el caso de la plantilla vacía, la persona observadora pediría al participante que explique el resultado. Además de registrar si abre el diagnóstico, comprobaría si distingue una búsqueda que ha terminado de un cuadrante factible y si identifica qué dato revisaría para recuperar la cobertura. Los errores recurrentes se relacionarían con la pantalla, la etiqueta o el paso en el que aparecen.
+
+Para cada tarea registraríamos cuántas personas la completan sin ayuda, la mediana del tiempo y las dificultades observadas. Conservaríamos un registro anónimo por sesión y, tras ajustar la interfaz, repetiríamos las tareas afectadas.
+
 \end{document}

@@ -5,25 +5,23 @@
 
 \section{Metodología de desarrollo}
 
-Organizamos la verificación en torno a responsabilidades que pueden probarse por separado. Los casos de cobertura, descanso y ausencia aíslan las reglas del evaluador. La línea de comandos permite comprobar la búsqueda con una semilla fija, y las pruebas de integración comprueban que la interfaz accede al mismo núcleo mediante HTTP.
+Organizamos la verificación de modo que cada responsabilidad pueda comprobarse de forma independiente. Los casos de cobertura, descanso y ausencia aíslan las reglas del evaluador. Desde la línea de comandos, una semilla fija permite repetir el recorrido de la búsqueda. Las pruebas de integración completan la comprobación al verificar que la interfaz accede al mismo núcleo mediante HTTP.
 
-El repositorio conserva el código, las pruebas, la instancia ficticia y una salida de referencia. Cuando cambia una regla, los casos pequeños permiten aislar su efecto antes de comprobar la ejecución semanal. La semilla fija ayuda a reproducir las decisiones de la búsqueda y el resultado JSON permite inspeccionar las asignaciones y el diagnóstico desde la consola.
+Conservamos en el repositorio el código, las pruebas, la instancia ficticia y una salida de referencia. Cuando cambia una regla, utilizamos los casos pequeños para aislar su efecto antes de comprobar la ejecución semanal. La semilla fija permite reproducir las decisiones de búsqueda y el resultado en JSON facilita examinar desde la consola las asignaciones y su diagnóstico.
 
 \section{Implementación del núcleo}
 
-Implementamos el núcleo con la biblioteca estándar de Python. Los adaptadores JSON convierten fechas, horas, tipos y conjuntos para que las entidades del dominio puedan validar identificadores, contratos y turnos. Como las plazas de cobertura y los candidatos por competencias y ausencias dependen de la instancia, los calculamos una sola vez cuando se consultan por primera vez. El mismo criterio se aplica al inicio, el fin, la clasificación nocturna y los tramos horarios de cada turno. Así, la evaluación y la reparación reutilizan esos datos mientras exploran asignaciones distintas.
+Implementamos el núcleo con la biblioteca estándar de Python. La adaptación de la entrada JSON convierte fechas, horas, tipos y conjuntos de valores a las entidades del dominio, que validan los identificadores, los contratos y los turnos. Como la cobertura y los candidatos admisibles por competencias y ausencias dependen de la instancia, los calculamos una sola vez cuando se consultan por primera vez. Aplicamos el mismo criterio al inicio, el fin, la clasificación nocturna y los tramos horarios de cada turno, de modo que la evaluación y la reparación reutilicen esa información al examinar distintas asignaciones.
 
 \section{Algoritmo genético}
 
-Para construir la generación cero, el algoritmo aplica la reparación a cromosomas vacíos y registra el mejor individuo según la clave de incumplimientos duros y coste blando. En cada generación posterior conserva una élite y selecciona los progenitores por torneo. El cruce de un punto combina el prefijo de un individuo con el sufijo de otro, mientras que la mutación puede sustituir cada gen por un identificador o una vacante. Antes de incorporar los descendientes a la población, la reparación reconstruye las asignaciones para recuperar la cobertura que hayan podido perder.
+Construimos la generación cero aplicando la reparación a cromosomas vacíos y registramos el mejor individuo según la clave que reúne los incumplimientos duros y el coste blando. En cada generación posterior conservamos una élite y seleccionamos los progenitores por torneo. El cruce de un punto combina el prefijo de un individuo con el sufijo de otro, y la mutación puede sustituir el valor de cada gen por un identificador de profesional o una vacante. Antes de incorporar los descendientes a la población, la reparación reconstruye sus asignaciones para recuperar la cobertura que se haya podido perder.
 
-La función \path{calcular_fitness} calcula la puntuación completa y proporciona los códigos de incumplimiento y el desglose blando del mejor individuo. Puesto que dos cromosomas idénticos obtienen la misma evaluación, reutilizamos esa puntuación dentro de la generación y conservamos en la caché únicamente las evaluaciones de la élite al pasar a la siguiente. La búsqueda concluye cuando agota el número de generaciones posteriores a G0, alcanza la clave $(0, 0)$ o acumula el número configurado de generaciones sin mejora. Con la misma revisión, orden de los datos, configuración, semilla y entorno, el generador aleatorio local permite reproducir las decisiones.
+El evaluador completo puntúa cada propuesta y proporciona, para el mejor individuo, los códigos de incumplimiento y el desglose blando. Como dos cromosomas idénticos reciben la misma evaluación, reutilizamos su puntuación dentro de la generación y, al pasar a la siguiente, conservamos en la caché las evaluaciones de la élite. La búsqueda termina al alcanzar el máximo de generaciones posteriores a $G_0$, al obtener la clave $(0, 0)$ o al acumular el número configurado de generaciones sin mejora. El generador pseudoaleatorio local permite reproducir las decisiones cuando se mantienen la revisión del código, el orden de los datos, la configuración, la semilla y el entorno.
 
-El algoritmo~\ref{alg:genetico} combina la evaluación del algoritmo~\ref{alg:fitness} con la reparación del algoritmo~\ref{alg:reparar}. Cada torneo elige el individuo de menor clave de una muestra sin reemplazo, acotada por el tamaño de la población. Si se omite el cruce o hay menos de dos genes, la mutación parte del primer progenitor. Durante la búsqueda, una función de control opcional puede interrumpir la ejecución y otra puede comunicar el progreso de cada generación.
+El algoritmo~\ref{alg:genetico} integra la evaluación del algoritmo~\ref{alg:fitness} y la reparación del algoritmo~\ref{alg:reparar}. Para elegir un progenitor, cada torneo toma una muestra sin reemplazo, acotada por el tamaño de la población, y selecciona el individuo de menor clave. Si se omite el cruce o el cromosoma tiene menos de dos genes, la mutación parte del primer progenitor. Durante el cálculo, podemos utilizar una función de control para interrumpir la ejecución y otra para comunicar el progreso de cada generación.
 
 \begin{algoritmo}[htbp]
-  \caption{Búsqueda genética con reparación y caché poblacional}
-  \label{alg:genetico}
   \begin{pseudocodigo}
     \palabraclave{Entrada:} instancia y configuración del algoritmo genético. \\
     Inicializar el generador aleatorio local con la semilla configurada. \\
@@ -46,25 +44,69 @@ El algoritmo~\ref{alg:genetico} combina la evaluación del algoritmo~\ref{alg:fi
     \> \> Reparar el descendiente con el modo configurado y añadirlo a $G_{g+1}$. \\
     \palabraclave{Devolver} $x^\ast$, su evaluación, la traza, la duración y la configuración.
   \end{pseudocodigo}
+  \caption{Búsqueda genética con reparación y caché poblacional}
+  \label{alg:genetico}
 \end{algoritmo}
+
+\subsection{Lectura de una generación}
+
+Al inicializar la búsqueda construimos \(p\) cromosomas reparando propuestas vacías. Cada construcción parte del mismo problema y recorre las plazas en orden aleatorio, lo que permite obtener distintos cuadrantes antes de seleccionar progenitores. Si la población inicial contiene una solución factible, las generaciones posteriores pueden conservarla mientras buscan mejoras de coste blando. Si quedan vacantes, sigue teniendo prioridad reducir las incidencias duras.
+
+Consideremos una población de cuatro individuos con claves \((0,18)\), \((0,21)\), \((1,5)\) y \((2,2)\). Si un torneo enfrenta al segundo con el tercero, seleccionamos el segundo porque cumple las condiciones obligatorias. Si otro enfrenta al primero con el segundo, seleccionamos el primero por su menor coste blando. Ambos ganadores pueden aportar asignaciones a un descendiente. Una vez reparado, el hijo recibe su propia clave de evaluación para que se lo pueda comparar con el resto de la población.
+
+Con una élite, el cromosoma de clave \((0,18)\) pasa a $G_1$ sin modificaciones y la población se completa con tres descendientes. Si el mejor descendiente obtiene \((0,15)\), registramos la mejora en la traza. Con \((0,20)\), en cambio, la traza conserva \((0,18)\) gracias a la copia de la élite. El contador de paciencia aumenta cada vez que la mejor clave se mantiene. Así, con paciencia tres y sin mejora desde $G_0$, la búsqueda termina tras $G_3$ si antes no alcanza otro límite.
+
+\subsection{Presupuesto y parámetros}
+
+Con población \(p\), élite \(e\) y un máximo de \(g\) generaciones después de $G_0$, podemos construir hasta \(p+g(p-e)\) candidatos nuevos. Con \(p=10\), \(e=2\) y \(g=10\), el presupuesto comprende diez candidatos iniciales y ochenta descendientes. La élite ocupa un lugar en la población siguiente con candidatos ya generados. Los duplicados, la reutilización de evaluaciones y las paradas anticipadas ayudan a explicar por qué el número de candidatos nuevos puede diferir del número de llamadas al evaluador.
+
+El tamaño del torneo determina cuántos individuos compiten al seleccionar un progenitor. Con un torneo de tamaño uno, la elección es aleatoria. Con tamaño tres, gana el mejor entre hasta tres propuestas. La mutación, por su parte, se decide de forma independiente para cada gen. En un vector de 100 plazas y con probabilidad \(0{,}08\), esperamos ocho sorteos antes de reparar. Algunos reproducen el valor previo y otros dan lugar a incompatibilidades que se corrigen durante la reparación, por lo que el número final de genes modificados puede ser mayor o menor.
+
+\begin{table}[htbp]
+\centering
+\caption{Interpretación de parámetros y observables de la búsqueda}
+\label{tab:ajustes-ag}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}YY@{}}
+\hline
+Parámetro & Qué cambia en el cálculo & Qué se observa al comparar \\
+\hline
+Población & Número inicial de candidatos y tamaño de cada generación & Trabajo de arranque y variedad inicial \\
+Élite & Número de cromosomas copiados a la generación siguiente & Protección del mejor resultado y huecos para descendientes \\
+Torneo & Tamaño de la muestra para seleccionar un progenitor & Presión a favor de candidatos mejor puntuados \\
+Cruce y mutación & Probabilidades de recombinar y volver a sortear genes & Cambios sometidos a evaluación y reparación \\
+Generaciones y paciencia & Límite de iteraciones y parada por falta de mejora & Presupuesto máximo y trayectoria explorada \\
+Semilla y reparación & Recorrido pseudoaleatorio y forma de construir propuestas & Reproducibilidad y respuesta ante vacantes \\
+\hline
+\end{tabularx}
+\end{table}
+
+Para reproducir el recorrido de la búsqueda utilizamos un generador pseudoaleatorio local~\cite{pythonRandom}, cuyo estado es independiente del de otros módulos. Interpretamos la semilla junto con la versión del código, los datos y la configuración, ya que un cambio en el número de sorteos de un operador puede alterar el recorrido aun con la misma semilla. El tiempo de ejecución puede variar incluso cuando se reproduce el cromosoma.
 
 \subsection{Cuello de botella y reparación incremental}
 
-Los perfiles del motor de referencia mostraron que el evaluador completo acumulaba más del 98\,\% del tiempo. Cada intento de inserción volvía a evaluar el cuadrante aunque solo cambiara una plaza. Para reducir ese coste, reutilizamos los datos estáticos de turnos y plazas, conservamos el recuento de incumplimientos duros entre intentos de reparación e incorporamos una caché para evitar puntuar cromosomas idénticos en la población. Estas medidas redujeron las llamadas, pero la reparación aún necesitaba evaluar el cuadrante completo para comprobar las inserciones que no podía descartar de antemano.
+Al perfilar el motor de referencia observamos que el evaluador completo concentraba más del 98\,\% del tiempo, porque cada intento de inserción volvía a evaluar el cuadrante entero aunque cambiara una sola plaza. Para reducir ese coste, reutilizamos los datos estáticos de turnos y plazas, conservamos el recuento de incumplimientos duros entre intentos e incorporamos una caché para evitar puntuar cromosomas idénticos. Con estas medidas redujimos las llamadas al evaluador. Las inserciones que superaban los filtros iniciales seguían requiriendo una evaluación completa, lo que motivó el paso al cálculo incremental.
 
-Con \texttt{EstadoReparacion} sustituimos las consultas al evaluador completo dentro del bucle de reparación por un estado incremental reversible. Parte de un cromosoma vacío y de los calendarios de cada profesional, inicializados con el historial. En cada intento actualiza solo los intervalos, acumulados, rachas y preferencias afectados. Si una infracción nueva anula la mejora de cubrir la vacante, el estado revierte los cambios en orden inverso. El mecanismo admite intentos anidados y sustenta la reparación adaptativa, que recurre a intercambios y a la heurística MRV si quedan vacantes. El informe \path{studies/performance/INFORME_RENDIMIENTO.md} recoge los perfiles y las comparaciones que permiten distinguir el efecto de cada cambio.
+Para evitar reevaluar todo el cuadrante en cada intento, inicializamos un estado incremental con un cromosoma vacío y los calendarios individuales, incluido el historial. Al probar una asignación sólo actualizamos los intervalos, los acumulados, las rachas y las preferencias afectados. Si cubrir la plaza introduce otro incumplimiento y el recuento no mejora, deshacemos los cambios en orden inverso. Esta reversión admite intentos anidados, como los que necesita un traslado con relevo. El apartado~\ref{sec:resultados-rendimiento} muestra cuánto cambió el tiempo de cálculo y qué ocurrió con la cobertura.
+
+\subsection{Ejemplo de comprobación incremental}
+
+Consideremos una plaza pendiente que empieza a las 15:00 y una candidata cuyo turno anterior termina a las 08:00, con un descanso mínimo de doce horas. Antes del intento existe una incidencia por la vacante. La inserción la elimina, pero introduce otra por descanso insuficiente. Como el recuento de incumplimientos duros se mantiene, revertimos la asignación tentativa y restauramos la agenda, los acumulados de horas y las demás estructuras afectadas.
+
+Si otra profesional puede ocupar la plaza, la inserción elimina la incidencia por vacante sin añadir ninguna. En ese caso aceptamos la asignación y conservamos los nuevos acumulados, que sirven de base para las comprobaciones posteriores. El cambio afecta a las consultas que dependen de la persona implicada y de los valores agregados correspondientes.
+
+La reversión es especialmente útil cuando probamos un relevo. Retirar a una persona de su turno y asignarla a una vacante son dos pasos de un mismo intento, que sólo podemos confirmar al encontrar un relevo compatible para la plaza de origen. El estado registra los cambios para deshacerlos en orden inverso cuando la cadena falla. Las pruebas comprueban tanto la reversión de una inserción individual como la de la cadena completa, incluidos sus intentos internos.
+
+Para validar la optimización contrastamos el recuento de incidencias duras y las componentes blandas del estado incremental con los del evaluador completo. El primero se aplica durante la reparación de cromosomas con datos ya validados, mientras que el evaluador comprueba también los identificadores y genera el diagnóstico. Esta distinción permite reducir el trabajo durante la búsqueda y verificar con una referencia común que se conserva la regla de aceptación.
 
 \subsection{Prioridad por escasez e intercambios}
 
-La estrategia \texttt{adaptativa} comienza recorriendo las plazas en orden aleatorio. Para cada una, da prioridad al gen heredado y, a continuación, a quienes tienen menos horas acumuladas en relación con su jornada. Si la primera construcción deja vacantes, intenta cubrirlas directamente y, cuando hace falta, prueba un intercambio. En ese caso, un profesional pasa a la vacante y otro ocupa su plaza de origen. La reparación confirma la cadena completa solo si reduce el número de vacantes sin introducir otros incumplimientos.
+La reparación adaptativa comienza con un recorrido aleatorio de las plazas. Para cada plaza damos prioridad a la asignación heredada y, a continuación, a las personas con menos horas acumuladas en proporción a su jornada. Si la construcción deja vacantes, probamos una inserción directa y, cuando hace falta, un traslado con relevo: una persona pasa a la vacante y otra ocupa la plaza de origen. Confirmamos la cadena completa únicamente si reduce las vacantes sin introducir otros incumplimientos.
 
-Si aún quedan huecos, el algoritmo construye otra propuesta desde un cromosoma vacío mediante MRV (\textit{minimum remaining values}). Prioriza el turno con menos candidatos viables porque postergarlo puede agotar las pocas opciones disponibles. Al reservar esta heurística para cuando persisten vacantes, evitamos calcular los conjuntos de candidatos en cuadrantes ya completos. Tras cada asignación, solo actualizamos los conjuntos que pueden verse afectados. Después de aplicar los intercambios a la propuesta MRV si quedan huecos, comparamos las dos propuestas por incumplimientos duros y coste blando. La estrategia \texttt{mrv} comienza con esa heurística y la \texttt{aleatoria} se limita a recorrer las plazas en orden aleatorio. La exploración acotada puede dejar vacantes incluso si existe un cuadrante factible.
+Si persisten vacantes, construimos otra propuesta desde un cromosoma vacío mediante la heurística MRV (\textit{minimum remaining values}). La prioridad recae en la plaza con menos candidatos viables, ya que posponerla puede agotar sus opciones. Reservar esta fase para los casos con vacantes evita calcular los dominios en cuadrantes ya completos. Tras cada asignación actualizamos sólo los conjuntos que pueden verse afectados. Si la propuesta obtenida con MRV todavía tiene huecos, probamos intercambios y después comparamos ambas propuestas por incidencias duras y coste blando. El modo MRV empieza con la heurística, mientras que el modo aleatorio se limita a recorrer las plazas en el orden barajado. Debido al carácter acotado de la búsqueda, puede quedar una vacante incluso cuando existe un cuadrante factible.
 
-El algoritmo~\ref{alg:reparar} recoge las tres estrategias. El estado comienza con una incidencia por vacante, de modo que una inserción admisible reduce $H$ en una unidad. Los candidatos se filtran por competencias y ausencias. El orden favorece el gen heredado y la menor carga de horas relativa a la jornada, con desempate aleatorio. En MRV, los dominios se comparten entre plazas de un mismo turno, se comprueban con inserciones reversibles y se desempatan por el orden barajado de las plazas. Si el dominio de una plaza está vacío al visitarla, puede intentarse cubrir más adelante mediante relevo.
+El algoritmo~\ref{alg:reparar} reúne las tres estrategias. Partimos de una incidencia por cada vacante, de modo que una inserción admisible reduce $H$ en una unidad. Filtramos las candidaturas por competencias y ausencias y damos prioridad a la asignación heredada y a la menor carga de horas respecto a la jornada, con desempate aleatorio. En MRV compartimos los dominios entre plazas del mismo turno, comprobamos la viabilidad mediante inserciones reversibles y desempatamos con el orden barajado de las plazas. Si el dominio está vacío al visitar una plaza, un relevo puede ofrecer más adelante otra vía para cubrirla.
 
 \begin{algoritmo}[htbp]
-  \caption{Reparación incremental con construcción adaptativa}
-  \label{alg:reparar}
   \begin{pseudocodigo}
     \palabraclave{Entrada:} cromosoma heredado $x$, instancia, generador y modo de reparación. \\
     Barajar el orden de plazas $\pi$ e inicializar el estado vacío $S$ con el historial. \\
@@ -91,36 +133,75 @@ El algoritmo~\ref{alg:reparar} recoge las tres estrategias. El estado comienza c
     \> \> Si sigue vacía, probar un traslado a la vacante y un relevo en la plaza de origen. \\
     \> \> Confirmar si el traslado conserva $H$ y el relevo lo reduce. Si falla, revertir la cadena.
   \end{pseudocodigo}
+  \caption{Reparación incremental con construcción adaptativa}
+  \label{alg:reparar}
 \end{algoritmo}
 
-En el intento local, la inserción directa prescinde de la prioridad del gen heredado. Si falla, se examinan hasta 48 plazas con un donante compatible y un posible relevo. Al retirar al donante se reconstruye únicamente su calendario. El recuento $H$ se compara con el que había antes de retirar al donante y los cambios de una cadena fallida se deshacen en orden inverso. Cuando hay dos propuestas que comparar, el coste blando se obtiene del estado incremental.
+Durante el intento local probamos primero una inserción directa sin dar prioridad a la asignación heredada. Si falla, examinamos hasta 48 plazas que cuentan con un posible donante compatible y un posible relevo. Al retirar al donante, reconstruimos únicamente su calendario. Comparamos el recuento $H$ con el anterior al traslado y, si la cadena falla, deshacemos sus cambios en orden inverso. Cuando debemos elegir entre dos propuestas, calculamos el coste blando a partir del estado incremental.
+
+\subsection{Cómo decide el modo adaptativo}
+\label{sec:adaptativa-explicada}
+
+El modo adaptativo comienza por la construcción que requiere menos preparación: baraja las plazas e intenta conservar las asignaciones heredadas que sean compatibles. Si el cromosoma queda completo, lo devuelve sin calcular dominios dinámicos. Si quedan huecos, primero intenta cubrirlos directamente y, después, mediante traslados con relevo. Cuando aún quedan vacantes, construye una segunda propuesta desde vacío y prioriza las plazas más restrictivas. Este orden concentra el esfuerzo adicional en las propuestas que lo requieren.
+
+MRV corresponde a \emph{minimum remaining values}. Russell y Norvig~\cite{russellNorvig2021} describen esta heurística para problemas de satisfacción de restricciones, en los que conviene decidir primero la variable con menos valores disponibles. En Turnia, cada variable representa una plaza pendiente y sus valores admisibles son las personas que pueden ocuparla en el estado actual. La escasez de una cualificación puede reducir el dominio desde el principio. Después, una asignación puede restringirlo por descanso, racha o acumulación de horas, aunque la plantilla y las competencias sigan siendo las mismas.
+
+Retomemos el ejemplo de la sección~\ref{sec:ejemplo-intro}. La noche tiene dominio \(\{\text{Ana}\}\) y la mañana siguiente, \(\{\text{Ana},\text{Beatriz}\}\). Si el orden aleatorio empieza por la mañana y asigna esa plaza a Ana, la noche queda vacante. Podemos cubrirla trasladando a Ana a la noche y asignando a Beatriz la mañana. Con MRV, en cambio, elegimos primero la noche y, tras asignársela a Ana, actualizamos el dominio de la mañana, en el que sólo queda Beatriz. Ambos recorridos alcanzan la cobertura completa mediante secuencias diferentes.
+
+\begin{table}[htbp]
+\centering
+\caption{Evolución de candidatos en el ejemplo de noche y mañana}
+\label{tab:pasos-reparacion}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}YYY@{}}
+\hline
+Estado & Noche del lunes & Mañana del martes & Consecuencia \\
+\hline
+Antes de asignar & Ana & Ana o Beatriz & La noche tiene menos opciones \\
+Tras poner a Ana en la mañana & Sin candidata compatible & Ana asignada & El descanso impide añadir la noche directamente \\
+Tras trasladar a Ana & Ana asignada & Pendiente de relevo & Beatriz puede cubrir la plaza liberada \\
+Al confirmar el relevo & Ana asignada & Beatriz asignada & Baja en uno el número de vacantes \\
+\hline
+\end{tabularx}
+\end{table}
+
+En un cuadrante con muchas plazas, descansos y topes, actualizar todos los dominios después de cada inserción elevaría el coste de la reparación. Cuando aceptamos una asignación, revisamos la admisibilidad de la persona afectada en los turnos pendientes donde aún figuraba como candidata. Las plazas de un mismo turno comparten el dominio porque sus requisitos temporales y de competencia coinciden. El orden de recorrido resuelve los empates y contribuye a generar construcciones distintas.
+
+La estrategia local explora cadenas de longitud acotada, de modo que una solución que exija trasladar a tres personas puede quedar fuera de su vecindad. MRV cambia el orden de las decisiones mediante una construcción guiada por los dominios actuales. Si la segunda construcción tampoco cubre toda la demanda, el modo adaptativo devuelve la propuesta con mejor clave. Interpretamos las vacantes que persisten a la luz de los candidatos disponibles para cada turno y del presupuesto consumido.
 
 \section{Integración con HTTP y línea de comandos}
 
-La línea de comandos lee la instancia de disco y guarda el resultado en un archivo. La API ofrece una operación síncrona para clientes directos, mientras que la interfaz utiliza trabajos asíncronos para poder mostrar el avance y admitir la cancelación. Recibe un identificador y consulta el estado cada 500 milisegundos para mostrar la generación y los incumplimientos del mejor individuo. Las dos modalidades de la API comparten un bloqueo que admite una sola búsqueda activa.
+La línea de comandos lee la instancia del disco y guarda el resultado en un archivo. La API ofrece una operación síncrona para clientes directos, mientras que la interfaz utiliza trabajos asíncronos para mostrar el avance y permitir la cancelación. Con el identificador del trabajo, el navegador consulta el estado cada 500 milisegundos y presenta la generación y los incumplimientos del mejor individuo. Las dos modalidades de la API comparten un bloqueo que permite una sola búsqueda activa.
 
-Durante el cálculo, el trabajo comprueba si la persona usuaria ha solicitado cancelarlo o si se ha agotado el plazo. El límite admite valores de 1 a 3600 segundos y es de 300 por defecto. Ante cualquiera de esas interrupciones, el trabajo libera el optimizador y termina sin entregar un cuadrante parcial. El servidor conserva temporalmente en memoria el estado de los trabajos.
+Durante el cálculo comprobamos si la persona usuaria ha solicitado cancelar el trabajo o si se ha agotado el plazo. El límite admite valores de 1 a 3600 segundos y su valor por defecto es de 300. En cualquiera de los dos casos, la ejecución libera el optimizador sin entregar un cuadrante parcial, y el servidor conserva temporalmente en memoria el estado del trabajo.
 
-Si la búsqueda termina con una propuesta incompleta, tanto la API como la consola incluyen su estado y las incidencias en la salida. Los errores de entrada siguen otro recorrido, porque solo podemos interpretar un cuadrante parcial después de construir una instancia válida. El anexo~\ref{A:contratos} recoge las rutas, los códigos y los campos.
+Si una búsqueda sobre una instancia válida termina con una propuesta incompleta, la API y la consola incluyen su estado y las incidencias en la salida. Los errores de entrada se detectan antes de construir la instancia y siguen un recorrido propio. El anexo~\ref{A:contratos} detalla las rutas, los códigos y los campos de ambos recorridos.
 
 \section{Interfaz web}
 
-La interfaz usa React y se empaqueta con Vite. Los formularios y la ayuda contextual facilitan la edición de plantilla, contratos, competencias, ausencias, preferencias, turnos, historial y configuración. Para editar la instancia completa, el editor JSON mantiene un borrador que la API valida antes de aplicarlo. Mientras el borrador está pendiente, la interfaz impide generar el cuadrante. Si cambian los datos aplicados o la configuración genética, retira la propuesta anterior para que no se confunda con el resultado de la nueva entrada.
+La interfaz reúne la edición de plantilla, contratos, competencias, ausencias, preferencias, turnos, historial y configuración. Los formularios incluyen ayuda contextual y el editor JSON permite modificar la instancia completa. La API valida el borrador antes de aplicarlo y, mientras esté pendiente, la interfaz deshabilita la generación. Si se modifican los datos aplicados o la configuración genética, retiramos el cuadrante anterior para que el resultado visible corresponda a la entrada vigente.
 
-Agrupamos el calendario en bloques de hasta siete días desde el inicio del horizonte para facilitar su consulta. Cada bloque muestra una fila por profesional y una columna por fecha, con texto y color en las celdas. Cuando hay varios bloques, la interfaz permite elegir cuál se muestra, mientras que el diagnóstico, el coste y la evolución abarcan toda la planificación. El navegador genera un PDF para un solo bloque o un ZIP con un PDF por bloque para horizontes más largos.
+Para facilitar la revisión, agrupamos el calendario en bloques de hasta siete días desde el inicio del horizonte. Cada bloque presenta una fila por profesional y una columna por fecha, con texto y color en las celdas. La persona usuaria puede cambiar de bloque, mientras que el diagnóstico, el coste y la evolución corresponden al horizonte completo. El navegador genera un PDF si hay un solo bloque o un ZIP con un PDF por bloque para horizontes más largos.
 
-La interfaz exporta por separado la entrada y el resultado en JSON. Por compatibilidad, también importa archivos de escenario que agrupan la instancia, la configuración y el límite de búsqueda. Si el archivo incluye una ejecución, el servidor vuelve a evaluar las asignaciones y comprueba que su puntuación coincide con la registrada en la última generación. Así reconstruye el resultado sin repetir la búsqueda.
+La interfaz permite exportar por separado la entrada y el resultado en JSON. Por compatibilidad, admite también archivos de escenario que reúnen la instancia, la configuración y el límite de búsqueda. Si el archivo incluye una ejecución, el servidor reevalúa las asignaciones y verifica que su puntuación coincide con la de la última generación registrada. Así puede reconstruir el resultado sin repetir la búsqueda.
+
+\subsection{Relación entre estados de interfaz y resultado}
+
+El navegador distingue los datos aplicados del borrador de edición y habilita el cálculo cuando la aplicación dispone de datos válidos. Durante la ejecución, cada consulta de progreso se vincula al trabajo correspondiente. Al finalizar, la interfaz muestra la propuesta completa o parcial, o el estado de cancelación o error. Esta distinción ayuda a reconocer qué entrada está vigente y a qué ejecución corresponde el resultado.
+
+Diseñamos el calendario para la revisión por profesional y el diagnóstico para la revisión por incidencia. Las plazas vacantes carecen de un turno asignado que se pueda consultar en la fila de una persona. Por ello, mostramos el estado general y las incidencias junto al calendario. El JSON conserva además las asignaciones por plazas y permite revisar posteriormente su puntuación y la entrada.
+
+En el apéndice~\ref{A:manual} mostramos cómo preparar un escenario, revisar una propuesta factible y localizar las incidencias de un caso sin plantilla. Las pruebas de navegador reproducen estas tareas, cuya facilidad de uso podrá estudiarse en sesiones con participantes.
 
 \section{Uso de la inteligencia artificial como herramienta de apoyo}
 \label{sec:uso-ia}
 
-Durante el desarrollo de Turnia utilicé herramientas de inteligencia artificial generativa, principalmente Codex. Mantuve la responsabilidad sobre el diseño, las decisiones de implementación, la validación de los resultados y la redacción final de la memoria.
+Durante el desarrollo de Turnia utilizamos herramientas de inteligencia artificial generativa, principalmente Codex, como apoyo. Asumimos la responsabilidad del diseño, las decisiones de implementación, la validación de los resultados y la redacción final de la memoria.
 
-\textbf{Programación y pruebas.} Utilicé Codex para completar código repetitivo, esbozar pruebas unitarias, explorar refactorizaciones y depurar errores concretos. Antes de incorporar una propuesta, revisé el código y comprobé su comportamiento mediante pruebas.
+\textbf{Programación y pruebas.} Utilizamos Codex para completar código repetitivo, esbozar pruebas unitarias, explorar refactorizaciones y depurar errores concretos. Antes de incorporar una propuesta, revisamos el código y comprobamos su comportamiento mediante pruebas.
 
-\textbf{Decisiones técnicas.} Recurrí a la herramienta para contrastar enfoques algorítmicos y aclarar dudas sobre bibliotecas. Valoré cada sugerencia según su encaje con las restricciones de planificación, la arquitectura y el coste de la búsqueda.
+\textbf{Decisiones técnicas.} Recurrimos a la herramienta para contrastar enfoques algorítmicos y aclarar dudas sobre bibliotecas. Valoramos cada sugerencia según las restricciones de planificación, su encaje en la arquitectura y el coste de la búsqueda.
 
-\textbf{Revisión de la memoria.} Empleé la asistencia para revisar borradores que había preparado, corregir problemas de gramática y mejorar la claridad. En la revisión final comprobé que los cambios respetaran el sentido técnico y la interpretación de los resultados.
+\textbf{Apoyo editorial.} Utilizamos Codex para proponer cambios en la redacción y en la organización del texto, y para contrastar las referencias con las fuentes. Los resultados experimentales proceden de las ejecuciones documentadas en el repositorio.
 
-Mi valoración de esta aportación es cualitativa, ya que no medí el tiempo ahorrado.
+Valoramos esta aportación de forma cualitativa, sin una medición del tiempo ahorrado.
 \end{document}

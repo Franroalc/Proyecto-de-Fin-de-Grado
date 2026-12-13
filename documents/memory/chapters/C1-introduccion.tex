@@ -3,33 +3,87 @@
 \chapter{Introducción}
 \label{C:introduccion}
 
-El enunciado del TFG plantea diseñar una herramienta de planificación de calendarios basada en algoritmos genéticos~\cite{unedPfg}. La propuesta del TFG delimita ese problema a la enfermería de urgencias del Servicio Andaluz de Salud (SAS), donde la cobertura de mañanas, tardes, noches y guardias debe ajustarse a la disponibilidad y a la jornada de una misma plantilla~\cite{propuestaPfg}. Con ese propósito desarrollamos \emph{Turnia}, un prototipo local que permite describir la demanda y la plantilla, generar un cuadrante y examinar sus incidencias.
+\section{El problema de organizar un servicio continuo}
 
-\section{Problema y motivación}
+Preparar un cuadrante de enfermería exige conciliar la dotación de cada turno con las condiciones de la plantilla~\cite{burke2004}. En urgencias, por ejemplo, puede haber personal suficiente para la semana y quedar una noche sin cubrir porque quienes tienen la competencia requerida están de permiso, acaban de terminar otro turno o han alcanzado su límite de horas.
 
-La dificultad radica en que asignar una plaza modifica las opciones de las siguientes. Pensemos en una profesional disponible el lunes por la noche. Si le asignamos ese turno, su jornada abarca parte del lunes y del martes, y el descanso empieza cuando termina el turno. Por tanto, su disponibilidad el martes por la mañana, considerada de forma aislada, no basta para asignarle otra plaza. El mismo efecto aparece al cruzar un límite de cómputo, porque las horas de una guardia pueden repartirse entre dos períodos.
+El primer paso consiste en delimitar el \emph{horizonte}, es decir, las fechas para las que se programan los turnos. Una semana de lunes a domingo constituye un horizonte de siete días aunque la última noche termine el lunes siguiente. Una vez fijadas las fechas, se determina qué turnos comienzan en ellas y cuántas personas requiere cada uno. Llamamos \emph{plaza} a cada puesto que debe cubrirse. Si un turno de tarde necesita dos personas, genera dos plazas que deben ocupar profesionales distintos. El \emph{cuadrante} reúne esas asignaciones y permite consultar cuándo trabaja cada profesional.
 
-Incluso si dos cuadrantes cubren la misma demanda, pueden diferir en el reparto de las noches o en las preferencias que satisfacen. Por ello, damos prioridad a la cobertura y a las condiciones obligatorias y, a igualdad de incumplimientos, comparamos el reparto de carga y las preferencias mediante un coste ponderado. También conservamos las vacantes que deja la búsqueda para que quien elabora el cuadrante pueda localizarlas. Una vacante puede deberse a una incompatibilidad de los datos o a que el presupuesto de búsqueda ha sido insuficiente para encontrar una asignación completa.
+Para decidir quién puede ocupar cada plaza, necesitamos conocer las competencias de la plantilla, las ausencias autorizadas, los límites de jornada, las preferencias y los turnos ya realizados que resulten relevantes. La demanda indica qué atención debe cubrirse y la plantilla permite determinar con quién se puede contar. El historial enlaza el nuevo período de planificación con el anterior, de modo que el descanso pendiente y las horas acumuladas siguen condicionando las asignaciones al comienzo del nuevo cuadrante.
+
+\subsection{Cómo se prepara y se revisa el cuadrante}
+
+Supongamos que la coordinación parte de una tabla de fechas y franjas y reserva primero la cobertura que exige una competencia escasa. A medida que asigna las demás plazas, comprueba cómo se distribuye la carga y revisa las incompatibilidades. Por ejemplo, las vacaciones del martes afectan también a las noches iniciadas el lunes que se prolongan hasta el martes. Una solicitud de libranza para el viernes, por su parte, orienta la elección entre asignaciones admisibles. Así, las ausencias autorizadas determinan qué asignaciones pueden hacerse, mientras que las preferencias ayudan a elegir entre ellas.
+
+La tabla~\ref{tab:flujo-intro} sintetiza el proceso de referencia que seguimos en el proyecto, desde la definición de la demanda hasta la revisión del cuadrante. La cobertura, las competencias y el reparto dependen de la unidad y se proporcionan como datos de entrada a Turnia. En España, el Estatuto Marco y la guía laboral del Servicio Andaluz de Salud (SAS) enmarcan la ordenación del tiempo de trabajo y la gestión de permisos~\cite{estatutoMarco,sasGuiaLaboral}. En el prototipo configuramos un conjunto explícito de reglas y valores, cuya aplicación en un servicio asistencial requeriría la validación del equipo responsable del centro.
+
+\begin{table}[htbp]
+\centering
+\caption{Decisiones en la preparación de un cuadrante}
+\label{tab:flujo-intro}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}YY@{}}
+\hline
+Decisión & Información de partida & Comprobación antes de cerrar \\
+\hline
+Fijar las fechas que se van a planificar & Calendario y cuadrante previo & Se conserva la actividad anterior relevante \\
+Dimensionar los turnos & Franjas, cobertura y competencias requeridas & Cada plaza aparece una vez en la propuesta \\
+Situar ausencias y preferencias & Permisos autorizados y peticiones del personal & Las ausencias restringen la asignación y las peticiones pueden orientar el reparto \\
+Asignar y ajustar & Plantilla disponible, jornada y descansos & Las plazas se cubren con personas elegibles y compatibles entre sí \\
+Revisar el resultado & Calendario, incidencias y medidas de reparto & Las vacantes y los criterios de comparación quedan visibles \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Ejemplo de una noche y su relevo}
+\label{sec:ejemplo-intro}
+
+Supongamos que una unidad de cuidados intensivos (UCI) necesita cubrir el lunes de 22:00 a 08:00 una plaza que exige una competencia específica y el martes de 08:00 a 15:00 otra de carácter general. Ana y Beatriz pueden cubrir la mañana, mientras que únicamente Ana reúne la competencia exigida para la noche. Si asignamos primero la mañana a Ana, agotamos las opciones de la noche. En cambio, al reservar a Ana para la noche y asignar a Beatriz la mañana, podemos cubrir ambas plazas siempre que se satisfagan las demás condiciones. Con la misma plantilla y la misma demanda, el orden de las decisiones modifica el resultado.
+
+La noche de Ana suma diez horas, de las cuales dos corresponden al lunes y ocho al martes. Si fijamos, a efectos del ejemplo, un descanso posterior de doce horas, Ana podría volver a trabajar a partir de las 20:00 del martes, siempre que se cumplan las demás condiciones. Si el lunes coincidiera con el último día de un mes, las diez horas seguirían formando un único turno, aunque los dos tramos se imputarían a meses diferentes. Por ello, comprobamos el descanso a partir del intervalo completo y la jornada a partir de los tramos diarios.
+
+Al ampliar el ejemplo se aprecia también la diferencia entre cobertura y aptitud. Si la mañana del martes requiere dos personas y quedan disponibles Beatriz y una tercera profesional, ambas pueden cubrir la demanda siempre que sus competencias y horarios sean compatibles con las plazas. Si una de ellas falta, mostrar la vacante permite decidir si hace falta un refuerzo o si procede corregir un dato de entrada. Para interpretar el diagnóstico, conviene saber si la plaza carece de candidatas desde el principio o si la búsqueda la ha dejado libre al combinar su asignación con la del resto del cuadrante.
+
+\subsection{Qué aporta la automatización}
+
+La planificación exige resolver dos decisiones relacionadas. Primero buscamos asignaciones compatibles que permitan cubrir tantas plazas como sea posible con arreglo a las condiciones obligatorias. Después elegimos entre propuestas con el mismo número de incumplimientos, pues incluso dos cuadrantes completos pueden diferir en el reparto de noches y festivos o en las preferencias atendidas. Por ello, Turnia presenta las incidencias obligatorias junto a una puntuación específica para las preferencias y el reparto.
+
+La interdependencia de los turnos aconseja evaluar el cuadrante en su conjunto. Una asignación adecuada para el lunes puede limitar las opciones del martes y modificar los acumulados de toda la semana. A medida que crecen la demanda y la plantilla, revisar todas las combinaciones resulta más costoso. Los trabajos sobre distintas variantes de este problema justifican el uso de métodos de optimización y muestran que la complejidad depende de las reglas incluidas en cada formulación~\cite{burke2004,denHartog2023}.
+
+Desarrollamos Turnia para preparar, generar y revisar cuadrantes de enfermería de urgencias en el contexto del SAS. Elegimos un algoritmo genético porque permite combinar y modificar asignaciones de cuadrantes que ya hemos evaluado~\cite{eiben2015}. Como un cambio puede hacer incompatible una asignación que antes era válida, incorporamos una reparación que comprueba qué plazas se pueden cubrir. Cuando persisten las vacantes, la reparación prueba relevos o cambia el orden en que se recorren las plazas.
 
 \section{Objetivos}
 
-Nos proponemos diseñar e implementar un prototipo que genere y evalúe cuadrantes de enfermería de urgencias mediante un algoritmo genético configurable. Para alcanzar ese objetivo planteamos las siguientes tareas.
+\subsection{Objetivos generales}
 
-\begin{enumerate}
-  \item Modelar el horizonte, los turnos, la plantilla, las coberturas y el historial con fechas e intervalos que permitan evaluar noches y guardias que cruzan medianoche.
-  \item Distinguir las condiciones de factibilidad de las preferencias y los criterios de reparto, y producir un diagnóstico que pueda inspeccionarse.
-  \item Implementar una búsqueda reproducible mediante selección, cruce, mutación, reparación y elitismo, con un presupuesto configurable.
-  \item Integrar el cálculo con una interfaz web local y una línea de comandos, y exportar los datos y los resultados en JSON.
-  \item Verificar las reglas y los puntos de entrada, comparar el rendimiento del motor original y el optimizado, y estudiar la calidad de la búsqueda frente a la construcción repetida en instancias ficticias.
+\begin{enumerate}[label=\textbf{OG\arabic*.}]
+  \item Desarrollar una herramienta que ayude a preparar un cuadrante de enfermería de urgencias a partir de la demanda del servicio y de las condiciones de la plantilla.
+  \item Facilitar la revisión de la propuesta mediante un calendario y un diagnóstico comprensible de la cobertura, las incidencias y el reparto de carga.
+  \item Estudiar en qué condiciones la búsqueda genética aporta mejoras al cuadrante y qué límites presenta el prototipo en los escenarios evaluados.
 \end{enumerate}
 
-\section{Alcance y procedimiento}
+\subsection{Objetivos específicos}
 
-Modelamos la cobertura, las competencias, la disponibilidad, el descanso y la jornada, y dejamos como datos de entrada los valores que dependen de la política del centro. Así, el planificador recibe los permisos y las vacaciones como ausencias ya autorizadas, mientras que los máximos de horas se expresan como valores efectivos de cada contrato. La evaluación utiliza datos ficticios y reglas de demostración. Para usar el planificador en un centro asistencial habría que validar las reglas aplicables, incorporar las que falten y revisar la calidad del historial.
+\begin{enumerate}[label=\textbf{OE\arabic*.}]
+  \item Modelar fechas, turnos, plazas, competencias, jornada, ausencias e historial mediante una representación temporal que permita tratar las noches y guardias que atraviesan la medianoche o el final de un período.
+  \item Diseñar un evaluador que identifique los incumplimientos de las reglas obligatorias y calcule por separado el coste de preferencias y reparto de horas, noches y festivos.
+  \item Implementar una búsqueda reproducible con selección, cruce, mutación, elitismo y reparación, y medir el efecto de sustituir la evaluación completa por comprobaciones incrementales durante la reparación.
+  \item Integrar el núcleo con una consola y una aplicación web local para editar datos, seguir o cancelar el cálculo, revisar el calendario y exportar la entrada y el resultado.
+  \item Verificar el funcionamiento con pruebas automatizadas y comparar la búsqueda genética con la construcción repetida de cuadrantes usando presupuestos de candidatos y de tiempo.
+\end{enumerate}
 
-La línea de comandos y la interfaz web comparten el evaluador y la búsqueda, lo que permite comprobar el diagnóstico de los cuadrantes parciales en ambos puntos de entrada y verificar por separado el comportamiento de la API. Para medir el rendimiento, emparejamos por semilla las ejecuciones del motor con evaluación completa por intento de reparación y las del motor con reparación incremental adaptativa. Para estudiar la calidad de la búsqueda, usamos como referencia la construcción repetida de cuadrantes. El capítulo~\ref{C:propuesta} recoge la estimación de doce semanas, que incluye las pruebas y la evaluación.
+El capítulo~\ref{C:propuesta} vincula estos objetivos con los requisitos y entregables del proyecto. En los capítulos~\ref{C:disenno} y~\ref{C:desarrollo} justificamos el modelo y el algoritmo, y en el capítulo~\ref{C:pruebas} presentamos la evidencia obtenida en cada comprobación y su interpretación.
 
-\section{Estructura de la memoria}
+\section{Alcance del proyecto}
 
-El capítulo~\ref{C:estado_arte} sitúa el proyecto en la literatura sobre planificación de enfermería y el capítulo~\ref{C:propuesta} presenta los requisitos que orientaron su diseño. Los capítulos~\ref{C:disenno} y~\ref{C:desarrollo} explican cómo esos requisitos se traducen en el modelo, el algoritmo y la integración con la interfaz. A partir de las pruebas y los experimentos del capítulo~\ref{C:pruebas}, el capítulo~\ref{C:conclusiones} discute el alcance del prototipo y el trabajo futuro. Los anexos~\ref{A:manual} y~\ref{A:contratos} reúnen las instrucciones de uso, los contratos y los comandos de reproducción.
+Diseñamos la aplicación para elaborar y revisar propuestas en un entorno local. El cálculo parte de la cobertura dimensionada por el servicio y de las reglas aplicables, que el sistema recibe como parámetros. Así, el máximo de horas se introduce como límite efectivo del contrato y los permisos concedidos se representan como ausencias. El equipo responsable del proceso dimensiona la demanda, autoriza los permisos y aprueba el cuadrante definitivo.
+
+Probamos Turnia con instancias ficticias inspiradas en una UCI. Combinamos distintas competencias y duraciones de guardia para comprobar cómo responde el planificador ante asignaciones que compiten por las mismas personas. Tanto las dotaciones, perfiles y horarios de esas instancias como los datos de la batería de rendimiento son sintéticos. Las mediciones corresponden a las reglas y los presupuestos ensayados.
+
+Evaluamos la corrección del modelo, el coste computacional de la reparación y el efecto de la evolución sobre la calidad de las propuestas. Dentro del modelo, consideramos factible un cuadrante que cubre todas las plazas y satisface las restricciones obligatorias. Si la mejor propuesta obtenida conserva vacantes, interpretamos el resultado a la luz de los datos y del presupuesto de búsqueda. Para acreditar que una de ellas es inevitable, precisamos una comprobación adicional, como demostrar que la plaza carece de candidatos o enumerar todas las asignaciones de una instancia pequeña.
+
+\section{Método de trabajo y estructura de la memoria}
+
+Partimos del estudio del problema y de la literatura para definir la información de entrada y las comprobaciones que debe permitir el modelo. A continuación, construimos el evaluador y lo empleamos como referencia para verificar el núcleo de búsqueda. Tras integrar el núcleo con el navegador y la consola, comparamos configuraciones y métodos en instancias que permiten examinar la escasez de candidatos, el cruce de períodos contables, la distribución de la carga y el crecimiento de la demanda.
+
+En el capítulo~\ref{C:estado_arte} presentamos los fundamentos de los algoritmos genéticos y revisamos su aplicación en la planificación de enfermería. El capítulo~\ref{C:propuesta} reúne los requisitos, la planificación de 450 horas y el presupuesto estimado. Los capítulos~\ref{C:disenno} y~\ref{C:desarrollo} explican cómo representamos el cuadrante y cómo construimos, evaluamos y reparamos las propuestas. En el capítulo~\ref{C:pruebas} analizamos las comprobaciones y los experimentos, y en el capítulo~\ref{C:conclusiones} extraemos las conclusiones y planteamos líneas de trabajo futuro. El glosario facilita la consulta de términos del problema y del algoritmo, mientras que los anexos~\ref{A:manual} a~\ref{A:evidencias} reúnen las instrucciones de uso, los contratos de datos, los casos resueltos y los resultados por semilla.
 \end{document}

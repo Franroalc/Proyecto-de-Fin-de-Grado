@@ -32,6 +32,11 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{textcomp}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 \usepackage{microtype}
 \usepackage{amsmath}
 
@@ -40,7 +45,7 @@
 % Ritmo del texto y de las listas.
 \usepackage{setspace}
 \usepackage{enumitem}
-\setstretch{1.15}
+\onehalfspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{7pt plus 1pt minus 1pt}
 \setlist{topsep=6pt,partopsep=0pt,itemsep=3pt,parsep=0pt}
@@ -49,7 +54,7 @@
 \displaywidowpenalty=10000
 
 % Para tener los elementos de texto en español
-\usepackage[spanish]{babel}
+\usepackage[english,spanish]{babel}
 % Para poder resaltar un texto en amarillo con \hl{}
 \usepackage{soul}
 % Definición de colores
@@ -65,6 +70,7 @@
 \newcommand{\doiref}[1]{\href{https://doi.org/#1}{DOI: \nolinkurl{#1}}.}
 \hypersetup{
     pdftitle={\PFGtitulo},
+    pdfauthor={\PFGautor},
 	colorlinks = true,
 	linkcolor = links,
 	urlcolor = urls,
@@ -145,7 +151,7 @@
 \usepackage{placeins}
 \DeclareFloatingEnvironment[fileext=loa,name=Algoritmo,within=chapter,placement=htbp]{algoritmo}
 \captionsetup{skip=5pt}
-\captionsetup[algoritmo]{position=top,singlelinecheck=false,labelfont=bf}
+\captionsetup[algoritmo]{position=bottom,singlelinecheck=false,labelfont=bf}
 \renewcommand{\topfraction}{.88}
 \renewcommand{\bottomfraction}{.7}
 \renewcommand{\textfraction}{.1}
@@ -175,7 +181,7 @@
 \usepackage{fancyhdr}
 \fancyhf{}
 \lhead[\thepage]{\leftmark}
-\rhead[\PFGtitulocorto]{\thepage}
+\rhead[\small\PFGtitulo]{\thepage}
 \setlength{\headheight}{16pt}
 \pagestyle{empty}
 
@@ -186,13 +192,18 @@
 \renewcommand{\@tocrmarg}{3.5em}
 \newcommand{\indiceauxiliar}[2]{%
   \section*{#1}%
+  \phantomsection
   \addcontentsline{toc}{section}{#1}%
   \@starttoc{#2}%
 }
 \makeatother
 \raggedbottom
-% La edición digital conserva las cabeceras a dos caras sin insertar pliegos vacíos.
-\let\cleardoublepage\clearpage
+% Las páginas de cortesía de la edición a dos caras quedan sin cabecera.
+\let\clearbookdoublepage\cleardoublepage
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  {\pagestyle{empty}\clearbookdoublepage}%
+}
 
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
@@ -284,29 +295,63 @@
 \pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
 
 \chapter*{Agradecimientos}
-\thispagestyle{empty}
-% Escribir aquí los agradecimientos.
+\phantomsection
+\addcontentsline{toc}{chapter}{Agradecimientos}
+A mis padres y a toda mi familia, gracias por la paciencia, por confiar en mí y por ayudarme a seguir cuando el trabajo se acumulaba.
 
-\chapter*{Resumen} % El * indica que no queremos que añada la palabra "Capitulo"
+A mis amigos, gracias por entender las ausencias y los planes aplazados, y por seguir contando conmigo.
 
-En este Proyecto Fin de Grado presentamos Turnia, un prototipo local para planificar los turnos de enfermería de urgencias en el contexto del Servicio Andaluz de Salud. El modelo combina la demanda de cobertura con las competencias, las ausencias, los contratos y el historial. Al representar los turnos mediante intervalos, podemos comprobar los descansos e imputar a cada fecha las horas de las noches y guardias. El algoritmo genético da prioridad a las restricciones obligatorias y, a igualdad de incumplimientos, minimiza el coste de preferencias y reparto de horas, noches y festivos. Para reducir el coste de la reparación, el motor comprueba las inserciones de forma incremental y revierte los cambios que no superan la comprobación. Si persisten vacantes, la estrategia adaptativa recurre a intercambios y prioriza las plazas con menos candidatos. El núcleo en Python se utiliza desde la consola y desde una interfaz React que permite seguir o cancelar la búsqueda, consultar el cuadrante por semanas y exportar el calendario.
+Y a Laika, por hacerme compañía tantas horas frente al ordenador y por reclamar su rato de cariño justo cuando yo pensaba que ya casi había terminado.
 
-Comprobamos la implementación con 43 pruebas de Python y cuatro recorridos automatizados en Chromium. En la comparación de motores, el caso de 35 días, 80 profesionales y 1\,220 plazas pasó de 99,659 a 0,349 segundos de media y conservó la puntuación final por semilla, con dos individuos y una generación posterior a la inicial. Comparamos también el algoritmo genético con la construcción repetida usando la misma reparación adaptativa. A 90 candidatos por método, ambos alcanzaron la misma factibilidad en cuatro instancias y localizaron la única vacante inevitable en la UCI con una baja. En la UCI con refuerzo, a 3 segundos ambos métodos alcanzaron plena cobertura en las 15 semillas y el algoritmo genético obtuvo un coste blando medio de 93,08 frente a 138,55. Queda pendiente contrastar los resultados con datos y personal de un centro asistencial.
+\chapter*{Resumen}
+\phantomsection
+\addcontentsline{toc}{chapter}{Resumen}
+La enfermería de urgencias necesita cubrir de forma continua mañanas, tardes, noches y guardias con personal disponible y con las competencias requeridas. Cada asignación condiciona las siguientes, porque quien termina un turno de noche a la mañana siguiente debe descansar antes de reincorporarse. Cuando varios cuadrantes ofrecen la misma cobertura, las preferencias del personal y la distribución de la carga en proporción a la jornada ayudan a elegir la propuesta más adecuada.
+
+En este Proyecto de Fin de Grado presentamos Turnia, una aplicación local que permite preparar, generar y revisar cuadrantes en el contexto del Servicio Andaluz de Salud. Diseñamos un algoritmo genético que construye nuevas propuestas al combinar o modificar las asignaciones de los cuadrantes mejor valorados. Cada propuesta pasa por un proceso de reparación que comprueba las asignaciones, intenta cubrir las plazas libres y deja visibles las vacantes que persisten. Para comparar las propuestas, damos prioridad a las condiciones obligatorias y valoramos las preferencias y el reparto cuando el número de incumplimientos coincide.
+
+Integramos el motor de búsqueda en Python con una interfaz web desarrollada en React y con una línea de comandos. Desde la aplicación se pueden editar la plantilla y los turnos, seguir o cancelar el cálculo, revisar el cuadrante semanal con su diagnóstico y guardar un calendario imprimible. Mediante pruebas automatizadas comprobamos el motor y los principales recorridos de uso.
+
+En las instancias sintéticas estudiadas obtuvimos cuadrantes en segundos. Al comparar dos versiones del motor con 1\,220 plazas, el tiempo medio de cálculo bajó de 99,659 a 0,349 segundos y se mantuvo la puntuación final por semilla. En un escenario de cuidados intensivos con refuerzo, a tres segundos tanto el algoritmo genético como la construcción repetida cubrieron todas las plazas en las 15 ejecuciones. La búsqueda genética obtuvo una penalización media menor por preferencias y reparto. La validación en un servicio asistencial constituye la siguiente etapa de evaluación.
 
 \section*{Palabras clave}
 Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optimización combinatoria, restricciones de jornada.
 
-\setcounter{tocdepth}{1}
+\chapter*{Abstract}
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{otherlanguage}{english}
+\noindent\textbf{Scheduling emergency nursing shifts in the Andalusian Health Service using genetic algorithms}
+
+Emergency nursing requires continuous coverage of morning, afternoon, night and on-call shifts with available staff who have the required qualifications. Each assignment affects subsequent choices: a nurse who finishes a night shift the following morning must rest before returning to work. When several rosters cover the same demand, staff preferences and workload distribution in proportion to contracted hours help determine which proposal to use.
+
+This bachelor's thesis presents Turnia, a local application for preparing, generating and reviewing rosters in the Andalusian Health Service context. We designed a genetic algorithm that creates new candidates by combining or modifying assignments from the best-scoring rosters. A repair procedure checks those assignments, tries to fill vacancies and leaves any remaining vacancies visible for review. The evaluation gives priority to mandatory requirements and considers preferences and workload distribution when proposals have the same number of violations.
+
+We integrated the Python search engine with a React web interface and a command-line interface. Users can edit staffing and shift data, monitor or cancel the search, review the weekly calendar and its diagnostic report, and save a printable calendar. Automated tests checked the engine and the main application workflows.
+
+On the synthetic instances studied, we obtained rosters within seconds. In a comparison of two engine versions on an instance with 1,220 positions, the mean search time fell from 99.659 to 0.349 seconds while the final score for each seed remained the same. In an intensive care scenario with additional staff, both the genetic algorithm and repeated construction covered all positions in all 15 runs by three seconds. The genetic algorithm achieved a lower mean penalty for preferences and workload distribution. Validation in a healthcare service is the next stage of evaluation.
+
+\section*{Keywords}
+Shift scheduling, emergency nursing, genetic algorithms, combinatorial optimisation, working-time constraints.
+\end{otherlanguage}
+
+\setcounter{tocdepth}{2}
 \begingroup
   \setstretch{1}\small
   \setlength{\parskip}{5pt}
+  \clearpage
+  \pdfbookmark[0]{Índice general}{indice-general}
   \tableofcontents
   \indiceauxiliar{\listtablename}{lot}
   \indiceauxiliar{\listfigurename}{lof}
+  \indiceauxiliar{Índice de algoritmos}{loa}
 \endgroup
 
 %% Comenzamos con la numeración arábiga y el estilo de cabeceras de páginas definido, porque aquí empieza el contenido
 \mainmatter
+\makeatletter
+\@openrighttrue
+\makeatother
 \pagestyle{fancy}
 %% Ejemplo de importación de capítulos
 \subfile{chapters/C1-introduccion}
@@ -317,6 +362,8 @@ Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optim
 \subfile{chapters/C6-pruebas}
 \subfile{chapters/C7-conclusiones}
 
+\subfile{chapters/glosario}
+
 %% Bibliografía
 \subfile{chapters/referencias}
 
@@ -324,6 +371,7 @@ Planificación de turnos, enfermería de urgencias, algoritmos genéticos, optim
 \appendix
 \subfile{chapters/A1-anexo}
 \subfile{chapters/A2-anexo}
+\subfile{chapters/A3-evidencias}
 
 %...
 

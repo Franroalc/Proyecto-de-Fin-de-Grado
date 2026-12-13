@@ -5,13 +5,27 @@
 
 \section{Flujo de planificación}
 
-Planteamos el flujo de Turnia para que la persona que planifica pueda preparar la instancia, generar un cuadrante y revisar el resultado. La instancia contiene el horizonte, la plantilla, las plazas por turno y las restricciones. Al configurar la búsqueda por separado, podemos cambiar la semilla o el número de generaciones y comparar propuestas sobre la misma demanda.
+Diseñamos Turnia para acompañar a la persona responsable desde la preparación de los datos hasta la revisión del cuadrante. La instancia reúne el horizonte, la plantilla, las plazas por turno y las restricciones. Como la configuración de búsqueda se gestiona por separado, podemos variar la semilla o el número de generaciones y comparar las propuestas manteniendo fija la demanda.
 
-La persona que prepara el cuadrante puede empezar con el ejemplo incluido o importar sus datos. Los formularios reúnen los campos de uso habitual, desde la disponibilidad hasta el historial, y el editor JSON permite acceder a la instancia completa. Durante el cálculo, la interfaz muestra el progreso y ofrece la opción de cancelar. Cuando la búsqueda termina, la vista por semanas facilita revisar el cuadrante junto a su diagnóstico y guardar la entrada, el resultado JSON o el calendario imprimible.
+Para preparar el cuadrante, se puede partir del ejemplo incluido o importar una instancia propia. Los formularios reúnen los campos habituales, desde la disponibilidad hasta el historial, mientras que la instancia completa se puede consultar y editar en JSON (\emph{JavaScript Object Notation}), el formato de texto que usamos para guardar e intercambiar los datos del cuadrante~\cite{rfc8259}. Una vez iniciado el cálculo, la interfaz muestra el progreso y permite cancelarlo. Al terminar la búsqueda, la vista semanal pone el cuadrante en relación con su diagnóstico y permite guardar la entrada, el resultado JSON o el calendario imprimible.
+
+\subsection{Participantes y responsabilidades}
+
+La persona responsable del cuadrante reúne los datos, configura la búsqueda y revisa el resultado. Para ello, la plantilla comunica su disponibilidad y sus preferencias por los cauces del centro. La coordinación o jefatura correspondiente examina la propuesta según el procedimiento de la unidad, y el perfil técnico puede instalar la aplicación y repetir el cálculo desde la consola. Estas funciones pueden recaer en una misma persona, pues el prototipo funciona sin cuentas diferenciadas.
+
+Para que los datos conserven su significado al pasar de una persona a otra, conviene identificar en qué estado se encuentran. Una ausencia aprobada se puede aplicar como restricción de disponibilidad, mientras que una preferencia pendiente de revisión orienta la elección de las asignaciones. La aplicación determina la compatibilidad con las competencias a partir de la información registrada. Por ello, prevemos comprobar la instancia antes del cálculo y revisar el cuadrante después de generarlo.
+
+\subsection{Casos de uso y resultado esperado}
+
+En el uso habitual, la persona planificadora parte del ejemplo o de una instancia guardada. Tras comprobar el horizonte y el personal disponible, ajusta la demanda de los turnos, aplica los datos e inicia el cálculo. Una vez concluida la búsqueda, puede examinar el diagnóstico antes de descargar el cuadrante. La exportación de la entrada documenta qué se pidió al sistema, y el archivo de resultado recoge la propuesta obtenida.
+
+Si aparece una vacante, la persona responsable localiza el turno y contrasta sus requisitos de cobertura con los datos de la plantilla. Esa revisión permite decidir si conviene corregir la entrada o evaluar otra configuración. Una nueva propuesta puede cubrir el hueco si quedan alternativas por explorar. Cuando todas las personas que reúnen la competencia están ausentes, cubrir la plaza exige modificar la disponibilidad o las condiciones del servicio.
+
+La aplicación comprueba los datos antes de iniciar la búsqueda y señala los intervalos mal formados, las referencias desconocidas y los valores fuera de rango. Aplica las mismas reglas a los formularios y a los archivos importados en JSON. Por eso, podemos reproducir desde la consola una instancia preparada en el navegador.
 
 \section{Requisitos funcionales}
 
-En la tabla~\ref{tab:requisitos}, asociamos cada requisito a un resultado observable para que pueda comprobarse en el sistema. Los identificadores permiten seguir esa relación hasta las pruebas del capítulo~\ref{C:pruebas}.
+En la tabla~\ref{tab:requisitos} vinculamos cada requisito funcional con un resultado observable. Los identificadores permiten seguir ese vínculo hasta las pruebas del capítulo~\ref{C:pruebas} y comprobar si la aplicación satisface el criterio de aceptación correspondiente.
 
 \begin{table}[htbp]
   \centering
@@ -35,42 +49,124 @@ En la tabla~\ref{tab:requisitos}, asociamos cada requisito a un resultado observ
 
 \section{Requisitos de calidad y delimitación}
 
-Para que el diagnóstico sirva al revisar el cuadrante, cada incumplimiento incluye un código, una explicación y, cuando corresponde, la persona o el turno afectados. La línea de comandos y la API comparten un núcleo que podemos probar de forma independiente, de modo que ambas aplican las mismas reglas. Para repetir la búsqueda conservamos la entrada, la configuración y la versión del código. El núcleo comprueba la validez de los datos antes de intentar construir un cuadrante factible.
+Diseñamos el diagnóstico para que cada incumplimiento pueda localizarse y comprenderse durante la revisión. Por ello, cada incidencia incluye un código, una explicación y, cuando procede, la persona o el turno afectado. La línea de comandos y la API aplican las mismas reglas mediante un núcleo que podemos probar de forma independiente. Ese núcleo valida los datos antes de generar propuestas. Para repetir una búsqueda, conservamos la entrada, la configuración y la versión del código.
 
-El prototipo emplea archivos JSON para conservar los datos y mantiene el estado de edición en el navegador. Acotamos el flujo a la elaboración y revisión local del cuadrante, ya que la aprobación institucional, la publicación y la integración con sistemas de personal requieren un alcance propio. Del mismo modo, partimos de ausencias ya autorizadas para calcular la disponibilidad. El saldo de permisos, el descanso semanal por ventanas, las compensaciones y las rotaciones específicas exigirían reglas adicionales. Por ello, los experimentos emplean instancias ficticias y evalúan las reglas implementadas.
+El prototipo conserva los datos en archivos JSON y mantiene el estado de edición en el navegador. Centramos el flujo en la elaboración y la revisión local del cuadrante. A partir de ausencias ya autorizadas, el sistema calcula la disponibilidad y aplica las reglas representadas, que evaluamos con instancias ficticias. La aprobación institucional, la publicación y la integración con los sistemas de personal constituyen un ámbito propio, al igual que las reglas adicionales sobre saldos de permisos, descanso semanal por ventanas, compensaciones y rotaciones.
 
-\section{Planificación del trabajo en doce semanas}
+\section{Planificación académica del trabajo}
 \label{sec:plan-trimestre}
 
-Estimamos doce semanas de trabajo, con una dedicación de veinte horas semanales y un total de 240 horas. La tabla~\ref{tab:plan-trimestre} distribuye la dedicación de una persona por semanas e indica el resultado esperado de cada tarea.
+La guía del Proyecto de Fin de Grado de Ingeniería Informática de la UNED~\cite{unedGuia} establece una carga de 18 créditos ECTS, equivalente a 450 horas. En la tabla~\ref{tab:plan-trimestre} distribuimos esa dedicación entre las fases del proyecto a lo largo de quince semanas, con una media de 30 horas semanales. El reparto estimado sirve de base para calcular el coste de personal.
 
 \begin{table}[htbp]
-  \centering
-  \caption{Plan de trabajo estimado para un trimestre}
-  \label{tab:plan-trimestre}
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}r>{\raggedright\arraybackslash}p{.25\linewidth}Y@{}}
-    \hline
-    Semanas & Horas & Paquete de trabajo & Resultado verificable \\
-    \hline
-    1--2   & 40 & Análisis y alcance & Reglas priorizadas, revisión bibliográfica inicial y casos de referencia. \\
-    3--4   & 40 & Modelo y evaluación & Instancia JSON validada y pruebas de cobertura, contratos y fronteras temporales. \\
-    5--7   & 60 & Búsqueda genética & Operadores y reparación ejecutables desde consola, con semilla y diagnóstico reproducibles. \\
-    8--9   & 40 & Integración e interfaz & Flujo local de preparación, planificación, consulta y exportación, mediante la API y la aplicación web. \\
-    10--12 & 60 & Evaluación y memoria & Pruebas de regresión, comparación de búsquedas, manual de uso y memoria revisada. \\
-    \hline
-    Total & 240 & & \\
-    \hline
-  \end{tabularx}
+\centering
+\caption{Distribución estimada de las 450 horas del TFG}
+\label{tab:plan-trimestre}
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}rp{.28\linewidth}Y@{}}
+\hline
+Semanas & Horas & Actividad & Entregable o evidencia de cierre \\
+\hline
+1--2 & 60 & Análisis y bibliografía & Alcance, lectura de trabajos sobre planificación y AG, y casos de referencia \\
+3--5 & 75 & Modelo y evaluación & Datos de entrada, representación de intervalos y reglas verificadas \\
+5--8 & 95 & Búsqueda genética y optimización & Selección, cruce, mutación y reparación con pruebas de equivalencia \\
+8--10 & 75 & Integración web & Edición, planificación, consulta y exportación desde la interfaz local \\
+11--13 & 85 & Verificación y experimentos & Regresión, rendimiento, comparaciones de calidad y análisis de resultados \\
+14--15 & 60 & Memoria y preparación de entrega & Informe académico, manual, revisión de referencias y material reproducible \\
+\hline
+Total & 450 & & \\
+\hline
+\end{tabularx}
 \end{table}
-% Mantener la tabla del plan junto al texto que la explica.
-\FloatBarrier
 
-El modelo y el evaluador permiten comprobar qué asignaciones satisfacen las reglas antes de implementar los operadores que las generan y modifican. La consola permite verificar el algoritmo mientras se desarrolla la interfaz. El plan reserva tiempo para analizar los resultados una vez integrado el sistema y documentar cómo reproducirlos.
+\subsection{Dependencias e hitos}
+
+Partimos del análisis para definir qué entendemos por plaza, turno, ausencia y límite de jornada, pues esas entidades sustentan las comprobaciones del modelo. El evaluador convierte estas decisiones en reglas que permiten comparar cuadrantes y proporciona una referencia para la reparación. Una vez estabilizados el formato de datos y la evaluación, podemos avanzar en el núcleo mientras la interfaz comienza a usar su contrato. Los solapes de las semanas 5 y 8 reflejan esos puntos de transición.
+
+El primer hito consiste en obtener un diagnóstico correcto en un caso pequeño, desde la validación del dato de entrada hasta la localización de la plaza y la explicación de una incidencia temporal. En el segundo, generamos un cuadrante desde la consola, repetimos el cálculo con la misma configuración y contrastamos el estado incremental con el evaluador completo. El tercero comprende el recorrido desde el navegador y la exportación del resultado. Por último, reunimos la batería, las comparaciones de calidad, la documentación y los comandos que permiten revisar las mediciones.
+
+Integramos la evaluación en el desarrollo. Comprobamos las reglas temporales antes de optimizar el algoritmo y validamos la interfaz antes de utilizarla como demostración. La fase de verificación y experimentos reserva tiempo para ejecutar las comparaciones, analizar la variación por semilla y precisar el alcance de las conclusiones. La memoria se apoya en esas evidencias y en las decisiones documentadas durante el proyecto.
 
 \subsection{Riesgos y criterio de cierre}
 
-Las políticas de un centro pueden requerir reglas y datos que no estén disponibles durante el trimestre. Por ello, explicitamos los parámetros, solicitamos el historial como parte de la entrada y trabajamos con un escenario ficticio. También limitamos el presupuesto de búsqueda y medimos el comportamiento al aumentar el tamaño de las instancias, porque el número de plazas y el volumen del historial pueden elevar el tiempo de cálculo. Si se retrasa la integración, la consola permite seguir ejecutando y verificando el núcleo.
+La información disponible sobre el centro determina qué condiciones podemos representar. Para trabajar con un alcance explícito, parametrizamos las reglas y evaluamos el prototipo con datos ficticios. El diagnóstico y los casos con una cota verificable ayudan a interpretar las vacantes. Para estudiar el aumento del coste computacional, fijamos presupuestos de búsqueda y construimos una batería que mide por separado el tiempo, la cobertura y el coste blando.
 
-Los criterios de entrega son poder reproducir un cuadrante, identificar sus vacantes, comprobar las restricciones y comparar la búsqueda genética con la construcción repetida.
+El contrato del núcleo vincula el trabajo de la interfaz con el motor, mientras que la consola permite generar cuadrantes y conservar evidencia antes de completar la integración con el navegador. Antes de utilizar el motor optimizado en los experimentos, contrastamos el estado incremental con el evaluador completo. Esa comprobación de equivalencia permite verificar que la aceleración conserva las reglas aplicadas.
+
+\begin{table}[htbp]
+\centering
+\caption{Trazabilidad entre objetivos específicos, requisitos y evidencias}
+\label{tab:trazabilidad}
+\begin{tabularx}{\linewidth}{@{}lp{.22\linewidth}Y@{}}
+\hline
+Objetivo & Requisitos & Evidencia \\
+\hline
+OE1 & R1, R2 & Instancia de frontera, pruebas de historial y cómputo temporal \\
+OE2 & R2, R3 & Diagnóstico y desglose del coste, contraste de evaluación incremental \\
+OE3 & R4 & Repetición por semilla, comparación de operadores de reparación y perfiles \\
+OE4 & R5--R8 & Ejecución por consola, pruebas HTTP y recorridos de interfaz y descarga \\
+OE5 & R1--R8 & Capítulo~\ref{C:pruebas} y experimentos reproducibles del anexo~\ref{A:contratos} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Estimación económica}
+\label{sec:costes}
+
+Estimamos el coste de los recursos necesarios para realizar el TFG. Valoramos el tiempo de desarrollo dentro de la dedicación académica e imputamos el uso de un equipo disponible. Al distinguir el valor estimado de la dedicación del desembolso, podemos actualizar los importes cuando se conozca el coste interno de la organización o el precio de sus recursos.
+
+\subsection{Personal}
+
+Las 450 horas comprenden el análisis, el diseño, la implementación, las pruebas y la documentación. Como hipótesis presupuestaria, aplicamos a todas las fases una tarifa de 20~\texteuro{}/h, equivalente a 9\,000,00~\texteuro{} de dedicación imputada. La estimación deja la tutorización académica y el cálculo separado de las cotizaciones fuera de esta partida.
+
+\begin{table}[htbp]
+\centering
+\caption{Coste imputado de personal por actividad a 20~\texteuro{}/h}
+\label{tab:coste-personal}
+\begin{tabularx}{.82\linewidth}{@{}Yrr@{}}
+\hline
+Actividad & Horas & Importe (\texteuro{}) \\
+\hline
+Análisis y bibliografía & 60 & 1\,200,00 \\
+Modelo y evaluación & 75 & 1\,500,00 \\
+Búsqueda genética y optimización & 95 & 1\,900,00 \\
+Integración y aplicación web & 75 & 1\,500,00 \\
+Verificación y experimentos & 85 & 1\,700,00 \\
+Memoria y entrega & 60 & 1\,200,00 \\
+\hline
+Total & 450 & 9\,000,00 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Equipamiento, energía y licencias}
+
+Tomamos como referencia un equipo valorado en 900~\texteuro{}, con cuatro años de utilización y 1\,600 horas de uso anual. Al distribuir su coste linealmente por horas, imputamos al proyecto \(900 \times 450 / 6\,400 = 63{,}28\) euros. A efectos presupuestarios, consideramos que las 450 horas pueden requerir el puesto de trabajo. Una medición del uso efectivo permitiría ajustar esta partida.
+
+Con una potencia media estimada de 90 W, imputamos al proyecto un consumo de \(0{,}09 \times 450 = 40{,}5\) kWh. Aplicamos un precio de referencia de 0,25~\texteuro{}/kWh y obtenemos un coste de 10,13~\texteuro{} redondeado al céntimo. La potencia y el precio son supuestos que permiten reproducir y actualizar el cálculo.
+
+Presupuestamos 0,00~\texteuro{} para licencias incrementales y alojamiento, dado que el prototipo se ejecuta en local, emplea Python y se construye con herramientas de software abierto. Partimos del acceso al sistema operativo y al entorno de desarrollo existentes. El presupuesto cubre la construcción y la evaluación local del prototipo. Para estimar un despliegue asistencial, habría que valorar la integración con los sistemas de personal, la formación, el soporte y la operación.
+
+\begin{table}[htbp]
+\centering
+\caption{Presupuesto estimado del proyecto}
+\label{tab:presupuesto}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}Yr@{}}
+\hline
+Concepto & Base de cálculo & Importe (\texteuro{}) \\
+\hline
+Dedicación de personal & 450 h a 20~\texteuro{}/h & 9\,000,00 \\
+Uso del equipo & 900~\texteuro{} distribuidos en 6\,400 h & 63,28 \\
+Electricidad & 40,5 kWh a 0,25~\texteuro{}/kWh & 10,13 \\
+Licencias incrementales y alojamiento & Herramientas disponibles y ejecución local & 0,00 \\
+\hline
+Total & Suma de partidas redondeadas & \textbf{9\,073,41} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Sensibilidad de la estimación}
+
+La dedicación de personal representa aproximadamente el 99,2\,\% del presupuesto, por lo que la tarifa es el supuesto que más influye en el total. Con una tarifa de 15~\texteuro{}/h, el presupuesto baja a 6\,823,41~\texteuro{} y con una de 25~\texteuro{}/h, asciende a 11\,323,41~\texteuro{}. El uso del equipo y de la energía suma 73,41~\texteuro{} bajo las hipótesis anteriores. Al trasladar la estimación a otro contexto, la tarifa es la primera hipótesis que conviene revisar.
+
+En el capítulo~\ref{C:pruebas} expresamos el ahorro de cálculo en segundos del motor. El presupuesto valora la construcción y la evaluación del prototipo. Para estimar el efecto económico sobre el proceso de planificación habría que medir también el tiempo dedicado a preparar los datos, revisar las incidencias y ajustar o aprobar la propuesta.
 \end{document}

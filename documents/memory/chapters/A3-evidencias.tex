@@ -1,0 +1,218 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Casos de comprobación y resultados por semilla}
+\label{A:evidencias}
+
+En este anexo analizamos dos instancias que permiten comprobar de forma independiente el resultado del algoritmo. También reunimos los resultados individuales a partir de los que se pueden reconstruir las medias y los recuentos del capítulo~\ref{C:pruebas}. Redondeamos las cifras para su presentación y conservamos la precisión de las ejecuciones en los archivos de evaluación del repositorio.
+
+\section{Caso de frontera temporal}
+\label{sec:caso-frontera}
+
+\subsection{Datos y pregunta de comprobación}
+
+La instancia \path{frontera_temporal.json} abarca del sábado 31 de octubre al martes 3 de noviembre de 2026 y reúne cuatro plazas y cuatro profesionales. El cierre de octubre, la noche del domingo y la mañana del martes requieren competencia de triaje, que reúnen Alba, Bruno y Celia. La tarde del lunes admite a las cuatro personas, incluido Dario. El descanso tras noche se fija en 24 horas.
+
+Comprobamos que las horas se imputen al mes y a la semana que corresponden y que el descanso se mida desde el final del intervalo completo. Alba parte de una noche anterior al horizonte, desde el viernes 30 de octubre a las 22:00 hasta el sábado 31 a las 06:00. Bruno acumula 30 horas en octubre, de las que 16 pertenecen a la semana que termina el domingo 1 de noviembre. Su contrato de referencia establece máximos de 30 horas mensuales y 24 semanales, lo que permite observar por separado los efectos de cada tope.
+
+\begin{table}[htbp]
+\centering
+\caption{Plazas del caso de frontera y candidatos según sus competencias}
+\label{tab:frontera-plazas}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}p{.33\linewidth}Y@{}}
+\hline
+Plaza & Fecha y franja & Candidatos por competencia \\
+\hline
+Cierre de octubre & Sábado 31, 14:00--22:00 & Alba, Bruno, Celia \\
+Noche del domingo & Domingo 1, 22:00 a lunes 2, 06:00 & Alba, Bruno, Celia \\
+Tarde del lunes & Lunes 2, 14:00--22:00 & Alba, Bruno, Celia, Dario \\
+Mañana del martes & Martes 3, 06:00--14:00 & Alba, Bruno, Celia \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Verificación manual de horas y descansos}
+
+En el cuadrante testigo, Celia cubre el cierre de octubre, Bruno la noche, Dario la tarde y Alba la mañana. El historial de Alba permite asignarle la mañana del martes. Para Bruno, la noche añade dos horas al domingo y seis al lunes. Su acumulado en la primera semana pasa de 16 a 18 horas, y en la siguiente se inicia con seis. El acumulado de noviembre es de ocho horas. Con estas asignaciones se cubren todas las plazas y el evaluador obtiene una lista de incidencias vacía.
+
+Si asignamos a Alba el cierre de octubre, transcurren ocho horas entre el final de su noche anterior y el comienzo de la tarde, frente a las 24 horas exigidas de descanso posterior. La plaza está ocupada, pero el evaluador identifica la incidencia de Alba en el turno de cierre de octubre al compararlo con la asignación del historial.
+
+Si asignamos a Bruno el cierre de octubre y la noche del domingo, suma ocho horas nuevas al mes de octubre y alcanza 38. En la semana del domingo añade ocho horas del sábado y dos de la noche, con un total de 26. La evaluación registra un exceso mensual y otro semanal, cada uno con su código. El ejemplo muestra cómo un cuadrante puede cubrir las plazas y, al mismo tiempo, incumplir los límites de jornada.
+
+\subsection{Comprobaciones cerca del umbral}
+
+Si Bruno trabaja la noche del domingo y la mañana del martes, se cumple el descanso por igualdad. El primer turno termina el lunes a las 06:00 y el segundo empieza 24 horas después. Basta con cambiar la hora del siguiente turno para que pueda variar la decisión, aunque se mantengan las fechas del calendario. Aplicamos el mismo criterio a los topes de horas, que comprobamos justo en el límite y con una hora de exceso.
+
+En la variante mensual convertimos el turno del sábado en una noche que empieza a las 22:00. Bruno ya acumula 30 horas en octubre y añade otras dos antes de la medianoche. Con un máximo de 32 horas, el total coincide con el límite. Con un máximo de 31, el evaluador registra un exceso mensual (\texttt{horas\_mes}). En la variante semanal, la noche del domingo aporta seis horas a la semana del lunes. Con un turno del martes de 18 horas, se llega a 24 y la asignación es admisible. Con 19 horas, se alcanzan 25 y se registra un exceso semanal (\texttt{horas\_semana}). Para aislar el efecto de cada cambio, mantenemos las demás asignaciones de sus respectivas pruebas.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen de los diez casos dirigidos de frontera temporal}
+\label{tab:frontera-comprobaciones}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}YY@{}}
+\hline
+Caso & Condición comprobada & Resultado \\
+\hline
+Testigo & Cuatro asignaciones compatibles & Sin incidencias \\
+Descanso arrastrado & Ocho horas tras una noche del historial & Incidencia de descanso \\
+Tope de octubre & 38 h con tope mensual de 30 h & Exceso mensual \\
+Tope semanal y mensual & 26 h en la semana y 38 h en octubre & Dos excesos \\
+Noche del domingo & Tarde del lunes antes de 24 h & Incidencia de descanso \\
+Nuevo tramo semanal & Mañana a 24 h y horas imputadas a otra semana & Sin incidencias \\
+Límite mensual de 32 h & Acumulado de 32 h & Sin incidencias \\
+Límite mensual de 31 h & Acumulado de 32 h & Exceso mensual \\
+Turno de 18 h el martes & Acumulado semanal de 24 h & Sin incidencias \\
+Turno de 19 h el martes & Acumulado semanal de 25 h & Exceso semanal \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Certificación de un coste óptimo pequeño}
+
+A partir de los dominios de la tabla~\ref{tab:frontera-plazas}, enumeramos \(3\times3\times4\times3=108\) propuestas completas. Toda propuesta factible debe pertenecer a ese conjunto porque las competencias son obligatorias. El evaluador completo identifica 21 propuestas factibles, con un coste blando mínimo de \(0{,}375\). Un cuadrante testigo asigna el cierre a Celia, la noche a Alba, la tarde a Dario y la mañana a Bruno. Tanto el AG como la construcción repetida encuentran ese mínimo en las cinco ejecuciones. La enumeración con el evaluador completo permite certificar el óptimo y comprobar que ambos métodos lo alcanzan.
+
+\section{Caso de una vacante demostrablemente inevitable}
+
+La instancia de UCI con baja solicita 59 plazas en siete días y cuenta con 17 profesionales. La guardia del jueves 8 de octubre empieza a las 08:00, dura 12 horas y exige simultáneamente competencias de UCI y hemofiltración. El fichero la identifica como \path{2026-10-08-renal-G12}. Como los tres profesionales cualificados están ausentes, el dominio de la guardia queda vacío tras comprobar las competencias y la disponibilidad, con independencia de las demás asignaciones.
+
+Dejar la plaza vacía genera una incidencia de cobertura, mientras que asignarla a una persona no admisible incumple al menos la condición de ausencia o de competencia. Por tanto, cualquier resultado satisface \(H\geq1\). Ambos métodos cubrieron las otras 58 plazas sin más incidencias en las cinco semillas. La cobertura \(58/59\) es aproximadamente del 98,31\,\%, y las cinco propuestas de cada método alcanzan el mínimo de incidencias. La métrica cuantifica el déficit y el diagnóstico localiza la guardia afectada.
+
+Ambos métodos dejan el mismo número de vacantes y coinciden en la identificación de la plaza sin cubrir. A igualdad de incidencias duras, podemos comparar el coste blando de las propuestas parciales según la jerarquía del evaluador. En las cinco parejas de esta instancia, el AG obtuvo un coste menor.
+
+Para reproducir la comprobación, ejecutamos desde la raíz del repositorio el comando siguiente con el mismo fichero que en el estudio de calidad. La configuración corresponde al AG con un presupuesto de 90 candidatos.
+
+\begin{lstlisting}[style=consola]
+$caso = "studies/quality/scenarios/json/uci_con_baja.json"
+$ajustes = @("--semilla", "42", "--poblacion", "10",
+  "--generaciones", "10", "--elitismo", "2", "--torneo", "3",
+  "--cruce", "0.85", "--mutacion", "0.08", "--paciencia", "11",
+  "--reparacion", "adaptativa")
+python -m app.backend --entrada $caso @ajustes --salida output/uci_con_baja_42.json
+\end{lstlisting}
+
+La consola guarda la salida parcial y devuelve el código 1. En el archivo podemos comprobar las incidencias en \path{evaluacion} y localizar la plaza de la guardia en \path{asignaciones} mediante su identificador. También podemos reproducir la comprobación con los comandos del anexo~\ref{A:contratos}.
+
+\section{Tablas de resultados individuales}
+
+\subsection{Rendimiento de los dos motores}
+
+La tabla~\ref{tab:rendimiento-semillas} empareja por escenario y semilla las ejecuciones del motor original y del adaptativo. El cronómetro empieza con la instancia ya preparada y el proceso en marcha. En las 30 ejecuciones se obtuvo \(H=0\). En M y L se conserva el coste final en cada pareja. En S, el coste mejora en unas semillas y empeora en otras. El apartado~\ref{sec:reproduccion-rendimiento} indica dónde encontrar las mediciones originales y las trazas de cada versión.
+
+\begin{table}[htbp]
+\centering
+\caption{Tiempo del motor y coste blando final por escenario y semilla}
+\label{tab:rendimiento-semillas}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+& & \multicolumn{2}{c}{Tiempo (s)} & \multicolumn{2}{c}{Coste blando} \\
+Caso & Semilla & Original & Adaptativo & Original & Adaptativo \\
+\hline
+S & 42 & 8,716 & 0,220 & 96,97 & 91,20 \\
+S & 43 & 8,743 & 0,238 & 105,11 & 99,33 \\
+S & 44 & 8,758 & 0,232 & 104,26 & 106,67 \\
+S & 45 & 8,656 & 0,226 & 89,29 & 91,75 \\
+S & 46 & 8,742 & 0,229 & 110,87 & 108,12 \\
+M & 42 & 28,003 & 0,184 & 508,33 & 508,33 \\
+M & 43 & 27,534 & 0,194 & 510,84 & 510,84 \\
+M & 44 & 27,958 & 0,184 & 498,75 & 498,75 \\
+M & 45 & 26,742 & 0,184 & 555,97 & 555,97 \\
+M & 46 & 26,101 & 0,178 & 564,53 & 564,53 \\
+L & 42 & 98,766 & 0,350 & 1207,47 & 1207,47 \\
+L & 43 & 100,378 & 0,346 & 1254,91 & 1254,91 \\
+L & 44 & 100,432 & 0,345 & 1245,93 & 1245,93 \\
+L & 45 & 99,101 & 0,354 & 1221,96 & 1221,96 \\
+L & 46 & 99,617 & 0,349 & 1245,86 & 1245,86 \\
+\hline
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Comparación por candidatos}
+
+Las tablas~\ref{tab:calidad-pares-factibles} y~\ref{tab:calidad-pares-otros} recogen las cinco parejas de cada instancia a partir de \path{comparacion.csv}. En la columna \(\Delta B\) restamos al coste de la construcción repetida el obtenido por el AG, de modo que un valor positivo favorece al AG si \(H\) coincide. El presupuesto de 90 candidatos fija el volumen de propuestas nuevas y puede tener una duración distinta según el método y la instancia.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Equidad y UCI con refuerzo. Comparación de candidatos factibles por semilla}
+\label{tab:calidad-pares-factibles}
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+Semilla & \(H_{\mathrm{AG}}\) & \(H_{\mathrm{CR}}\) & \(B_{\mathrm{AG}}\) & \(B_{\mathrm{CR}}\) & \(\Delta B\) \\
+\hline
+\multicolumn{6}{@{}l}{Equidad} \\
+42 & 0 & 0 & 35,472 & 52,806 & 17,333 \\
+43 & 0 & 0 & 36,111 & 44,944 & 8,833 \\
+44 & 0 & 0 & 34,750 & 44,111 & 9,361 \\
+45 & 0 & 0 & 24,250 & 43,417 & 19,167 \\
+46 & 0 & 0 & 30,750 & 50,139 & 19,389 \\
+\multicolumn{6}{@{}l}{UCI con refuerzo} \\
+42 & 0 & 0 & 96,856 & 144,810 & 47,954 \\
+43 & 0 & 0 & 111,186 & 134,359 & 23,173 \\
+44 & 0 & 0 & 109,014 & 143,097 & 34,083 \\
+45 & 0 & 0 & 108,662 & 129,145 & 20,483 \\
+46 & 0 & 0 & 117,423 & 149,186 & 31,762 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{UCI con baja y frontera temporal. Comparación por semilla}
+\label{tab:calidad-pares-otros}
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+Semilla & \(H_{\mathrm{AG}}\) & \(H_{\mathrm{CR}}\) & \(B_{\mathrm{AG}}\) & \(B_{\mathrm{CR}}\) & \(\Delta B\) \\
+\hline
+\multicolumn{6}{@{}l}{UCI con baja} \\
+42 & 1 & 1 & 97,230 & 130,260 & 33,030 \\
+43 & 1 & 1 & 112,954 & 140,845 & 27,892 \\
+44 & 1 & 1 & 104,408 & 143,600 & 39,191 \\
+45 & 1 & 1 & 120,027 & 133,195 & 13,168 \\
+46 & 1 & 1 & 99,003 & 139,779 & 40,775 \\
+\multicolumn{6}{@{}l}{Frontera temporal} \\
+42 & 0 & 0 & 0,375 & 0,375 & 0,000 \\
+43 & 0 & 0 & 0,375 & 0,375 & 0,000 \\
+44 & 0 & 0 & 0,375 & 0,375 & 0,000 \\
+45 & 0 & 0 & 0,375 & 0,375 & 0,000 \\
+46 & 0 & 0 & 0,375 & 0,375 & 0,000 \\
+\hline
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Cómo leer un corte a tiempo fijo}
+
+Como ejemplo, la semilla 101 de la UCI con refuerzo ocupa seis filas en \path{tiempo_pared.csv}, correspondientes a dos métodos y tres plazos. A 0,50 s, el AG había publicado 18 candidatos puntuados y la referencia, 12. Ambos tenían \(H=0\). El último hito se situó aproximadamente en 0,475 s y 0,461 s, respectivamente. El AG obtuvo un coste de 118,03 puntos y la referencia, de 155,48. A tres segundos los costes para esa semilla fueron 82,14 y 151,53. Al tratarse del mismo recorrido observado en distintos momentos, interpretamos cada plazo por separado. La tabla~\ref{tab:calidad-tiempo} recoge el recuento y la media para todas las semillas.
+
+Llamamos hito al momento en que el método informa de su avance. En el protocolo a tiempo fijo tomamos el último resultado comunicado hasta el corte, de modo que un candidato evaluado en una generación que sigue abierta se contabiliza cuando ésta se publica. El campo de candidatos puntuados permite interpretar cuánto trabajo se había comunicado al vencer el plazo. Comparamos el coste en las parejas disponibles con igual \(H\). Si una ejecución aún no ha publicado un resultado, la registramos como ausente en ese corte.
+
+\clearpage
+\subsection{Horizonte y densidad}
+
+La tabla~\ref{tab:escala-semillas} recoge de \path{escala.csv} el tiempo de pared de cada proceso, incluido su arranque, y la cobertura final. En la variante mensual densa, las tres propuestas mantuvieron vacantes, mientras que las nueve ejecuciones de la serie de horizontes alcanzaron cobertura completa. La búsqueda anual requirió menos tiempo que la variante densa, aunque sus 4\,380 plazas multiplican la longitud del cromosoma. Este resultado muestra la utilidad de registrar por separado el tamaño y la densidad de la demanda. Los resultados por semilla y sus resúmenes están en \path{studies/quality/results/}.
+
+\begin{table}[htbp]
+\centering
+\caption{Tiempo, vacantes y cobertura de cada ejecución de escala}
+\label{tab:escala-semillas}
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+Días & Plazas & Semilla & Pared (s) & Vacantes & Cobertura (\%) \\
+\hline
+7 & 42 & 42 & 0,251 & 0 & 100,00 \\
+7 & 42 & 43 & 0,218 & 0 & 100,00 \\
+7 & 42 & 44 & 0,219 & 0 & 100,00 \\
+30 & 270 & 42 & 0,276 & 0 & 100,00 \\
+30 & 270 & 43 & 0,277 & 0 & 100,00 \\
+30 & 270 & 44 & 0,278 & 0 & 100,00 \\
+30 & 450 & 42 & 11,407 & 24 & 94,67 \\
+30 & 450 & 43 & 11,869 & 23 & 94,89 \\
+30 & 450 & 44 & 11,604 & 25 & 94,44 \\
+365 & 4380 & 42 & 2,865 & 0 & 100,00 \\
+365 & 4380 & 43 & 2,899 & 0 & 100,00 \\
+365 & 4380 & 44 & 2,836 & 0 & 100,00 \\
+\hline
+\end{tabular}
+\end{table}
+\end{document}

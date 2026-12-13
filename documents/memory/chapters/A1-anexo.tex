@@ -5,7 +5,7 @@
 
 \section{Instalación local}
 
-El servidor requiere Python 3.11 o superior y utiliza la biblioteca estándar. Para compilar la interfaz se necesita Node.js con npm. Ejecutar el siguiente bloque en PowerShell desde la raíz del repositorio. El comando \texttt{npm ci} instala las versiones fijadas en el archivo de bloqueo de la interfaz.
+El servidor utiliza la biblioteca estándar y requiere Python 3.11 o superior. La interfaz utiliza React y se compila con Vite~\cite{viteDocs}. Para compilarla necesitamos Node.js con npm. El bloque siguiente se ejecuta en PowerShell desde la raíz del repositorio. El comando \texttt{npm ci} instala las versiones fijadas en el archivo de bloqueo de la interfaz.
 
 \begin{lstlisting}[style=consola]
 Set-Location app/frontend
@@ -15,13 +15,13 @@ Set-Location ../..
 python -m app.backend.server
 \end{lstlisting}
 
-Abrir \url{http://127.0.0.1:8000} para cargar el ejemplo ficticio. Si el puerto está ocupado, se puede iniciar el servidor en el 8001 con este comando.
+Para cargar el ejemplo ficticio, abrimos \url{http://127.0.0.1:8000}. Si el puerto está ocupado, el siguiente comando permite iniciar el servidor en el 8001.
 
 \begin{lstlisting}[style=consola]
 python -m app.backend.server --port 8001
 \end{lstlisting}
 
-La terminal muestra la dirección que corresponde al puerto elegido. Si la página inicial devuelve un error, comprobar esa dirección y que existe \path{app/frontend/dist/index.html}. Para detener el servidor, pulsar \texttt{Ctrl+C}.
+La terminal indica la dirección del puerto elegido. Si la página inicial devuelve un error, comprobamos que la dirección sea correcta y que exista \path{app/frontend/dist/index.html}. Al terminar, podemos detener el servidor con \texttt{Ctrl+C}.
 
 \section{Preparar, generar y guardar}
 
@@ -35,21 +35,107 @@ La terminal muestra la dirección que corresponde al puerto elegido. Si la pági
   \item En \textbf{Cuadrante}, comprobar la factibilidad y el diagnóstico. Usar el selector de semana si aparece. Descargar el PDF para un bloque o el ZIP con todos los PDF semanales. \textbf{Exportar JSON} guarda el resultado y \textbf{Exportar entrada}, en \textbf{Datos JSON}, guarda el problema aplicado.
 \end{enumerate}
 
-Si el estado indica que no se encontró una solución factible, consultar las incidencias. El JSON del resultado incluye \path{turno_id} para localizar una vacante. Si la entrada es correcta, es posible repetir con otra semilla o ajustar el presupuesto de búsqueda. Si aparece un error de planificación en curso, esperar a que termine la ejecución anterior.
+Si la búsqueda termina sin encontrar una solución factible, consultamos las incidencias. El JSON del resultado permite localizar una vacante mediante el campo \path{turno_id}. Una vez comprobada la entrada, podemos repetir el cálculo con otra semilla o ajustar el presupuesto de búsqueda. Si la aplicación indica que hay una planificación en curso, esperamos a que termine antes de lanzar otra.
 
 \section{Ejecución sin navegador}
 
-Desde la raíz del repositorio, la ejecución siguiente carga el ejemplo y guarda la salida.
+Para generar el cuadrante sin utilizar el navegador, ejecutamos el comando siguiente desde la raíz del repositorio. La consola carga el ejemplo y guarda el resultado en el archivo indicado.
 
 \begin{lstlisting}[style=consola]
 python -m app.backend --semilla 42 --salida output/cuadrante.json
 \end{lstlisting}
 
-La opción \texttt{-{}-entrada} acepta la ruta de otra instancia JSON y \texttt{-{}-reparacion} permite elegir la estrategia. Para consultar todos los argumentos, ejecutar el comando de ayuda.
+Con la opción \texttt{-{}-entrada} podemos indicar la ruta de otra instancia JSON y con \texttt{-{}-reparacion}, elegir la estrategia. El comando de ayuda muestra todos los argumentos disponibles.
 
 \begin{lstlisting}[style=consola]
 python -m app.backend --help
 \end{lstlisting}
 
-El código de salida es 0 si el cuadrante es factible, 1 si la búsqueda termina sin encontrar una propuesta factible y 2 si hay un error de entrada, configuración o archivo. Con el código 1, la CLI guarda la propuesta y su diagnóstico.
+El código de salida indica el desenlace del cálculo: 0 si el cuadrante es factible, 1 si la búsqueda termina sin encontrar una propuesta factible y 2 si se produce un error de entrada, configuración o archivo. Cuando devuelve el código 1, la línea de comandos guarda la propuesta y su diagnóstico.
+\section{Recorrido con el ejemplo semanal}
+\label{sec:recorrido-visual}
+
+El ejemplo abre una planificación de siete días, del 14 al 20 de septiembre de 2026. La cabecera indica ocho profesionales y 21 plazas. Antes de calcular, comprobamos que el horizonte y los recuentos correspondan al archivo que estamos editando. La cantidad de plazas resulta de sumar las coberturas solicitadas. El recuento de profesionales incluye a todas las personas de la plantilla, aunque algunas sólo estén disponibles durante parte del horizonte.
+
+\subsection{Revisar a quién se puede asignar}
+
+La figura~\ref{fig:turnia-plantilla} muestra el inicio de la ficha de Ana. Introducimos la fracción de jornada entre cero y uno, con límite inferior estrictamente positivo. El valor uno representa la jornada completa. El límite semanal se expresa en horas efectivas, de modo que, si el contrato ya refleja una jornada parcial, introducimos el valor aplicable a esa persona. En la misma ficha se editan las competencias, las ausencias y las preferencias, que desempeñan funciones distintas en el cálculo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=230bp 65bp 34bp 102bp,clip]{turnia-plantilla.png}
+\caption{Ficha de plantilla con fracción de jornada y topes del ejemplo semanal. Captura de Turnia con datos ficticios.}
+\label{fig:turnia-plantilla}
+\end{figure}
+
+Al introducir una ausencia del 14 al 15 de septiembre, registramos la indisponibilidad durante las dos fechas completas. La duración efectiva del turno permite comprobar si coincide total o parcialmente con la ausencia. En las preferencias, la fecha y el tipo solicitado orientan la comparación entre cuadrantes. Guardar o importar la instancia conserva estas condiciones para revisiones posteriores.
+
+\FloatBarrier
+\subsection{Revisar la demanda}
+
+En la vista Coberturas de la figura~\ref{fig:turnia-coberturas}, las dos fechas superiores delimitan el horizonte. Las fichas de cada turno recogen el tipo, la hora, la duración y el número de plazas. Si el turno exige una competencia especializada, ese requisito limita las personas que pueden ocuparlo. Al revisar la demanda comprobamos el número de plazas solicitado y que las fechas de inicio se mantengan dentro del horizonte.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=230bp 57bp 34bp 102bp,clip]{turnia-coberturas.png}
+\caption{Horizonte y primera demanda del ejemplo semanal. Captura de Turnia con datos ficticios.}
+\label{fig:turnia-coberturas}
+\end{figure}
+
+Si partimos de la semana anterior, utilizamos la vista Historial para incorporar los turnos previos. Tras editar el horizonte, comprobamos que las fechas del historial sean anteriores a su comienzo y que figuren las asignaciones relevantes. En el ejemplo semanal también podemos consultar estos datos en el archivo de entrada.
+
+\FloatBarrier
+\subsection{Revisar reglas y presupuesto de búsqueda}
+
+En la vista Configuración reunimos las reglas del centro y los ajustes de optimización. La figura~\ref{fig:turnia-configuracion} muestra el descanso general entre turnos, los descansos especiales, los máximos de racha y algunos pesos blandos. En el mismo formulario podemos fijar el tiempo máximo, el tamaño de la población, el modo de reparación y el número de generaciones. Los valores visibles corresponden a la configuración del ejemplo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=230bp 21bp 34bp 95bp,clip]{turnia-configuracion.png}
+\caption{Política de ejemplo y controles de optimización. Captura de Turnia con datos ficticios.}
+\label{fig:turnia-configuracion}
+\end{figure}
+
+Un cambio en el descanso modifica las asignaciones admisibles. Cambiar la semilla altera el recorrido entre las alternativas del mismo problema, mientras que cambiar un peso afecta a la comparación de propuestas con las mismas incidencias obligatorias. Para repetir un caso conservamos los datos y la configuración. Si queremos comparar motores o parámetros, podemos variar un elemento cada vez y revisar la nueva salida.
+
+\FloatBarrier
+\subsection{Generar y leer el calendario}
+
+Al pulsar \textbf{Generar cuadrante}, la aplicación inicia el trabajo y consulta su estado. Al concluir, la cabecera distingue el final de la ejecución de la obtención de una propuesta factible. En la figura~\ref{fig:turnia-cuadrante} se muestran también los controles de descarga y exportación.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=230bp 210bp 34bp 99bp,clip]{turnia-cuadrante.png}
+\caption{Resultado factible, con controles de exportación. Captura de Turnia con datos ficticios.}
+\label{fig:turnia-cuadrante}
+\end{figure}
+
+El detalle de la figura~\ref{fig:turnia-calendario} permite seguir el calendario de una persona. La noche muestra su franja horaria y avisa cuando termina al día siguiente. En ese día, la celda \emph{Saliente} indica la continuidad del turno anterior. La celda \emph{Descanso} identifica una fecha sin comienzos ni continuaciones. Si el horizonte abarca más de siete días, podemos cambiar de bloque para consultar las fechas restantes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{turnia-calendario.png}
+\caption{Detalle del calendario por profesional en el ejemplo semanal. Captura de Turnia con datos ficticios.}
+\label{fig:turnia-calendario}
+\end{figure}
+
+Junto al calendario podemos consultar la evaluación del horizonte completo. Para archivar una ejecución descargamos el PDF de lectura y conservamos la entrada y el resultado en JSON. De este modo, quedan disponibles la distribución visible y el detalle de las plazas, la configuración y las puntuaciones.
+
+\FloatBarrier
+\subsection{Interpretar una propuesta con vacantes}
+
+Para reproducir el diagnóstico de la figura~\ref{fig:turnia-vacantes}, importamos una copia del ejemplo con la lista de profesionales vacía y mantenemos la demanda de 21 plazas. El formato de la instancia es válido, por lo que la aplicación admite la entrada. Dado que el conjunto de candidatos está vacío, quedan libres las 21 plazas y el diagnóstico recoge 21 incidencias de cobertura. El ejemplo permite reconocer una propuesta incompleta generada a partir de datos con un formato válido.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=230bp 20bp 34bp 102bp,clip]{turnia-vacantes.png}
+\caption{Resultado con vacantes tras conservar la demanda y vaciar la plantilla. Captura de Turnia con datos ficticios.}
+\label{fig:turnia-vacantes}
+\end{figure}
+\FloatBarrier
+
+La salida JSON identifica los turnos afectados. Cuando hay plantilla, revisamos primero las competencias y las ausencias y después las asignaciones que podrían impedir cubrir una plaza por descanso o carga. Para recuperar el escenario de demostración, volvemos a aplicar la plantilla inicial y generamos de nuevo el cuadrante. El anexo~\ref{A:evidencias} muestra un caso con una única vacante inevitable. El apartado~\ref{sec:protocolo-usuarios} propone tareas de revisión con participantes a partir de este ejemplo semanal.
+
+\FloatBarrier
+
 \end{document}

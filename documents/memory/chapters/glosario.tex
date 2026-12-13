@@ -1,0 +1,57 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter*{Glosario}
+\phantomsection
+\addcontentsline{toc}{chapter}{Glosario}
+\markboth{Glosario}{Glosario}
+\label{C:glosario}
+
+\begin{description}[style=nextline,font=\normalfont\bfseries,leftmargin=1em]
+\item[Algoritmo genético (AG)] Método de búsqueda que mantiene una población de soluciones candidatas y genera otras mediante selección, cruce y mutación. Véanse los capítulos~\ref{C:estado_arte} y~\ref{C:desarrollo}.
+\item[API] Interfaz de programación de aplicaciones. En Turnia, el servidor ofrece operaciones HTTP para validar datos, iniciar un cálculo, consultar su estado y recuperar el resultado.
+\item[Asignación] Vínculo entre una plaza de un turno y un profesional. Varias plazas pueden pertenecer a un mismo turno.
+\item[Ausencia] Intervalo de fechas durante el cual una persona no está disponible. Se comprueba su intersección con el turno completo, aunque éste comience el día anterior.
+\item[Candidato] Profesional disponible para una plaza bajo determinadas reglas. En el contexto de la búsqueda, también se llama candidato a un cromosoma completo que se puede evaluar.
+\item[Cobertura] Número de plazas solicitadas para un turno. La proporción de plazas que se ocupan mide la cobertura lograda por un cuadrante.
+\item[Competencia] Etiqueta que representa una cualificación requerida por un turno o declarada por una persona. La asignación requiere todas las etiquetas solicitadas por el turno.
+\item[Construcción repetida] Método de referencia que genera sucesivas propuestas al reparar cromosomas vacíos. Utiliza el mismo evaluador y la misma reparación que el AG.
+\item[Coste blando (\(B\))] Penalización ponderada que reúne las preferencias incumplidas y la dispersión de horas, noches y festivos. A igualdad de incidencias duras, se prefiere la propuesta de menor coste.
+\item[Cota inferior] Valor por debajo del cual no puede situarse la mejor solución. Una plaza sin candidatos establece una cota inferior de una vacante.
+\item[Cromosoma] Vector que codifica un cuadrante. Cada posición corresponde a una plaza y su valor es un identificador de profesional o una vacante.
+\item[Cruce] Operador que combina asignaciones de dos progenitores. En Turnia se elige un punto de corte y se unen el prefijo de un cromosoma y el sufijo del otro.
+\item[Cuadrante] Distribución de los turnos entre los profesionales para el horizonte que se planifica. Se puede consultar como calendario por personas y fechas.
+\item[Descanso mínimo] Intervalo exigido entre el fin de un turno y el inicio de otro para la misma persona. Los turnos nocturnos o las guardias pueden activar umbrales específicos.
+\item[Dominio de una plaza] Conjunto de personas admisibles para ocuparla. Puede reducirse tras cada asignación por descansos, rachas o topes de horas.
+\item[Elitismo] Conservación de un número de los candidatos mejor valorados de la generación anterior al formar la siguiente.
+\item[Evaluador] Componente que comprueba las condiciones obligatorias de un cromosoma y calcula su coste blando. Su resultado incluye el diagnóstico.
+\item[Factibilidad] Cumplimiento de todas las restricciones duras del modelo. Un cuadrante factible tiene \(H=0\).
+\item[Generación] Población que se evalúa en una iteración del AG. Denotamos por $G_0$ la población inicial, que se construye antes de aplicar el cruce y la mutación.
+\item[Gen] Posición del cromosoma vinculada a una plaza. Podemos cambiar su valor y conservar la identidad de la plaza.
+\item[Historial] Asignaciones previas fijas que aportan horas, descansos y rachas al evaluar un nuevo horizonte.
+\item[Horizonte] Intervalo inclusivo de fechas que delimita el inicio de los turnos nuevos. Un turno del último día puede terminar después de ese intervalo.
+\item[Incidencias duras (\(H\))] Recuento de infracciones registradas por el evaluador. Incluye las vacantes y las infracciones de asignación, descanso, jornada o rachas.
+\item[Instancia] Descripción concreta de la plantilla, el horizonte, los turnos, las asignaciones históricas y las reglas de planificación.
+\item[Intervalo semiabierto] Intervalo \([a, b)\) que incluye el instante de inicio \(a\) y excluye el final \(b\). Dos turnos contiguos son disjuntos, aunque asignarlos a una misma persona puede infringir el descanso mínimo.
+\item[JSON] Formato de intercambio de datos basado en objetos, listas y valores. Turnia lo utiliza para importar entradas y guardar resultados.
+\item[MRV] Heurística \emph{minimum remaining values}. En Turnia da prioridad a la plaza pendiente con menos candidatos admisibles en el estado actual.
+\item[Mutación] Operador que, con una probabilidad por gen, vuelve a sortear el valor de la asignación entre los identificadores de profesionales y la vacante.
+\item[Orden lexicográfico] Comparación de pares en la que el segundo componente decide cuando coincide el primero. En Turnia comparamos primero \(H\) y después \(B\).
+\item[Plaza] Puesto individual dentro de un turno. Si la cobertura solicitada es de tres personas, se crean tres plazas.
+\item[Población] Conjunto de cromosomas que el AG evalúa y usa para escoger progenitores.
+\item[Preferencia] Petición de trabajar un tipo de turno o librar en una fecha. Su incumplimiento puede aumentar el coste blando.
+\item[Presupuesto de búsqueda] Límite de trabajo de una ejecución. Puede expresarse como número de candidatos, generaciones o tiempo de cálculo.
+\item[Racha] Secuencia de días trabajados o de fechas con inicio de turno nocturno. Puede comenzar antes del horizonte.
+\item[Reparación] Procedimiento que intenta conservar las asignaciones heredadas compatibles y cubrir las demás plazas. El modo adaptativo puede probar un relevo y reconstruir la propuesta con MRV.
+\item[Reversión] Restauración de un estado previo tras una modificación tentativa que no supera la comprobación.
+\item[SAS] Servicio Andaluz de Salud.
+\item[Saliente] Fecha en la que continúa un turno iniciado el día anterior y en la que el calendario no muestra otro comienzo para esa persona. Puede contar como día trabajado.
+\item[Semana ISO] Semana que empieza el lunes y se identifica por el año y número de semana según el calendario ISO. Se usa para acumular horas de jornada.
+\item[Semilla] Valor con el que inicializamos el generador pseudoaleatorio. Permite repetir las decisiones de búsqueda si mantenemos los datos, la configuración y el entorno.
+\item[Tiempo de pared] Tiempo que transcurre según el reloj desde el inicio hasta la observación o el fin de una ejecución. Su alcance depende del tramo cronometrado.
+\item[Torneo] Selección de un progenitor a partir de una muestra de candidatos, de la que se escoge el mejor valorado.
+\item[Traza de evolución] Registro de la mejor puntuación al terminar cada generación, incluida la población inicial.
+\item[Turno] Franja de trabajo con inicio, duración, tipo y requisitos. La cobertura especificada indica cuántas plazas contiene.
+\item[UCI] Unidad de cuidados intensivos. En los experimentos, identifica la inspiración de dos escenarios sintéticos de alta especialización.
+\item[Vacante] Plaza que quedó sin profesional en la propuesta. Puede corresponder a un déficit estructural o a una asignación que la búsqueda todavía no ha encontrado.
+\end{description}
+\end{document}
